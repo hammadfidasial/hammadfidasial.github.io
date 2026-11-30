@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://hammadfidasial.github.io/sitemap.xml

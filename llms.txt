@@ -1,0 +1,18 @@
+﻿# Hammad Hussain - AI Automation & Full-Stack Developer
+
+> Official portfolio of Hammad Hussain (GitHub: hammadfidasial), AI Automation Engineer, RAG & Agentic AI Specialist, and Full-Stack Developer based in Multan, Pakistan.
+
+## Expertise
+- Applied AI, Retrieval-Augmented Generation (RAG), Multi-Agent AI Workflows, Zero-Cost AI Automations
+- Full-Stack Web Engineering, Institutional Portals, Interactive Portfolios
+- Part-time CTO & Application Operations Lead at Counslo; International Career & Application Support Consultant; Freelance Web Developer
+
+## Featured Projects
+- Agentic AI Project Manager
+- Zero-Cost Job Automation
+- Counslo Admissions Platform
+- Superior College Portal & Khatoon-e-Pakistan School Portal
+
+## Links
+- Portfolio: https://hammadfidasial.github.io/
+- GitHub: https://github.com/hammadfidasial
