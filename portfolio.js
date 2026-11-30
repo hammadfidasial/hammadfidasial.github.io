@@ -255,23 +255,17 @@ if ('IntersectionObserver' in window) {
           return;
         }
         if (entry.intersectionRatio < .12 || item.classList.contains('stack-in-view')) return;
-        const engagementStep = item.dataset.engagementReveal;
-        const delay = engagementStep === undefined
-          ? Math.min(entering, 3) * (isStackCard ? 140 : 85)
-          : Number(engagementStep) * 90;
-        item.style.setProperty('--reveal-delay', `${delay}ms`);
+        const interval = isStackCard ? .14 : .085;
+        item.style.setProperty('--reveal-delay', `${Math.min(entering, 3) * interval}s`);
         item.classList.add('has-entered');
         if (isStackCard) item.classList.add('stack-in-view');
         else observer.unobserve(item);
-        if (engagementStep === undefined) entering += 1;
+        entering += 1;
       });
     }, { threshold: [0, .12] });
 
-    document.querySelectorAll('.project, .tech-stack-card, .timeline > li, .credential-card, .footer-wordmark, [data-engagement-reveal]')
-      .forEach((item) => {
-        if ('engagementReveal' in item.dataset) item.classList.add('engagement-reveal');
-        itemObserver.observe(item);
-      });
+    document.querySelectorAll('.project, .tech-stack-card, .timeline > li, .credential-card, .footer-wordmark')
+      .forEach((item) => itemObserver.observe(item));
   }
 }
 
