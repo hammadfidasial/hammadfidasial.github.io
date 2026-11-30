@@ -879,7 +879,6 @@ img { display: block; max-width: 100%; }
 @media (max-width: 510px) {
   .tech-stack-grid, .about, .education-list { grid-template-columns: 1fr; }
   .about .portrait { max-width: 235px; }
-  .about-copy h2 { font-size: clamp(2.15rem, 9vw, 2.65rem); }
   .section-head { align-items: start; }
   .hero h1 { letter-spacing: -.072em; }
 }
