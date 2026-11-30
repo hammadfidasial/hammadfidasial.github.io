@@ -1,0 +1,26 @@
+.footer-wordmark {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .16em;
+  margin-block: clamp(14px, 4vw, 48px);
+  color: var(--text);
+  font-size: clamp(2rem, 12.25vw, 11.6rem);
+  font-weight: 710;
+  line-height: .86;
+  letter-spacing: -.085em;
+}
+.footer-wordmark span:last-child {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.09em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-wordmark.engagement-reveal:not(.has-entered, :focus-within) {
+    opacity: 1;
+    translate: 0 8px;
+  }
+}
