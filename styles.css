@@ -273,8 +273,6 @@ img { display: block; max-width: 100%; }
   font: 600 clamp(1.5rem, 3vw, 2.65rem)/1.08 Caveat, "Segoe Print", cursive;
 }
 .hero-quote em { color: #9cf3d7; font-style: normal; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.hero-actions > .button { padding-inline: clamp(12px, 1.4vw, 20px); }
 .eyebrow { color: var(--accent); font: 600 .875rem/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .065em; text-transform: uppercase; margin-bottom: 16px; }
 .hero h1 { font-size: clamp(3rem, 5.65vw, 5.8rem); font-weight: 720; line-height: .99; letter-spacing: -.077em; }
 .hero-bio { max-width: 45ch; margin-top: 10px; color: #f5f6ef; font-size: clamp(.95rem, 1.35vw, 1.2rem); line-height: 1.5; }
@@ -283,7 +281,6 @@ img { display: block; max-width: 100%; }
 .primary { background: var(--accent); color: var(--accent-ink); }
 .secondary { border-color: var(--line); color: var(--text); }
 .secondary:hover { border-color: var(--accent); }
-.hero .primary { background: #9cf3d7; color: #092024; }
 .hero :focus-visible, .site-header :focus-visible, .theme-control :focus-visible { outline-color: #9cf3d7; }
 .hero-bottom {
   display: flex;
@@ -884,7 +881,6 @@ img { display: block; max-width: 100%; }
   .contact-inner { grid-template-columns: minmax(0, 1fr); }
   .hero-inner { min-height: 100svh; padding-block: clamp(152px, 27svh, 248px) 20px; }
   .hero-intro { max-width: 520px; }
-  .hero-actions { margin-top: 20px; }
   .hero-bottom { justify-content: start; }
   .hero h1 { font-size: clamp(2rem, 9.4vw, 4.4rem); }
   .hero-media { background-position: 78% 35%; }
