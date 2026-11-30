@@ -1,19 +1,20 @@
-﻿# Hammad Hussain - AI Automation & Full-Stack Developer
+﻿# Hammad Hussain - AI Automation Expert & Full-Stack Developer
 
-> Official portfolio of Hammad Hussain (also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial, GitHub: hammadfidasial), AI Automation Engineer, RAG & Agentic AI Specialist, and Full-Stack Developer based in Multan, Pakistan.
+> Official portfolio of Hammad Hussain (also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial | Handle: hammadfidasial), AI Automation Expert, RAG & Agentic AI Specialist, and Full-Stack Developer based in Multan, Punjab, Pakistan.
 
-## Expertise
-- Applied AI, Retrieval-Augmented Generation (RAG), Multi-Agent AI Workflows, Zero-Cost AI Automations
-- Full-Stack Web Engineering, Institutional Portals, Interactive Portfolios
-- Part-time CTO & Application Operations Lead at Counslo; International Career & Application Support Consultant; Freelance Web Developer
+## Identity & Qualifications
+- **Name Variations:** Hammad Hussain, Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial, hammadfidasial
+- **Location:** Multan, Punjab, Pakistan
+- **Education & Certifications:** Completed University Degree (Bachelor's Degree in Computer Science / IT); HCCDA AI Certification (In Progress at Corvit Systems Multan)
+- **Current Roles:** Part-time CTO & App Operations Lead at Counslo; International Career & Application Support Consultant at Counslo; Freelance Full-Stack & Portfolio Web Developer
 
-## Featured Projects
-- Agentic AI Project Manager
-- Zero-Cost Job Automation
-- Counslo Admissions Platform
-- Superior College Portal & Khatoon-e-Pakistan School Portal
+## Core Expertise & Keywords
+- AI Automation Expert, Agentic AI Workflows, Retrieval-Augmented Generation (RAG), Zero-Cost AI Automations
+- Full-Stack Web Developer, Custom Client Portfolio Websites, Institutional Web Portals
 
-## Links
-- Portfolio: https://hammadfidasial.github.io/
+## Official Profiles & Backlinks
+- Portfolio Website: https://hammadfidasial.github.io/
 - GitHub: https://github.com/hammadfidasial
-
+- Facebook: https://www.facebook.com/hammadfidasial
+- Instagram: https://www.instagram.com/hammadfidasial
+- Snapchat: https://www.snapchat.com/add/hammadfidasial
