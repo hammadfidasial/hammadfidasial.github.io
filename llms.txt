@@ -1,16 +1,17 @@
-﻿# Hammad Hussain - AI Automation Expert & Full-Stack Developer
+﻿# Hammad Hussain - Self-Employed AI Automation Expert & Full-Stack Web Developer
 
-> Official portfolio of Hammad Hussain (also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial | Handle: hammadfidasial), AI Automation Expert, RAG & Agentic AI Specialist, and Full-Stack Developer based in Multan, Punjab, Pakistan.
+> Official portfolio of Hammad Hussain (also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial | Handle: hammadfidasial), Self-Employed Freelance AI Automation Expert, Full-Stack & Portfolio Web Developer, and Part-Time International Career & Application Support Consultant based in Multan, Punjab, Pakistan.
 
 ## Identity & Qualifications
 - **Name Variations:** Hammad Hussain, Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial, hammadfidasial
 - **Location:** Multan, Punjab, Pakistan
 - **Education & Certifications:** Completed University Degree (Bachelor's Degree in Computer Science / IT); HCCDA AI Certification (In Progress at Corvit Systems Multan)
-- **Current Roles:** Part-time CTO & App Operations Lead at Counslo; International Career & Application Support Consultant at Counslo; Freelance Full-Stack & Portfolio Web Developer
+- **Work & Roles:** Self-Employed Freelance AI Automation Expert, Full-Stack & Portfolio Web Developer (available globally for client projects); Part-Time International Career & Application Support Consultant
 
-## Core Expertise & Keywords
+## Core Services & Keywords
 - AI Automation Expert, Agentic AI Workflows, Retrieval-Augmented Generation (RAG), Zero-Cost AI Automations
-- Full-Stack Web Developer, Custom Client Portfolio Websites, Institutional Web Portals
+- Full-Stack Web Development, Custom Client Portfolio Website Development, Freelance Web Engineering
+- Part-Time International Career & Application Support Consulting
 
 ## Official Profiles & Backlinks
 - Portfolio Website: https://hammadfidasial.github.io/
