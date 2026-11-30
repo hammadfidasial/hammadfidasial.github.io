@@ -1,6 +1,6 @@
 ﻿# Hammad Hussain - AI Automation & Full-Stack Developer
 
-> Official portfolio of Hammad Hussain (GitHub: hammadfidasial), AI Automation Engineer, RAG & Agentic AI Specialist, and Full-Stack Developer based in Multan, Pakistan.
+> Official portfolio of Hammad Hussain (also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial, GitHub: hammadfidasial), AI Automation Engineer, RAG & Agentic AI Specialist, and Full-Stack Developer based in Multan, Pakistan.
 
 ## Expertise
 - Applied AI, Retrieval-Augmented Generation (RAG), Multi-Agent AI Workflows, Zero-Cost AI Automations
@@ -16,3 +16,4 @@
 ## Links
 - Portfolio: https://hammadfidasial.github.io/
 - GitHub: https://github.com/hammadfidasial
+
