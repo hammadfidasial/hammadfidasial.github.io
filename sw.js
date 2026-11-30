@@ -1,1 +1,28 @@
-﻿const CACHE_NAME='hammad-portfolio-offline-v1',OFFLINE_URL='/offline.html';self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.add(OFFLINE_URL)));self.skipWaiting()});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))));self.clients.claim()});self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match(OFFLINE_URL)))});
+const CACHE_PREFIX = 'hammad-portfolio-offline-';
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const OFFLINE_URL = '/offline.html';
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.add(OFFLINE_URL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys
+        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.mode === 'navigate') {
+    event.respondWith(fetch(event.request)
+      .catch(() => caches.match(OFFLINE_URL, { cacheName: CACHE_NAME })));
+  }
+});

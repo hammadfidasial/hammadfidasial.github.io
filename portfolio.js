@@ -264,7 +264,7 @@ if ('IntersectionObserver' in window) {
       });
     }, { threshold: [0, .12] });
 
-    document.querySelectorAll('.project, .tech-stack-card, .timeline > li, .credential-card, .footer-wordmark')
+    document.querySelectorAll('.project, .tech-stack-card, .timeline > li, .credential-card')
       .forEach((item) => itemObserver.observe(item));
   }
 }
