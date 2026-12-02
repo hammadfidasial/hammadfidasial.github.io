@@ -1,21 +1,24 @@
-﻿# Hammad Hussain - Self-Employed Freelance AI Automation Expert & Full-Stack / Portfolio Web Developer
+# Hammad Hussain Portfolio
 
-> Official portfolio of Hammad Hussain (also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial | Handle: hammadfidasial), Self-Employed Freelance AI Automation Expert, Full-Stack & Portfolio Web Developer, and Part-Time International Career & Application Support Consultant based in Multan, Punjab, Pakistan.
+> Official portfolio of Hammad Hussain, a freelance AI automation and full-stack developer based in Multan, Pakistan. He builds n8n workflows, AI agents, retrieval-augmented generation (RAG) assistants, web portals, and portfolio websites.
 
-## Identity & Qualifications
-- **Name Variations:** Hammad Hussain, Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial, hammadfidasial
-- **Location:** Multan, Punjab, Pakistan
-- **Education & Certifications:** Completed University Degree (Bachelor's Degree in Computer Science / IT); HCCDA AI Certification (In Progress at Corvit Systems Multan)
-- **Work & Roles:** Self-Employed Freelance AI Automation Expert, Full-Stack & Portfolio Web Developer (available globally for client projects); Part-Time International Career & Application Support Consultant
+Hammad Hussain is also known as Mahar Hammad Hussain Sial and Hammad Fida Sial. He holds a BS in Computer Science from the University of Southern Punjab and works part-time in international career and application support.
 
-## Core Services & Keywords
-- AI Automation Expert, Agentic AI Workflows, Retrieval-Augmented Generation (RAG), Zero-Cost AI Automations
-- Full-Stack Web Development, Custom Client Portfolio Website Development, Freelance Web Engineering
-- Part-Time International Career & Application Support Consulting
+## Portfolio
 
-## Official Profiles
-- [Portfolio Website](https://hammadfidasial.github.io/)
-- [GitHub](https://github.com/hammadfidasial)
-- [LinkedIn](https://www.linkedin.com/in/maharhammadhussainsial)
-- [Instagram](https://www.instagram.com/maharhammadhussainsial/)
-- [Facebook](https://www.facebook.com/maharhammadhussainsial)
+- [Home](https://hammadfidasial.github.io/): Public profile and portfolio.
+- [Freelance services](https://hammadfidasial.github.io/#hire-me): Websites, AI automation, and full-stack applications.
+- [Education and credentials](https://hammadfidasial.github.io/#certifications): Education and certificates listed on the portfolio.
+- [Contact](https://hammadfidasial.github.io/#contact): Current contact options for project enquiries.
+
+## Project case studies
+
+- [KPS School Portal](https://hammadfidasial.github.io/projects/kps-school-portal/): How Hammad Hussain built the KPS School Portal for attendance, timetables, and approved exam results with Next.js and Supabase.
+- [WhatsApp Personal Assistant](https://hammadfidasial.github.io/projects/whatsapp-personal-assistant/): How Hammad Hussain used n8n and the WhatsApp Business API to connect Gmail, Google Contacts, and Google Calendar in one chat.
+- [Zero-Cost Job Automation](https://hammadfidasial.github.io/projects/zero-cost-job-automation/): A Google Sheets and Apps Script job application system that creates Gmail drafts, builds portal application kits, and tracks replies.
+
+## Public profiles and code
+
+- [GitHub profile](https://github.com/hammadfidasial)
+- [LinkedIn profile](https://www.linkedin.com/in/maharhammadhussainsial)
+- [SEO Content Writing Playbook](https://github.com/hammadfidasial/seo-content-writing-playbook): Open-source instructions and templates for keyword research, briefs, and content audits.

@@ -776,11 +776,16 @@ const caseTitle = document.querySelector('#case-title');
 const caseCategory = document.querySelector('#case-category');
 
 if (typeof caseDialog.showModal === 'function') {
-  document.querySelectorAll('[data-case]').forEach((button) => {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const study = studies[button.dataset.case];
-      const project = button.closest('.project');
+  document.querySelectorAll('[data-case]').forEach((trigger) => {
+    trigger.hidden = false;
+    trigger.addEventListener('click', (event) => {
+      const isCaseLink = trigger instanceof HTMLAnchorElement;
+      if (isCaseLink && (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey)) return;
+      if (isCaseLink) event.preventDefault();
+
+      const study = studies[trigger.dataset.case];
+      const project = trigger.closest('.project');
       caseTitle.textContent = project.querySelector('h3').textContent;
       caseCategory.textContent = project.querySelector('.project-type').textContent;
 
@@ -793,6 +798,14 @@ if (typeof caseDialog.showModal === 'function') {
         list.append(item);
       });
       caseBody.replaceChildren(summary, list);
+
+      if (isCaseLink) {
+        const fullCase = document.createElement('a');
+        fullCase.href = trigger.href;
+        fullCase.className = 'button primary';
+        fullCase.textContent = 'Read full case study';
+        caseBody.append(fullCase);
+      }
 
       const liveLink = project.querySelector('.project-live-link');
       if (liveLink) {
