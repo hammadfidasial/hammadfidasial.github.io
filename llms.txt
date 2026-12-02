@@ -2,14 +2,20 @@
 
 > Official portfolio of Hammad Hussain, a freelance AI automation and full-stack developer based in Multan, Pakistan. He builds n8n workflows, AI agents, retrieval-augmented generation (RAG) assistants, web portals, and portfolio websites.
 
-Hammad Hussain is also known as Mahar Hammad Hussain Sial and Hammad Fida Sial. He holds a BS in Computer Science from the University of Southern Punjab and works part-time in international career and application support.
+Hammad Hussain is also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, and حماد حسین. He holds a BS in Computer Science from the University of Southern Punjab and works part-time in international career and application support.
 
 ## Portfolio
 
 - [Home](https://hammadfidasial.github.io/): Public profile and portfolio.
 - [Freelance services](https://hammadfidasial.github.io/#hire-me): Websites, AI automation, and full-stack applications.
 - [Education and credentials](https://hammadfidasial.github.io/#certifications): Education and certificates listed on the portfolio.
-- [Contact](https://hammadfidasial.github.io/#contact): Current contact options for project enquiries.
+- [Official contact](https://hammadfidasial.github.io/contact/): hammadfida1@gmail.com and +92 318 545 7325 for freelance project enquiries.
+
+## Services
+
+- [AI Automation & n8n Workflows](https://hammadfidasial.github.io/services/ai-automation/): Hire Hammad Hussain for n8n workflow automation, API integrations, WhatsApp assistants, and document Q&A using RAG.
+- [Full-Stack Web Development](https://hammadfidasial.github.io/services/full-stack-development/): Hire Hammad Hussain for Next.js and Supabase web portals, dashboards, and custom applications with user roles and approval workflows.
+- [Portfolio Website Development](https://hammadfidasial.github.io/services/portfolio-websites/): Custom portfolio websites for professionals and consultants, with case studies, mobile-friendly layouts, and technical SEO foundations.
 
 ## Project case studies
 

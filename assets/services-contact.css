@@ -106,3 +106,19 @@
 @media (prefers-reduced-motion: reduce) {
   .hire-card:hover, .hire-card:hover .hire-card-link > span { transform: none; }
 }
+
+.contact-direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+.contact-direct a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.contact-direct a:hover {
+  color: var(--accent);
+}

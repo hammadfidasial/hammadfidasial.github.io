@@ -1,0 +1,46 @@
+.analytics-notice {
+  position: fixed;
+  z-index: 20;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(26.5rem, calc(100% - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--line, #2c474a);
+  border-radius: .8rem;
+  background: var(--surface, #0f1f24);
+  color: var(--text, #f5f6ef);
+  box-shadow: 0 8px 32px var(--shadow, #0006);
+}
+.analytics-notice h2 {
+  margin: 0 0 .3rem;
+  font-size: 1.05rem;
+}
+.analytics-notice p {
+  margin: 0 0 .7rem;
+  color: var(--muted, #b5c8c8);
+  font-size: .84rem;
+  line-height: 1.45;
+}
+.analytics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.analytics-actions .button {
+  min-height: 44px;
+  padding: .45rem .8rem;
+}
+.analytics-preferences {
+  border: 0;
+  padding: .3rem 0;
+  background: transparent;
+  color: var(--muted, #b5c8c8);
+  font: inherit;
+  font-size: .84rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.analytics-preferences:hover {
+  color: var(--accent, #8df1d0);
+}
