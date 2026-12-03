@@ -1,6 +1,5 @@
 .hire-section { border-top: 1px solid var(--line); }
 .hire-section .unified-sec-head { gap: 18px; }
-.hire-intro { max-width: 68ch; color: var(--muted); }
 .hire-card {
   display: flex;
   flex-direction: column;
@@ -12,15 +11,11 @@
   background-image: linear-gradient(155deg, color-mix(in srgb, var(--accent) 6%, var(--surface)), transparent 55%);
   transition: transform .26s cubic-bezier(.22,1,.36,1), border-color .26s ease, box-shadow .26s ease;
 }
-.hire-index {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  margin-bottom: clamp(14px, 2vw, 24px);
+.hire-category {
+  margin-bottom: 12px;
   color: var(--accent);
   font: 650 .8125rem/1.45 ui-monospace, monospace;
 }
-.hire-index > span:first-child { font-variant-numeric: tabular-nums; }
 .hire-value { margin-top: 10px; color: var(--muted); }
 .hire-details { margin-top: auto; padding-top: clamp(18px, 2vw, 28px); }
 .hire-deliverables { padding: 0; }

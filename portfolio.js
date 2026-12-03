@@ -810,7 +810,7 @@ if (typeof caseDialog.showModal === 'function') {
       const liveLink = project.querySelector('.project-live-link');
       if (liveLink) {
         const link = liveLink.cloneNode(true);
-        link.className = 'button secondary';
+        link.className = 'case-link';
         caseBody.append(link);
       }
 
@@ -893,16 +893,11 @@ document.querySelectorAll('.education-list .credential-card').forEach((card) => 
       else back.setAttribute('inert', '');
     }
   };
-  card.addEventListener('click', () => {
+  card.addEventListener('click', (event) => {
+    if (event.target.closest('a')) return;
     setFlipped(!card.classList.contains('is-flipped'));
   });
   if (btn) {
     btn.removeAttribute('hidden');
-    btn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        setFlipped(!card.classList.contains('is-flipped'));
-      }
-    });
   }
 });
