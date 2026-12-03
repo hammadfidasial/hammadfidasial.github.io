@@ -563,8 +563,8 @@
 .contact-button svg { flex: none; }
 .contact-button span { min-width: 0; overflow-wrap: anywhere; }
 .contact-button:hover { background: color-mix(in srgb, var(--accent) 88%, var(--surface)); }
-.contact-email { background: transparent; border-color: var(--line); color: var(--text); }
-.contact-email:hover { background: var(--surface-raised); border-color: var(--accent); }
+.contact-button-outline { background: transparent; border-color: var(--line); color: var(--text); }
+.contact-button-outline:hover { background: var(--surface-raised); border-color: var(--accent); }
 .site-footer {
   padding-block: 18px;
   border-top: 1px solid var(--line);
@@ -1078,19 +1078,24 @@ section:is(.section, .contact) .unified-sec-head {
   .hire-card:hover, .hire-card:hover .hire-card-link > span { transform: none; }
 }
 
-.contact-direct {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem 1rem;
-  margin: 0;
+.contact-brief-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  gap: .55rem;
+  min-height: 44px;
+  max-width: 100%;
+  margin-block: -2px;
+  padding-inline: .5rem;
   color: var(--muted);
-  font-size: .86rem;
+  font-size: .875rem;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: color .2s ease;
 }
-.contact-direct a {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-.contact-direct a:hover {
+.contact-brief-link:is(:hover, :focus-visible) {
   color: var(--accent);
 }
 
