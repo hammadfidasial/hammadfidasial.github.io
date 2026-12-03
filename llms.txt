@@ -7,15 +7,16 @@ Hammad Hussain is also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, and
 ## Portfolio
 
 - [Home](https://hammadfidasial.github.io/): Public profile and portfolio.
+- [Hire Hammad Hussain](https://hammadfidasial.github.io/#hire-me): Explore freelance services and start a project enquiry.
 - [Freelance services](https://hammadfidasial.github.io/#hire-me): Websites, AI automation, and full-stack applications.
 - [Education and credentials](https://hammadfidasial.github.io/#certifications): Education and certificates listed on the portfolio.
 - [Official contact](https://hammadfidasial.github.io/contact/): hammadfida1@gmail.com and +92 318 545 7325 for freelance project enquiries.
 
 ## Services
 
-- [AI Automation & n8n Workflows](https://hammadfidasial.github.io/services/ai-automation/): Hire Hammad Hussain for n8n workflow automation, API integrations, WhatsApp assistants, and document Q&A using RAG.
+- [AI Automation & RAG Workflows](https://hammadfidasial.github.io/services/ai-automation/): Hire Hammad Hussain for n8n workflow automation, API integrations, WhatsApp assistants, and document Q&A using RAG.
 - [AI-Assisted Full-Stack Development](https://hammadfidasial.github.io/services/full-stack-development/): Hire Hammad Hussain for Next.js and Supabase web portals, dashboards, and custom applications with user roles and approval workflows.
-- [Portfolio Website Development](https://hammadfidasial.github.io/services/portfolio-websites/): Custom portfolio websites for professionals and consultants, with case studies, mobile-friendly layouts, and technical SEO foundations.
+- [Custom Portfolio & Business Websites](https://hammadfidasial.github.io/services/portfolio-websites/): Custom portfolio websites for professionals and consultants, with case studies, mobile-friendly layouts, and technical SEO foundations.
 
 ## Project case studies
 
@@ -27,4 +28,10 @@ Hammad Hussain is also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, and
 
 - [GitHub profile](https://github.com/hammadfidasial)
 - [LinkedIn profile](https://www.linkedin.com/in/maharhammadhussainsial)
+## Open-Source AI Skills
+
+- [Skills catalog](https://hammadfidasial.github.io/#open-source-skills): Four MIT-licensed agent skills with setup guides and examples.
 - [SEO Content Writing Playbook](https://github.com/hammadfidasial/seo-content-writing-playbook): Open-source instructions and templates for keyword research, briefs, and content audits.
+- [Claude Web Design Stack](https://github.com/hammadfidasial/claude-web-design-stack-skill): Build responsive websites in Claude Code and check layouts with Playwright.
+- [Desktop App Builder](https://github.com/hammadfidasial/desktop-app-builder-skill): Build, test, and package Electron desktop applications.
+- [Zero-Cost Job Automation Skill](https://github.com/hammadfidasial/zero-cost-job-automation-skill): Set up a Google Sheets tracker with Gmail drafts and portal application kits for review.

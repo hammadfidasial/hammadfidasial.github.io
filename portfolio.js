@@ -112,7 +112,7 @@ function updateNavigation() {
   navFrame = 0;
   header.classList.toggle('is-scrolled', window.scrollY > 24);
   const scanLine = window.scrollY + header.offsetHeight + 26;
-  let current = navigation[0].link;
+  let current = null;
 
   for (const { link, section } of navigation) {
     let position = 0;
@@ -125,7 +125,7 @@ function updateNavigation() {
 
   if (current !== activeLink) {
     activeLink?.removeAttribute('aria-current');
-    current.setAttribute('aria-current', 'location');
+    current?.setAttribute('aria-current', 'location');
     activeLink = current;
   }
 }

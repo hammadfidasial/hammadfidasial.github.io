@@ -267,12 +267,10 @@ img { display: block; max-width: 100%; }
 }
 .hero-intro { align-self: center; max-width: min(680px, 61%); }
 .hero-role { max-width: 58ch; margin-top: clamp(14px, 2.2vw, 25px); color: #9cf3d7; font-size: clamp(.875rem, 1.4vw, 1.125rem); font-weight: 650; line-height: 1.4; }
-.hero-quote {
-  margin: clamp(14px, 2vw, 24px) 0 0;
-  color: #f5f6ef;
-  font: 600 clamp(1.5rem, 3vw, 2.65rem)/1.08 Caveat, "Segoe Print", cursive;
-}
-.hero-quote em { color: #9cf3d7; font-style: normal; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(18px, 2.6vw, 30px); }
+.hero-actions .primary { background: #9cf3d7; color: #08221b; }
+.hero-actions .secondary { background: #091b20e8; border-color: #b3ddcf85; color: #f5f6ef; }
+.hero-actions .secondary:hover { border-color: #9cf3d7; }
 .eyebrow { color: var(--accent); font: 600 .875rem/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .065em; text-transform: uppercase; margin-bottom: 16px; }
 .hero h1 { font-size: clamp(3rem, 5.65vw, 5.8rem); font-weight: 720; line-height: .99; letter-spacing: -.077em; }
 .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 11px 19px; border: 1px solid transparent; border-radius: 5px; font-size: .9rem; font-weight: 650; text-align: center; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
@@ -878,7 +876,7 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 720px) {
   .contact-inner { grid-template-columns: minmax(0, 1fr); }
-  .hero-inner { min-height: 100svh; padding-block: clamp(152px, 27svh, 248px) 20px; }
+  .hero-inner { min-height: 100svh; padding-block: clamp(112px, 19svh, 180px) 20px; }
   .hero-intro { max-width: 520px; }
   .hero-bottom { justify-content: start; }
   .hero h1 { font-size: clamp(2rem, 9.4vw, 4.4rem); }
@@ -898,7 +896,6 @@ img { display: block; max-width: 100%; }
   .about .portrait { max-width: 235px; }
   .section-head { align-items: start; }
   .hero h1 { letter-spacing: -.072em; }
-  .hero-quote { font-size: clamp(1.375rem, 6.4vw, 1.9rem); }
 }
 @media (max-width: 390px) {
   .brand { white-space: normal; line-height: 1.05; }
