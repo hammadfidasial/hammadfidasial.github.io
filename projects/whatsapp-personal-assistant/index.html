@@ -23,7 +23,8 @@
   <meta name="twitter:image" content="https://hammadfidasial.github.io/assets/social/portfolio.jpg">
   <meta name="twitter:image:alt" content="Hammad Hussain portfolio card with portrait and developer title">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=bad40187">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2?v=3100e775" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/base.css?v=579827e3">
   <link rel="stylesheet" href="/assets/case-study.css">
   <script>
     try { if (localStorage.getItem('hammad-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
@@ -74,16 +75,15 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/analytics-consent.css?v=31dd9432">
   <script src="/assets/analytics-consent.js?v=af92d73e" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="case-site-header">
-    <div class="wrap">
+    <nav class="wrap" aria-label="Primary">
       <a href="/" class="case-brand"><img src="/assets/mark.svg" width="28" height="28" alt=""> Hammad Hussain</a>
       <a href="/#projects" class="case-back">Portfolio projects</a>
-    </div>
+    </nav>
   </header>
   <main id="main" class="wrap case-main" tabindex="-1">
     <article>
@@ -121,7 +121,7 @@
         </ul>
         <div class="case-actions">
           <a href="/contact/" class="button primary">Discuss a project</a>
-          <a href="/services/ai-automation/" class="case-link">AI Automation &amp; n8n Workflows</a>
+          <a href="/services/ai-automation/" class="case-link">AI Automation &amp; RAG Workflows</a>
         </div>
       </section>
     </article>

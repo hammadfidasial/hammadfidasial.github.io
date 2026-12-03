@@ -23,9 +23,9 @@
   <meta name="twitter:image" content="https://hammadfidasial.github.io/assets/social/portfolio.jpg">
   <meta name="twitter:image:alt" content="Hammad Hussain portfolio card with portrait and developer title">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=bad40187">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2?v=3100e775" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/base.css?v=579827e3">
   <link rel="stylesheet" href="/assets/case-study.css">
-  <link rel="stylesheet" href="/assets/analytics-consent.css?v=31dd9432">
   <script src="/assets/analytics-consent.js?v=af92d73e" defer></script>
   <script>
     try { if (localStorage.getItem('hammad-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
@@ -79,10 +79,10 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="case-site-header">
-    <div class="wrap">
+    <nav class="wrap" aria-label="Primary">
       <a href="/" class="case-brand"><img src="/assets/mark.svg" width="28" height="28" alt=""> Hammad Hussain</a>
       <a href="/#hire-me" class="case-back">Freelance services</a>
-    </div>
+    </nav>
   </header>
   <main class="wrap case-main" id="main" tabindex="-1">
     <header class="case-intro">
@@ -113,7 +113,7 @@
         <li><a href="/projects/kps-school-portal/">KPS School Portal</a><p>A school portal with separate staff and parent access and an exam publication workflow.</p></li>
         <li><a href="/#counslo-admissions-platform">Counslo Admissions Platform</a><p>A website and staff workspace that supports study-abroad admissions.</p></li>
       </ul>
-      <p><a href="/services/ai-automation/">AI Automation &amp; n8n Workflows</a> · <a href="/services/portfolio-websites/">Portfolio Website Development</a></p>
+      <p><a href="/services/ai-automation/">AI Automation &amp; RAG Workflows</a> · <a href="/services/portfolio-websites/">Custom Portfolio & Business Websites</a></p>
     </section>
   </main>
   <footer class="wrap">
