@@ -4,7 +4,7 @@
 
 # Hammad Hussain — Portfolio
 
-Source for [Hammad Hussain’s portfolio](https://hammadfidasial.github.io/), featuring AI automation, full-stack development, and open-source tools.
+Source for [Hammad Hussain’s portfolio](https://hammadfidasial.github.io/), featuring AI automation, AI-assisted full-stack development, and open-source tools.
 
 | Explore | What you’ll find |
 | --- | --- |
