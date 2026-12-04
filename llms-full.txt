@@ -1,0 +1,122 @@
+# Hammad Hussain — official portfolio profile
+
+> Hammad Hussain is a freelance AI-assisted full-stack developer and AI automation specialist based in Multan, Pakistan. He builds AI agents, RAG assistants, web portals, and portfolio websites. He also works part-time in international career and application support.
+
+Canonical source: [Official portfolio](https://hammadfidasial.github.io/). Updated 2026-12-04.
+
+## Identity and official profiles
+
+- **Name:** Hammad Hussain
+- **Also known as:** Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial, hammadfidasial, حماد حسین
+- **Role:** Freelance AI-Assisted Full-Stack Developer
+- **Location:** Multan, Punjab, Pakistan. Works remotely with clients worldwide.
+- **Education:** Bachelor of Science in Computer Science, University of Southern Punjab, Multan.
+- [GitHub](https://github.com/hammadfidasial)
+- [LinkedIn](https://www.linkedin.com/in/maharhammadhussainsial)
+- [Instagram](https://www.instagram.com/maharhammadhussainsial/)
+- [Facebook](https://www.facebook.com/maharhammadhussainsial)
+
+## Freelance services
+
+- [Custom Portfolio & Business Websites](https://hammadfidasial.github.io/services/portfolio-websites/): High-speed personal portfolios, agency sites, and landing pages engineered with modern UI and technical SEO/AI-search readiness.
+- [AI Automation & RAG Workflows](https://hammadfidasial.github.io/services/ai-automation/): Custom AI agents, document Q&A (RAG) assistants, and automated workflows that reduce repetitive manual tasks.
+- [AI-Assisted Full-Stack Development](https://hammadfidasial.github.io/services/full-stack-development/): End-to-end web portals, dashboards, and scalable backend-to-frontend systems tailored to your business workflow.
+
+## Projects (13)
+
+- [KPS School Portal](https://hammadfidasial.github.io/#kps-school-portal): School portal for attendance, timetables, and exam results. Teachers submit marks, the principal approves them, and parents see published results. Stack: Next.js, TypeScript, Supabase, Vercel. Links: [View case study](https://hammadfidasial.github.io/projects/kps-school-portal/), [Open school portal](https://kps-school-portal.vercel.app/login).
+- [Superior College Portal](https://hammadfidasial.github.io/#superior-college-portal): A shared portal for students, faculty, and administrators to manage classes, attendance, results, and fees. Links: [Open college portal](https://superior-portal-management.vercel.app/).
+- [Counslo Admissions Platform](https://hammadfidasial.github.io/#counslo-admissions-platform): Study-abroad applicants can find universities and track applications. Staff manage admissions in a shared workspace. Stack: Next.js, TypeScript, Vercel, Supabase. Links: [Open Counslo](https://counslo-website.vercel.app/).
+- [Agentic AI Project Manager](https://hammadfidasial.github.io/#agentic-ai-project-manager): A Flutter app that uses team capacity to suggest task assignments and deadlines. Stack: Flutter, Dart, Firebase, Agentic AI.
+- [WhatsApp Personal Assistant](https://hammadfidasial.github.io/#whatsapp-personal-assistant): Handle Gmail, contacts, and Google Calendar from a single WhatsApp conversation. Stack: n8n, WhatsApp Business API, Google Workspace. Links: [View case study](https://hammadfidasial.github.io/projects/whatsapp-personal-assistant/).
+- [Zero-Cost Job Automation](https://hammadfidasial.github.io/#zero-cost-job-automation): A job application workflow designed around free tiers. It prepares Gmail drafts for review, builds portal application kits, checks for expired links, and syncs replies to Google Sheets. Stack: Google Sheets, Apps Script, Gemini API, Simplify Copilot. Links: [View case study](https://hammadfidasial.github.io/projects/zero-cost-job-automation/), [View on GitHub](https://github.com/hammadfidasial/zero-cost-job-automation).
+- [Dr. Ansha Khadim Portfolio](https://hammadfidasial.github.io/#ansha-khadim-portfolio): Physiotherapist profile covering clinical practice, education, and research interests.
+- [Instagram Sales & Support](https://hammadfidasial.github.io/#instagram-sales-support): An Instagram assistant that answers voice messages, handles orders, and reads payment receipts with OCR. Stack: n8n, Meta API, OCR, Voice AI.
+- [Khatoon-e-Pakistan School Website](https://hammadfidasial.github.io/#khatoon-e-pakistan-school-website): School website with academic information, staff details, announcements, and a campus gallery. Links: [Open school website](https://lms.khatoonepakistan.workers.dev/).
+- [AI Automation Portfolio](https://hammadfidasial.github.io/#ai-automation-portfolio): A showcase of AI agents, workflow automations, and interactive demos. Links: [Open automation portfolio](https://ai.hammadfidasial.workers.dev/).
+- [Dr. Haseeb Arshad Portfolio](https://hammadfidasial.github.io/#haseeb-arshad-portfolio): A professional website in development for physiotherapist Dr. Haseeb Arshad. It will bring his qualifications and clinical experience together for recruiters.
+- [Dr. Samraiz Ramzan Portfolio](https://hammadfidasial.github.io/#samraiz-ramzan-portfolio): A physician portfolio in development for Dr. Samraiz Ramzan. It will summarize his medical training and clinical roles for recruiters reviewing his experience.
+- [Ali Safdar Portfolio](https://hammadfidasial.github.io/#ali-safdar-portfolio): A mechanical engineering portfolio in development for Ali Safdar. It will organize his engineering experience, technical skills, and selected projects for hiring teams.
+
+## Published project case studies (3)
+
+- [KPS School Portal](https://hammadfidasial.github.io/projects/kps-school-portal/): See how Hammad Hussain built a school portal with Next.js and Supabase for enrolment, attendance, timetables, and approved exam results.
+- [WhatsApp Personal Assistant](https://hammadfidasial.github.io/projects/whatsapp-personal-assistant/): See how the WhatsApp Personal Assistant uses n8n and the WhatsApp Business API to bring Gmail, Google Contacts, and Google Calendar into one chat.
+- [Zero-Cost Job Automation](https://hammadfidasial.github.io/projects/zero-cost-job-automation/): Explore a Google Sheets, Apps Script, and Gemini workflow that drafts Gmail applications for review, builds portal application kits, and tracks replies.
+
+## Open-source AI skills (4)
+
+- [SEO Content Writing Playbook](https://github.com/hammadfidasial/seo-content-writing-playbook): Turn a search query into a content brief, draft, or on-page audit.
+- [Claude Web Design Stack](https://github.com/hammadfidasial/claude-web-design-stack-skill): Build a site with Claude Code and check desktop and mobile layouts with Playwright.
+- [Desktop App Builder](https://github.com/hammadfidasial/desktop-app-builder-skill): Build, test, and package an Electron app for Windows, macOS, or Linux.
+- [Zero-Cost Job Automation Skill](https://github.com/hammadfidasial/zero-cost-job-automation-skill): Set up a Google Sheets job tracker and prepare Gmail drafts and portal application kits for review.
+
+## Professional experience
+
+Source: [Experience](https://hammadfidasial.github.io/#experience).
+
+- **International Career & Application Support Consultant** — Oct 2026 – Present | Counslo Educating Generations · Part-time | Advise on career pathways and eligibility, and support application preparation, documentation review and market research.
+- **Freelance Web & AI Automation Developer** — Feb 2026 – Present | Self-employed | Build client websites, AI agents, n8n automations, RAG assistants and Meta API integrations.
+- **Research & Development Intern** — Aug – Oct 2025 | Counslo Educating Generations | Researched career pathways and study-abroad options to support counselling resources.
+- **E-Commerce & Data Manager** — Jan – Aug 2025 | Prime Information Technology Group | Managed website maintenance, online retail operations, merchandising and business data.
+
+## Education
+
+- [Bachelor of Science in Computer Science (BSCS)](https://hammadfidasial.github.io/#edu-bscs): University of Southern Punjab, Multan. 1 Mar 2022 – 28 Feb 2026. CGPA 3.25 · 45 courses completed. Transcript issued 12 Oct 2026.
+- [Intermediate (FSc Pre-Engineering)](https://hammadfidasial.github.io/#edu-fsc): Global H.S.S. of Science (For Boys), Mailsi · BISE Multan. 2018–2020. Marks 577 / 1,100. Issued 22 Sep 2020.
+- [Matriculation (Science)](https://hammadfidasial.github.io/#edu-matric): Govt. Public High School Dokota, Mailsi · BISE Multan. 2016–2018. Marks 933 / 1,100 · Grade A+. Issued 21 Jul 2018.
+
+## Certifications and courses (21 entries)
+
+Source: [Professional credentials](https://hammadfidasial.github.io/#certifications). Training in progress and unavailable certificate files are marked as published on the portfolio.
+
+- [One Million Prompters](https://hammadfidasial.github.io/#credential-prompters): Dubai Future Foundation & DCAI. 2026. [View PDF Certificate](https://hammadfidasial.github.io/assets/certificates/one-million-prompters.pdf)
+- [Introduction to Generative AI Studio](https://hammadfidasial.github.io/#credential-genai): Google Cloud via Simplilearn SkillUP. 2026. [View Certificate](https://hammadfidasial.github.io/assets/certificates/introduction-to-generative-ai-studio.png)
+- [Huawei Certified Cloud Developer Associate – AI (HCCDA-AI)](https://hammadfidasial.github.io/#credential-huawei): Corvit Systems, Multan. 2026. Training in progress.
+- [AI Agents & Automation for Beginners](https://hammadfidasial.github.io/#credential-agents): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-9AED1E. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-9aed1e.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-9AED1E)
+- [RAG Engineering: Build AI That Knows Your Data](https://hammadfidasial.github.io/#credential-rag): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-782D2C. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-782d2c.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-782D2C)
+- [Certification in Prompt Engineering (BTA-CPE)](https://hammadfidasial.github.io/#credential-prompt): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-17D3EE. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-17d3ee.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-17D3EE)
+- [Introduction to Generative AI](https://hammadfidasial.github.io/#credential-gen-ai-intro): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-1124C2. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-1124c2.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-1124C2)
+- [No Code: Build Anything Without Coding](https://hammadfidasial.github.io/#credential-no-code): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-298135. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-298135.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-298135)
+- [AI for Students: From Learning to Earning](https://hammadfidasial.github.io/#credential-students): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-3C64DC. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-3c64dc.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-3C64DC)
+- [AI for Content Creation](https://hammadfidasial.github.io/#credential-content): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-3F909A. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-3f909a.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-3F909A)
+- [AI for Doctors & Researchers](https://hammadfidasial.github.io/#credential-doctors): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-5EC1E7. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-5ec1e7.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-5EC1E7)
+- [Applied AI in Law](https://hammadfidasial.github.io/#credential-law): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-70F1D3. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-70f1d3.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-70F1D3)
+- [Intro to AI for Humans](https://hammadfidasial.github.io/#credential-ai-humans): BeyondTahir Academy. 22 Oct 2026. Credential ID BTA-2026-FB72E5. [View Certificate](https://hammadfidasial.github.io/assets/certificates/bta-2026-fb72e5.png) · [Verify certificate](https://academy.beyondtahir.com/verify/BTA-2026-FB72E5)
+- [AI Social Media Marketing](https://hammadfidasial.github.io/#credential-marketing): NDA Digital Skills. 6 Jun 2026 · 1.5-month course. Credential ID 22840. [View PDF Certificate](https://hammadfidasial.github.io/assets/certificates/nda-22840.pdf) · [Verify on NDA portal](https://portal.nda.com.pk/)
+- [SEO Content Writing With AI](https://hammadfidasial.github.io/#credential-seo): NDA Digital Skills. 6 Jun 2026 · 1.5-month course. Credential ID 48617. [View PDF Certificate](https://hammadfidasial.github.io/assets/certificates/nda-48617.pdf) · [Verify on NDA portal](https://portal.nda.com.pk/)
+- [Video Editing & AI](https://hammadfidasial.github.io/#credential-video): NDA Digital Skills. 6 Jun 2026 · 1.5-month course. Credential ID 10469. [View PDF Certificate](https://hammadfidasial.github.io/assets/certificates/nda-10469.pdf) · [Verify on NDA portal](https://portal.nda.com.pk/)
+- [Canva & Freelancing](https://hammadfidasial.github.io/#credential-canva): NDA Digital Skills. 6 Jun 2026 · 1.5-month course. Credential ID 57595. [View PDF Certificate](https://hammadfidasial.github.io/assets/certificates/nda-57595.pdf) · [Verify on NDA portal](https://portal.nda.com.pk/)
+- [Microsoft Office](https://hammadfidasial.github.io/#credential-office): NDA Digital Skills. 6 Jun 2026 · 1.5-month course. Credential ID 96386. [View PDF Certificate](https://hammadfidasial.github.io/assets/certificates/nda-96386.pdf) · [Verify on NDA portal](https://portal.nda.com.pk/)
+- [Spoken English](https://hammadfidasial.github.io/#credential-english): NDA Digital Skills. 6 Jun 2026 · 1.5-month course. Credential ID 38966. [View PDF Certificate](https://hammadfidasial.github.io/assets/certificates/nda-38966.pdf) · [Verify on NDA portal](https://portal.nda.com.pk/)
+- [Cisco Certified Network Associate (CCNA)](https://hammadfidasial.github.io/#credential-ccna): Corvit Systems, Islamabad. 2021. Certificate file unavailable.
+- [Microsoft Certified Systems Engineer (MCSE)](https://hammadfidasial.github.io/#credential-mcse): Corvit Systems, Islamabad. 2021. Certificate file unavailable.
+
+## Frequently asked questions
+
+### Who is Hammad Hussain?
+
+Hammad Hussain, also known as Mahar Hammad Hussain Sial and Hammad Fida Sial, is a freelance AI-assisted full-stack developer and AI automation specialist based in Multan, Pakistan. He publishes open-source work as hammadfidasial and works part-time in international career and application support.
+
+### What can Hammad Hussain build for my business?
+
+Hammad builds AI workflows using n8n and APIs, assistants that answer questions from documents, and full-stack web applications such as school portals, dashboards, and portfolio websites. See freelance services and selected projects for examples.
+
+### Can Hammad connect an AI workflow to the tools my team already uses?
+
+Yes. Hammad builds workflows that connect tools such as Gmail, Google Calendar, and WhatsApp. His WhatsApp assistant case study explains how n8n brings these services into one chat interface.
+
+### Does Hammad Hussain work with clients outside Pakistan?
+
+Yes. Hammad works remotely with clients worldwide. The starting point is a discussion about the problem, the tools already in use, the expected deliverables, and the timeline.
+
+### How do I contact Hammad Hussain about a freelance project?
+
+For freelance enquiries, email hammadfida1@gmail.com or call +92 318 545 7325. The official contact page also has WhatsApp and what to include in a project enquiry.
+
+## Official contact
+
+- [Contact page](https://hammadfidasial.github.io/contact/)
+- Email: [hammadfida1@gmail.com](mailto:hammadfida1@gmail.com)
+- Phone: [+92 318 545 7325](tel:+923185457325)
+- [WhatsApp](https://wa.me/923185457325)

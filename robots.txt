@@ -1,4 +1,12 @@
+# Public portfolio pages are open to search indexing and AI search retrieval.
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
 Allow: /
 
 Sitemap: https://hammadfidasial.github.io/sitemap.xml

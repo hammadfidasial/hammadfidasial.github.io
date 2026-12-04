@@ -2,7 +2,9 @@
 
 > Official portfolio of Hammad Hussain, a freelance AI-assisted full-stack developer and AI automation specialist based in Multan, Pakistan. He builds n8n workflows, AI agents, retrieval-augmented generation (RAG) assistants, web portals, and portfolio websites.
 
-Hammad Hussain is also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, and حماد حسین. He holds a BS in Computer Science from the University of Southern Punjab and works part-time in international career and application support.
+Hammad Hussain is also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, hammadfidasial, Hammad Sial, and حماد حسین. He holds a BS in Computer Science from the University of Southern Punjab and works part-time in international career and application support.
+
+- [Full portfolio profile](https://hammadfidasial.github.io/llms-full.txt): Project, service, credential, and contact details with source links.
 
 ## Portfolio
 
@@ -27,6 +29,9 @@ Hammad Hussain is also known as Mahar Hammad Hussain Sial, Hammad Fida Sial, and
 
 - [GitHub profile](https://github.com/hammadfidasial)
 - [LinkedIn profile](https://www.linkedin.com/in/maharhammadhussainsial)
+- [Instagram profile](https://www.instagram.com/maharhammadhussainsial/)
+- [Facebook profile](https://www.facebook.com/maharhammadhussainsial)
+
 ## Open-Source AI Skills
 
 - [Skills catalog](https://hammadfidasial.github.io/#open-source-skills): Four MIT-licensed agent skills with setup guides and examples.
