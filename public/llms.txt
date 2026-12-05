@@ -1,0 +1,52 @@
+# Hammad Hussain — AI-Assisted Full-Stack Developer & AI Automation Specialist
+
+> Portfolio & engineering profile of Hammad Hussain (Mahar Hammad Hussain Sial / hammadfidasial), based in Multan, Punjab, Pakistan. Founder of Brevta Systems.
+
+## Contact & Identity
+- Name: Hammad Hussain
+- Location: Multan, Punjab, Pakistan (Asia/Karachi, PKT)
+- Email: hammadfida1@gmail.com
+- Phone / WhatsApp: +92 339 5121005 (https://wa.me/923395121005)
+- Website: https://hammadfidasial.github.io/
+- GitHub: https://github.com/hammadfidasial
+- LinkedIn: https://www.linkedin.com/in/maharhammadhussainsial/
+- Instagram: https://www.instagram.com/maharhammadhussainsial/
+
+## Core Services
+1. Custom Portfolio & Business Websites — High-speed personal portfolios, agency sites, and landing pages engineered with GSAP/Lenis motion and technical SEO/AEO/GEO readiness.
+2. AI Automation & RAG Workflows — Custom AI agents, document Q&A (RAG) assistants, n8n pipelines, and Meta Graph API / WhatsApp integrations.
+3. AI-Assisted Full-Stack Development — End-to-end web portals, dashboards, and scalable Next.js + Supabase systems.
+
+## Technical Skills & Engineering Domains
+- Applied AI & RAG: Python, Gemini API, RAG & Vector DBs, Prompt Engineering, Agentic AI, OCR
+- Workflow Automation: n8n, Google Apps Script, Meta Graph API, WhatsApp Business API, Webhooks, REST APIs
+- Full-Stack Web: Next.js, React, TypeScript, JavaScript, Tailwind CSS, Node.js
+- Motion & Frontend Craft: GSAP & ScrollTrigger, Lenis, Framer Motion, HTML5 / CSS3, Technical SEO / AEO / GEO
+- Browser Extensions & Tools: Chrome Manifest V3, Side Panel API, Shadow DOM, Playwright, Claude Code
+- Databases & Cloud: Supabase, PostgreSQL, Firebase, Cloudflare Workers & D1, Vercel, Docker & Git
+
+## Selected Projects (14 Total)
+1. KPS School Portal — Role-based Next.js & Supabase school management portal (https://kps-school-portal.vercel.app/login)
+2. Counslo Admissions Platform — Study-abroad university discovery and admissions workspace (https://counslo-website.vercel.app/)
+3. Superior College Portal — Multi-role campus management system (https://superior-portal-management.vercel.app/)
+4. Zero-Cost Job Automation v3.4 — $0/month Google Sheets, Apps Script & Gemini job-search CRM (https://github.com/hammadfidasial/zero-cost-job-automation)
+5. Universal AI Job Portal Autofill (v5) — Chrome Manifest V3 ATS autofill extension with Drive sync and Shadow DOM support
+6. HCCDA-AI KooLabs Assistant (v1.1-AI) — Chrome Side Panel real-time Huawei Cloud AI lab assistant
+7. WhatsApp Personal Assistant — n8n conversational agent managing Gmail, Contacts & Calendar (https://hammadfidasial.github.io/projects/whatsapp-personal-assistant/)
+8. Instagram Sales & Support AI — Autonomous e-commerce DM assistant with Meta Graph API & receipt OCR (https://hammadfidasial.github.io/#instagram-sales-support)
+9. Agentic AI Project Manager (FYP) — Cross-platform mobile app (Grade A- BSCS Final Year Project) for AI team task allocation (https://hammadfidasial.github.io/#agentic-ai-project-manager)
+10. Khatoon-e-Pakistan School Website — Edge-deployed Cloudflare Workers institutional portal (https://lms.khatoonepakistan.workers.dev/)
+11. AI Automation Showcase — Interactive production AI agents & workflow demos (https://ai.hammadfidasial.workers.dev/)
+12. Dr. Ansha Khadim Portfolio — Clinical practice physiotherapy portfolio (https://dr-anshakhadim.space-z.ai/)
+13. Recruiter-Focused Client Portfolios — Portfolios for healthcare and mechanical engineering professionals
+14. Open-Source AI Skills Suite — 4 MIT-licensed GitHub agent skills (https://github.com/hammadfidasial)
+
+## Open-Source GitHub Skills
+- seo-content-writing-playbook: https://github.com/hammadfidasial/seo-content-writing-playbook
+- claude-web-design-stack-skill: https://github.com/hammadfidasial/claude-web-design-stack-skill
+- desktop-app-builder-skill: https://github.com/hammadfidasial/desktop-app-builder-skill
+- zero-cost-job-automation-skill: https://github.com/hammadfidasial/zero-cost-job-automation-skill
+
+## Education & Credentials
+- Bachelor of Science in Computer Science (BSCS), University of Southern Punjab, Multan (2022–2026, CGPA 3.25 / 4.00, FYP Grade A-)
+- 21 verified certifications across Cloud & AI (One Million Prompters, Google Cloud Generative AI Studio, HCCDA-AI), BeyondTahir Academy (10), NDA Digital Skills (6), and Networking (CCNA, MCSE).

@@ -1,0 +1,1645 @@
+import { portfolioData } from '../data/portfolioData.js';
+import { renderProjectMockup } from './mockups.js';
+
+function resolveAssetPath(assetPath) {
+  if (!assetPath) return '';
+  if (/^(https?:|data:|blob:)/.test(assetPath)) return assetPath;
+  const clean = assetPath.replace(/^(\.?\/)+/, '');
+  const base = import.meta.env.BASE_URL || './';
+  return `${base.endsWith('/') ? base : `${base}/`}${clean}`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderGlobeSvg() {
+  return `
+    <svg
+      class="globe-spin w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 text-white/95 shrink-0"
+      viewBox="0 0 40 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.35" />
+      <ellipse cx="20" cy="20" rx="8.5" ry="16" stroke="currentColor" stroke-width="1.2" />
+      <ellipse cx="20" cy="20" rx="16" ry="6.5" stroke="currentColor" stroke-width="1.2" />
+      <line x1="4" y1="20" x2="36" y2="20" stroke="currentColor" stroke-width="1.2" />
+      <line x1="20" y1="4" x2="20" y2="36" stroke="currentColor" stroke-width="1.2" />
+    </svg>
+  `;
+}
+
+function renderTopNavbar(tone = 'hero') {
+  const { profile, routes, navRouteKeys } = portfolioData;
+  const textColor = tone === 'light' ? 'text-[#1C1D20]' : 'text-white';
+
+  return `
+    <nav
+      aria-label="Primary navigation"
+      class="relative z-20 w-full flex items-center justify-between px-4 sm:px-10 md:px-12 pt-6 sm:pt-8 ${textColor}"
+    >
+      <a
+        href="${escapeHtml(routes.home.hash)}"
+        data-route="home"
+        data-magnetic
+        data-magnetic-strength="0.25"
+        class="brand-trigger group inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base font-normal tracking-normal shrink-0"
+      >
+        <span class="inline-block transition-transform duration-500 group-hover:rotate-[360deg]">©</span>
+        <span data-magnetic-text class="brand-swap-wrap tracking-normal">
+          <span class="brand-swap-primary">${escapeHtml(profile.brand)}</span>
+          <span class="brand-swap-secondary" aria-hidden="true">${escapeHtml(profile.brandHover)}</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-8 text-xs sm:text-base font-normal tracking-normal">
+        ${navRouteKeys
+          .map((key) => {
+            const r = routes[key];
+            return `
+              <a
+                href="${escapeHtml(r.hash)}"
+                data-route="${escapeHtml(r.key)}"
+                data-route-indicator
+                data-magnetic
+                data-magnetic-strength="0.28"
+                class="nav-dot-link py-1 tracking-normal"
+              >
+                <span data-magnetic-text>${escapeHtml(r.label)}</span>
+              </a>
+            `;
+          })
+          .join('')}
+      </div>
+    </nav>
+  `;
+}
+
+function renderProjectCard(project) {
+  return `
+    <a
+      href="${escapeHtml(project.url)}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="project-card group block flex-1 min-w-0"
+    >
+      <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-white/10 bg-[#1B1D24]">
+        <div class="project-mockup-wrap w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+          ${renderProjectMockup(project.mockupType)}
+        </div>
+        <div class="project-scrim pointer-events-none absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span class="project-hover-pill opacity-0 scale-90 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 px-5 py-2.5 rounded-full bg-[#1C1D20]/90 border border-white/20 text-white text-xs sm:text-sm font-normal backdrop-blur-md shadow-xl">
+            View project ↗
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-baseline justify-between gap-2 px-0.5">
+        <h3 class="text-base sm:text-lg font-medium tracking-tight text-white">
+          ${escapeHtml(project.title)}
+        </h3>
+        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-white/50">
+          ${escapeHtml(project.category)}
+        </span>
+      </div>
+    </a>
+  `;
+}
+
+/**
+ * Renders the persistent Phase 1 core shell.
+ */
+export function renderShell() {
+  const app = document.getElementById('app');
+  if (!app) return;
+
+  const { profile, routes, drawerRouteKeys } = portfolioData;
+  const heroImgSrc = resolveAssetPath(profile.heroImage);
+  const globe = profile.multanGlobe;
+
+  app.innerHTML = `
+    <!-- 1. Curved SVG Preloader -->
+    <div id="preloader" class="preloader-overlay pointer-events-auto" role="status" aria-label="Loading">
+      <svg id="preloader-svg" class="preloader-svg" preserveAspectRatio="none" aria-hidden="true">
+        <path id="preloader-path" fill="#141517"></path>
+      </svg>
+      <div class="relative z-10 flex items-center gap-3.5 px-6 text-white">
+        <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
+        <span id="preloader-text" class="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight"></span>
+      </div>
+    </div>
+
+    <!-- 2. Curved SVG Route Page-Wipe -->
+    <div id="page-wipe" class="page-wipe-overlay hidden pointer-events-auto" aria-hidden="true">
+      <svg id="page-wipe-svg" class="page-wipe-svg" preserveAspectRatio="none" aria-hidden="true">
+        <path id="page-wipe-path" fill="#141517"></path>
+      </svg>
+      <div id="page-wipe-label-wrap" class="relative z-10 flex items-center gap-3.5 px-6 text-white">
+        <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
+        <span id="page-wipe-label" class="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight"></span>
+      </div>
+    </div>
+
+    <!-- 3. Floating Magnetic Hamburger & Curved Right Drawer -->
+    <button
+      id="floating-burger"
+      type="button"
+      data-magnetic
+      data-magnetic-strength="0.45"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="nav-drawer"
+      class="magnetic-fill-btn fixed top-6 right-6 md:top-8 md:right-8 z-50 w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#1C1D20] border border-white/15 text-white shadow-xl cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#455CE9]"
+    >
+      <span class="btn-fill"></span>
+      <span data-magnetic-text class="burger-lines"></span>
+    </button>
+
+    <div
+      id="drawer-backdrop"
+      class="fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px] pointer-events-auto opacity-0 invisible"
+      aria-hidden="true"
+    ></div>
+
+    <aside
+      id="nav-drawer"
+      aria-hidden="true"
+      aria-label="Site navigation"
+      class="fixed top-0 right-0 z-40 h-dvh w-[88vw] max-w-[480px] bg-[#1C1D20] text-white flex flex-col justify-between px-10 sm:px-14 pt-28 pb-10"
+    >
+      <svg class="drawer-curve-svg" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path id="drawer-curve-path" d="M100 0 L100 1000 L100 1000 Q-120 500 100 0 Z"></path>
+      </svg>
+
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-5 border-b border-white/15">
+          Navigation
+        </p>
+        <nav class="mt-7 flex flex-col gap-2">
+          ${drawerRouteKeys
+            .map((key) => {
+              const r = routes[key];
+              return `
+                <a
+                  href="${escapeHtml(r.hash)}"
+                  data-route="${escapeHtml(r.key)}"
+                  data-route-indicator
+                  data-magnetic
+                  data-magnetic-strength="0.22"
+                  class="drawer-nav-item drawer-dot-link self-start text-3xl sm:text-5xl font-normal tracking-tight py-1 text-white hover:text-white/80 transition-colors"
+                >
+                  <span data-magnetic-text>${escapeHtml(r.label)}</span>
+                </a>
+              `;
+            })
+            .join('')}
+        </nav>
+      </div>
+
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-4 border-b border-white/15">
+          Connect
+        </p>
+        <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
+          ${profile.drawerConnect
+            .map(
+              (c) => `
+            <a
+              href="${escapeHtml(c.url)}"
+              ${c.external ? 'target="_blank" rel="me noopener noreferrer"' : ''}
+              data-magnetic
+              data-magnetic-strength="0.25"
+              class="hover-underline py-1"
+            >
+              <span data-magnetic-text>${escapeHtml(c.label)}</span>
+            </a>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </aside>
+
+    <!-- 4. Interactive 3D Multan Earth Globe Modal -->
+    <div
+      id="globe-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="globe-modal-title"
+      aria-hidden="true"
+      class="hidden fixed inset-0 z-[90] bg-[#111215] text-white overflow-hidden select-none"
+    >
+      <div id="globe-stage" class="absolute inset-0 cursor-grab active:cursor-grabbing">
+        <canvas id="globe-canvas" class="w-full h-full block"></canvas>
+
+        <div
+          id="globe-multan-pin"
+          class="absolute top-0 left-0 z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#1C1D20]/95 border border-white/15 shadow-2xl backdrop-blur-md transition-opacity duration-150"
+        >
+          <div class="w-9 h-9 rounded-full overflow-hidden bg-[#999D9E] shrink-0">
+            <img
+              src="${escapeHtml(heroImgSrc)}"
+              alt="${escapeHtml(profile.name)}"
+              class="w-full h-full object-cover object-top scale-125 origin-top"
+            />
+          </div>
+          <div class="leading-tight pr-1">
+            <p class="text-xs sm:text-sm font-medium text-white">${escapeHtml(globe.pinTitle)}</p>
+            <p class="text-[11px] text-white/60">${escapeHtml(globe.pinSubtitle)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pointer-events-none relative z-20 p-6 sm:p-10 md:p-14 max-w-xl">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-white/55 mb-3">
+          ${escapeHtml(globe.eyebrow)}
+        </p>
+        <h2 id="globe-modal-title" class="text-2xl sm:text-4xl font-normal tracking-tight text-white leading-tight">
+          ${escapeHtml(globe.headline)}
+        </h2>
+      </div>
+
+      <button
+        id="globe-close-btn"
+        type="button"
+        data-magnetic
+        data-magnetic-strength="0.4"
+        aria-label="Close 3D globe modal"
+        class="magnetic-fill-btn fixed top-6 right-6 md:top-10 md:right-10 z-30 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#1C1D20] border border-white/20 text-white text-lg cursor-pointer shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#455CE9]"
+      >
+        <span class="btn-fill"></span>
+        <span data-magnetic-text aria-hidden="true">✕</span>
+      </button>
+
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-6 sm:p-10 md:p-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <p class="text-base sm:text-lg font-normal text-white">${escapeHtml(globe.cityUrdu)}</p>
+          <p class="mt-1 text-xs sm:text-sm text-white/55 tracking-wide tabular-nums">
+            ${escapeHtml(globe.coordinates)}
+          </p>
+        </div>
+
+        <div class="pointer-events-auto flex flex-col items-start sm:items-end gap-2">
+          <button
+            id="globe-reset-btn"
+            type="button"
+            data-magnetic
+            data-magnetic-strength="0.3"
+            class="magnetic-fill-btn px-7 py-3.5 rounded-full bg-[#1C1D20] border border-white/25 text-white text-sm font-normal cursor-pointer shadow-lg"
+          >
+            <span class="btn-fill"></span>
+            <span data-magnetic-text>${escapeHtml(globe.resetLabel)}</span>
+          </button>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-white/45">
+            ${escapeHtml(globe.hint)}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Dynamic Route Outlet -->
+    <div id="route-outlet"></div>
+
+    <!-- 6. Shared Curved Dark Footer -->
+    <footer id="contact-footer" class="relative bg-[#1C1D20] text-white overflow-hidden">
+      <div id="footer-curve-wrap" class="relative w-full h-20 sm:h-28 md:h-36 bg-[#1C1D20] -mb-px">
+        <svg
+          class="w-full h-full block"
+          viewBox="0 0 1440 160"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            id="footer-curve-path"
+            fill="#FFFFFF"
+            d="M0 0 L1440 0 L1440 0 Q720 160 0 0 Z"
+          ></path>
+        </svg>
+      </div>
+
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-10 sm:pt-16 pb-10">
+        <div class="relative pb-12 sm:pb-20 border-b border-white/15">
+          <div class="flex items-center gap-4 sm:gap-6">
+            <div class="w-14 h-14 sm:w-18 sm:h-18 rounded-full overflow-hidden bg-[#999D9E] shrink-0">
+              <img
+                src="${escapeHtml(heroImgSrc)}"
+                alt="${escapeHtml(profile.name)}"
+                class="w-full h-full object-cover object-top scale-125 origin-top"
+              />
+            </div>
+            <h2 class="display-footer text-white inline-flex items-center gap-3">
+              <span>Let&rsquo;s work</span>
+              <span class="text-[#455CE9] text-2xl sm:text-4xl" aria-hidden="true">✦</span>
+            </h2>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-8 mt-1">
+            <p class="display-footer text-white">together.</p>
+            <div class="relative z-10 self-end sm:self-auto sm:mr-8 lg:mr-14 sm:translate-y-[calc(50%+5rem)]">
+              <a
+                href="${escapeHtml(routes.contact.hash)}"
+                data-route="contact"
+                data-magnetic
+                data-magnetic-strength="0.45"
+                class="magnetic-fill-btn w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#455CE9] text-white text-sm sm:text-base font-normal shadow-xl"
+              >
+                <span class="btn-fill" style="background-color: #334bd3;"></span>
+                <span data-magnetic-text>Get in touch</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-12 sm:pt-24 pb-16 sm:pb-24 flex flex-wrap gap-4 sm:gap-5">
+          <a
+            href="mailto:${escapeHtml(profile.email)}"
+            data-magnetic
+            data-magnetic-strength="0.25"
+            class="magnetic-fill-btn px-7 sm:px-9 py-4 sm:py-5 rounded-full border border-white/25 text-sm sm:text-base font-normal text-white"
+          >
+            <span class="btn-fill"></span>
+            <span data-magnetic-text>${escapeHtml(profile.email)}</span>
+          </a>
+
+          <a
+            href="${escapeHtml(profile.whatsappUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            data-magnetic-strength="0.25"
+            class="magnetic-fill-btn px-7 sm:px-9 py-4 sm:py-5 rounded-full border border-white/25 text-sm sm:text-base font-normal text-white"
+          >
+            <span class="btn-fill"></span>
+            <span data-magnetic-text>${escapeHtml(profile.phone)}</span>
+          </a>
+        </div>
+
+        <div class="pt-6 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8 text-sm">
+          <div class="flex flex-wrap gap-10 sm:gap-14">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-white/45 mb-2">Version</p>
+              <p class="text-white/90">2026 © Edition</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-white/45 mb-2">
+                Local Time · ${escapeHtml(profile.locationLabel)}
+              </p>
+              <p id="footer-live-clock" class="text-white/90 tabular-nums">--:--:-- ${escapeHtml(
+                profile.timezoneLabel
+              )}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end gap-8 sm:gap-12">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-white/45 mb-2">Connect</p>
+              <div class="flex flex-wrap gap-5 sm:gap-7 text-white/90">
+                ${profile.footerConnect
+                  .map(
+                    (s) => `
+                  <a
+                    href="${escapeHtml(s.url)}"
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    data-magnetic
+                    data-magnetic-strength="0.25"
+                    class="hover-underline py-0.5"
+                  >
+                    <span data-magnetic-text>${escapeHtml(s.label)}</span>
+                  </a>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <button
+              id="pause-motion-btn"
+              type="button"
+              aria-pressed="false"
+              class="self-start sm:self-end px-4 py-2 rounded-full border border-white/20 text-xs text-white/80 hover:text-white hover:border-white/45 transition-colors cursor-pointer"
+            >
+              <span id="pause-motion-label">Pause motion</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  `;
+}
+
+/**
+ * Renders the active route body inside #route-outlet.
+ * Phase 2 completes the full Home Page body between Hero and Footer.
+ * @param {string} routeKey
+ */
+export function renderRouteView(routeKey) {
+  const outlet = document.getElementById('route-outlet');
+  if (!outlet) return;
+
+  const { profile, routes, servicesSection, selectedProjects, openSourceSkills } = portfolioData;
+  const heroImgSrc = resolveAssetPath(profile.heroImage);
+  const marqueeSegment = `${escapeHtml(profile.marqueeText)} — `;
+  const allProjects = [...selectedProjects.lane1, ...selectedProjects.lane2];
+
+  if (routeKey === 'home') {
+    outlet.innerHTML = `
+      <!-- Hero Section -->
+      <header
+        id="hero"
+        class="relative min-h-[100svh] w-full bg-[#999D9E] text-white overflow-hidden flex flex-col justify-between"
+      >
+        ${renderTopNavbar('hero')}
+
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-center items-end h-[66vh] sm:h-[78vh] md:h-[90vh]"
+        >
+          <img
+            src="${escapeHtml(heroImgSrc)}"
+            alt="${escapeHtml(profile.heroImageAlt)}"
+            class="h-full w-auto max-w-[92vw] object-contain object-bottom select-none"
+          />
+        </div>
+
+        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-5 md:gap-8 mt-6 mb-auto md:my-auto md:pt-10 md:pb-36">
+          <div
+            class="self-start inline-flex items-center gap-4 sm:gap-5 bg-[#1C1D20] text-white pl-5 sm:pl-8 pr-2.5 sm:pr-3 py-2 sm:py-2.5 rounded-r-full shadow-lg"
+          >
+            <div class="text-xs sm:text-sm leading-snug font-normal tracking-normal text-white/95 max-w-[10.5rem]">
+              ${escapeHtml(profile.locationBadge)}
+            </div>
+            <button
+              id="hero-globe-btn"
+              type="button"
+              data-open-globe
+              data-magnetic
+              data-magnetic-strength="0.3"
+              aria-label="Open interactive 3D Multan globe"
+              class="magnetic-fill-btn w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#999D9E]/25 hover:bg-[#455CE9] transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+            >
+              <span class="btn-fill"></span>
+              <span data-magnetic-text>${renderGlobeSvg()}</span>
+            </button>
+          </div>
+
+          <div class="px-5 sm:px-10 md:px-16 md:text-right">
+            <div class="inline-flex mb-3 md:mb-5">
+              <a
+                href="${escapeHtml(routes.about.hash)}"
+                data-route="about"
+                data-magnetic
+                data-magnetic-strength="0.4"
+                aria-label="Explore About page"
+                class="magnetic-fill-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-white/10 text-white hover:border-transparent transition-colors"
+              >
+                <span class="btn-fill"></span>
+                <span data-magnetic-text aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+                    <path d="M7 7L17 17M17 17V9M17 17H9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+            <h1 class="display-hero-role text-white">
+              <span class="block">${escapeHtml(profile.roleLine1)}</span>
+              <span class="block">${escapeHtml(profile.roleLine2)}</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="relative z-10 w-full overflow-hidden pb-4 sm:pb-6 select-none pointer-events-none">
+          <div id="hero-marquee-track" class="flex w-max whitespace-nowrap will-change-transform">
+            <div class="display-marquee text-white pr-10">${marqueeSegment}${marqueeSegment}</div>
+            <div class="display-marquee text-white pr-10" aria-hidden="true">${marqueeSegment}${marqueeSegment}</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Home Body -->
+      <main class="relative z-10 bg-[#FFFFFF] text-[#1C1D20]">
+        <!-- 1. Editorial Intro Section -->
+        <section id="about-intro" class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-24 sm:pt-32 md:pt-40 pb-20 sm:pb-28">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div class="lg:col-span-7">
+              <p class="intro-reveal display-lead text-[#1C1D20]">
+                ${escapeHtml(profile.introLead)}
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-start lg:pl-8">
+              <p class="intro-reveal text-base sm:text-lg leading-relaxed text-[#1C1D20]/75 font-light max-w-md">
+                ${escapeHtml(profile.introBody)}
+              </p>
+
+              <div class="mt-10 sm:mt-14 self-end lg:self-start">
+                <a
+                  id="about-cta-btn"
+                  href="${escapeHtml(routes.about.hash)}"
+                  data-route="about"
+                  data-magnetic
+                  data-magnetic-strength="0.45"
+                  class="magnetic-fill-btn w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#1C1D20] text-white text-sm sm:text-base font-normal shadow-md"
+                >
+                  <span class="btn-fill"></span>
+                  <span data-magnetic-text>${escapeHtml(profile.aboutCta)}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Services Section (Full-Width Blue-Flood Hover Rows) -->
+        <section id="services" class="w-full pt-8 sm:pt-12 pb-20 sm:pb-28">
+          <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pb-10 sm:pb-14">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
+              ${escapeHtml(servicesSection.eyebrow)}
+            </p>
+            <h2 class="display-lead text-[#1C1D20]">
+              ${escapeHtml(servicesSection.heading)}
+            </h2>
+          </div>
+
+          <div class="w-full border-t border-black/15 divide-y divide-black/15 border-b border-black/15">
+            ${servicesSection.rows
+              .map(
+                (row) => `
+              <a
+                href="${escapeHtml(routes.services.hash)}"
+                data-route="services"
+                class="service-flood-row group block w-full cursor-pointer"
+              >
+                <span class="service-flood-bg" aria-hidden="true"></span>
+                <div class="service-row-inner relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-9 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
+                  <div class="lg:col-span-5 flex items-baseline gap-5 sm:gap-8">
+                    <span class="service-text-muted text-xs sm:text-sm text-[#1C1D20]/45 group-hover:text-white/80 tabular-nums shrink-0">
+                      ${escapeHtml(row.number)}
+                    </span>
+                    <h3 class="service-text-primary text-xl sm:text-2xl md:text-[1.85rem] font-normal tracking-tight text-[#1C1D20] group-hover:text-white">
+                      ${escapeHtml(row.title)}
+                    </h3>
+                  </div>
+
+                  <p class="service-text-muted lg:col-span-6 text-sm sm:text-base text-[#1C1D20]/65 group-hover:text-white/90 font-light leading-relaxed">
+                    ${escapeHtml(row.description)}
+                  </p>
+
+                  <div class="hidden lg:flex lg:col-span-1 justify-end">
+                    <span class="service-arrow text-2xl text-[#1C1D20]/55 group-hover:text-white group-hover:translate-x-1.5 group-hover:-translate-y-1.5" aria-hidden="true">↗</span>
+                  </div>
+                </div>
+              </a>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-10 sm:pt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <p class="text-base sm:text-lg text-[#1C1D20]/70 font-light">
+              ${escapeHtml(servicesSection.closingText)}
+            </p>
+            <a
+              href="${escapeHtml(routes.services.hash)}"
+              data-route="services"
+              data-magnetic
+              data-magnetic-strength="0.3"
+              class="magnetic-fill-btn self-start sm:self-auto px-7 sm:px-9 py-3.5 sm:py-4 rounded-full border border-black/20 text-[#1C1D20] hover:text-white transition-colors duration-300 text-sm sm:text-base font-normal"
+            >
+              <span class="btn-fill"></span>
+              <span data-magnetic-text>${escapeHtml(servicesSection.closingCta)}</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 3. Dark Selected Projects (Dual-Lane Opposite-Scrolling Showcase) -->
+        <section id="selected-projects" class="w-full bg-[#141517] text-white py-24 sm:py-32 md:py-36 overflow-hidden">
+          <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 text-center mb-14 sm:mb-20">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-white/50 mb-4">
+              ${escapeHtml(selectedProjects.eyebrow)}
+            </p>
+            <h2 class="display-shell-title text-white">
+              ${escapeHtml(selectedProjects.heading)}
+            </h2>
+            <p class="mt-4 text-sm sm:text-lg text-white/60 font-light max-w-xl mx-auto">
+              ${escapeHtml(selectedProjects.subtitle)}
+            </p>
+          </div>
+
+          <!-- Desktop Dual Opposite-Scrolling Lanes -->
+          <div class="hidden md:block space-y-10 overflow-hidden py-2 px-6 lg:px-10">
+            <div id="projects-lane-1" class="flex gap-6 lg:gap-8 w-full will-change-transform">
+              ${selectedProjects.lane1.map((project) => renderProjectCard(project)).join('')}
+            </div>
+
+            <div id="projects-lane-2" class="flex gap-6 lg:gap-8 w-full will-change-transform">
+              ${selectedProjects.lane2.map((project) => renderProjectCard(project)).join('')}
+            </div>
+          </div>
+
+          <!-- Mobile Stacked Responsive Cards -->
+          <div class="md:hidden grid grid-cols-1 gap-8 px-5">
+            ${allProjects.map((project) => renderProjectCard(project)).join('')}
+          </div>
+
+          <div class="mt-16 sm:mt-20 flex justify-center px-5">
+            <a
+              href="${escapeHtml(routes.work.hash)}"
+              data-route="work"
+              data-magnetic
+              data-magnetic-strength="0.3"
+              class="magnetic-fill-btn px-9 sm:px-11 py-4 sm:py-5 rounded-full border border-white/25 text-white text-sm sm:text-base font-normal"
+            >
+              <span class="btn-fill"></span>
+              <span data-magnetic-text>${escapeHtml(selectedProjects.ctaLabel)}</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 4. Light Open-Source & AI Skills Strip (No Testimonials) -->
+        <section id="open-source" class="w-full bg-[#FFFFFF] text-[#1C1D20] py-24 sm:py-32">
+          <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16">
+            <div class="mb-12 sm:mb-16">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
+                ${escapeHtml(openSourceSkills.eyebrow)}
+              </p>
+              <h2 class="display-lead text-[#1C1D20]">
+                ${escapeHtml(openSourceSkills.heading)}
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-black/15 lg:border-l">
+              ${openSourceSkills.repos
+                .map(
+                  (repo) => `
+                <a
+                  href="${escapeHtml(repo.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex flex-col justify-between p-6 sm:p-8 border-b border-black/15 lg:border-r hover:bg-[#F7F8FA] transition-colors"
+                >
+                  <div>
+                    <div class="flex items-center justify-between text-xs text-[#1C1D20]/45 mb-6">
+                      <span class="tabular-nums">${escapeHtml(repo.number)}</span>
+                      <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#455CE9]">↗</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-medium tracking-tight text-[#1C1D20] break-words group-hover:text-[#455CE9] transition-colors">
+                      ${escapeHtml(repo.name)}
+                    </h3>
+                  </div>
+                  <p class="mt-4 text-sm text-[#1C1D20]/65 font-light leading-relaxed">
+                    ${escapeHtml(repo.description)}
+                  </p>
+                </a>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+      </main>
+    `;
+    return;
+  }
+
+  if (routeKey === 'work') {
+    const categories = portfolioData.workCategories || ['All'];
+    const allProjects = portfolioData.allProjects || [];
+
+    const getCategoryCount = (cat) =>
+      cat === 'All'
+        ? allProjects.length
+        : allProjects.filter((p) => p.categories.includes(cat)).length;
+
+    outlet.innerHTML = `
+      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-[85vh]">
+        ${renderTopNavbar('light')}
+
+        <main class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-36">
+          <div class="max-w-4xl pb-10 sm:pb-14">
+            <p class="work-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
+              ${escapeHtml(routes.work.eyebrow)}
+            </p>
+            <h1 class="work-reveal display-shell-title text-[#1C1D20]">
+              ${escapeHtml(routes.work.headline)}
+            </h1>
+          </div>
+
+          <!-- Filter Pills & List/Grid View Toggles -->
+          <div class="work-reveal flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-10 sm:pb-14">
+            <div class="flex flex-wrap gap-2.5 sm:gap-3" role="group" aria-label="Filter projects by category">
+              ${categories
+                .map((cat) => {
+                  const count = getCategoryCount(cat);
+                  return `
+                    <button
+                      type="button"
+                      data-work-filter="${escapeHtml(cat)}"
+                      data-magnetic
+                      data-magnetic-strength="0.24"
+                      aria-pressed="${cat === 'All'}"
+                      class="magnetic-fill-btn px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-black/20 text-xs sm:text-sm font-normal transition-colors cursor-pointer"
+                    >
+                      <span class="btn-fill"></span>
+                      <span data-magnetic-text>
+                        ${escapeHtml(cat)}<sup class="text-[10px] opacity-65 ml-1 tabular-nums">${count}</sup>
+                      </span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+
+            <div class="flex items-center gap-3 self-end lg:self-auto" role="group" aria-label="Switch projects view">
+              <button
+                type="button"
+                data-work-view="list"
+                data-magnetic
+                data-magnetic-strength="0.35"
+                aria-label="List view"
+                aria-pressed="true"
+                class="magnetic-fill-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-black/20 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <span class="btn-fill"></span>
+                <span data-magnetic-text aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <line x1="4" y1="7" x2="20" y2="7" stroke-linecap="round" />
+                    <line x1="4" y1="12" x2="20" y2="12" stroke-linecap="round" />
+                    <line x1="4" y1="17" x2="20" y2="17" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                data-work-view="grid"
+                data-magnetic
+                data-magnetic-strength="0.35"
+                aria-label="Grid view"
+                aria-pressed="false"
+                class="magnetic-fill-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-black/20 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <span class="btn-fill"></span>
+                <span data-magnetic-text aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+                    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+                    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+                    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- List View -->
+          <div id="work-list-view">
+            <div class="hidden md:grid grid-cols-12 gap-6 pb-4 px-4 border-b border-black/15 text-[11px] uppercase tracking-[0.18em] text-[#1C1D20]/45">
+              <div class="col-span-5">Project</div>
+              <div class="col-span-3">Focus</div>
+              <div class="col-span-2">Platform</div>
+              <div class="col-span-2 text-right">Status</div>
+            </div>
+
+            <div id="work-list-rows" class="divide-y divide-black/15 border-b border-black/15">
+              ${allProjects
+                .map(
+                  (p, idx) => `
+                <button
+                  type="button"
+                  data-project-id="${escapeHtml(p.id)}"
+                  data-project-idx="${idx}"
+                  data-categories="${escapeHtml(p.categories.join('|'))}"
+                  class="work-table-row group w-full text-left py-7 sm:py-9 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-start md:items-center cursor-pointer transition-colors hover:bg-black/[0.02]"
+                >
+                  <div class="md:col-span-5">
+                    <h2 class="text-xl sm:text-2xl md:text-[1.75rem] font-normal tracking-tight text-[#1C1D20] transition-all duration-300 md:group-hover:-translate-x-2 md:group-hover:opacity-60">
+                      ${escapeHtml(p.title)}
+                    </h2>
+                  </div>
+
+                  <div class="md:col-span-3">
+                    <span class="text-[11px] uppercase tracking-[0.14em] text-[#1C1D20]/55 inline-block transition-transform duration-300 md:group-hover:translate-x-1">
+                      ${escapeHtml(p.focus)}
+                    </span>
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <span class="text-sm text-[#1C1D20]/70 font-light">
+                      ${escapeHtml(p.platform)}
+                    </span>
+                  </div>
+
+                  <div class="md:col-span-2 flex md:justify-end">
+                    <span class="px-3 py-1 rounded-full border border-black/15 text-xs text-[#1C1D20]/80 transition-transform duration-300 md:group-hover:translate-x-1">
+                      ${escapeHtml(p.status)}
+                    </span>
+                  </div>
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Grid View -->
+          <div id="work-grid-view" class="hidden">
+            <div id="work-grid-cards" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+              ${allProjects
+                .map(
+                  (p) => `
+                <button
+                  type="button"
+                  data-project-id="${escapeHtml(p.id)}"
+                  data-categories="${escapeHtml(p.categories.join('|'))}"
+                  class="work-grid-card group text-left block cursor-pointer"
+                >
+                  <div
+                    class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-black/10 p-4 sm:p-6 flex items-center justify-center"
+                    style="background-color: ${escapeHtml(p.frameBg)};"
+                  >
+                    <div class="w-full h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                      ${renderProjectMockup(p.mockupType)}
+                    </div>
+                    <div class="pointer-events-none absolute inset-0 bg-black/35 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+                    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                      <span class="opacity-0 scale-90 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 px-5 py-2.5 rounded-full bg-[#1C1D20]/90 border border-white/20 text-white text-xs sm:text-sm font-normal shadow-xl">
+                        View details ↗
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pb-5 border-b border-black/15 flex items-start justify-between gap-4">
+                    <div>
+                      <h2 class="text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20] group-hover:text-[#455CE9] transition-colors">
+                        ${escapeHtml(p.title)}
+                      </h2>
+                      <p class="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#1C1D20]/55">
+                        ${escapeHtml(p.focus)}
+                      </p>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                      <span class="px-3 py-1 rounded-full border border-black/15 text-xs text-[#1C1D20]/80">
+                        ${escapeHtml(p.status)}
+                      </span>
+                      <span class="text-xs text-[#1C1D20]/50">${escapeHtml(p.platform)}</span>
+                    </div>
+                  </div>
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <p id="work-empty-state" class="hidden py-16 text-center text-base text-[#1C1D20]/55">
+            No projects matched this filter.
+          </p>
+        </main>
+
+        <!-- Desktop Floating Square Hover-Preview Modal + "View" Cursor -->
+        <div
+          id="work-preview-modal"
+          aria-hidden="true"
+          class="hidden md:block fixed top-0 left-0 z-30 w-[340px] h-[340px] rounded-xl overflow-hidden shadow-2xl pointer-events-none"
+        >
+          <div id="work-preview-slider" class="w-full h-full will-change-transform">
+            ${allProjects
+              .map(
+                (p) => `
+              <div
+                class="w-full h-full p-5 flex items-center justify-center"
+                style="background-color: ${escapeHtml(p.frameBg)};"
+              >
+                <div class="w-full aspect-[16/10] rounded-lg overflow-hidden shadow-xl">
+                  ${renderProjectMockup(p.mockupType)}
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div
+          id="work-view-cursor"
+          aria-hidden="true"
+          class="hidden md:flex fixed top-0 left-0 z-30 w-20 h-20 rounded-full bg-[#455CE9] text-white text-sm font-normal items-center justify-center pointer-events-none shadow-lg"
+        >
+          View
+        </div>
+
+        <!-- Editorial Project Detail Modal -->
+        <div
+          id="project-detail-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-detail-title"
+          aria-hidden="true"
+          class="hidden fixed inset-0 z-[95] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+        >
+          <div
+            id="project-detail-panel"
+            class="relative w-full max-w-2xl bg-[#FFFFFF] text-[#1C1D20] rounded-2xl p-6 sm:p-10 shadow-2xl my-auto"
+          >
+            <button
+              id="project-detail-close"
+              type="button"
+              data-magnetic
+              data-magnetic-strength="0.35"
+              aria-label="Close project detail modal"
+              class="magnetic-fill-btn absolute top-5 right-5 sm:top-7 sm:right-7 w-11 h-11 rounded-full bg-[#1C1D20] text-white text-sm cursor-pointer flex items-center justify-center"
+            >
+              <span class="btn-fill"></span>
+              <span data-magnetic-text aria-hidden="true">✕</span>
+            </button>
+
+            <div id="project-detail-content"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (routeKey === 'about') {
+    const about = portfolioData.aboutPage;
+
+    outlet.innerHTML = `
+      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-screen">
+        ${renderTopNavbar('light')}
+
+        <main class="pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-32">
+          <!-- Hero Header -->
+          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pb-16 sm:pb-24 border-b border-black/15">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div class="max-w-4xl">
+                <p class="sub-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
+                  ${escapeHtml(routes.about.eyebrow)}
+                </p>
+                <h1 class="sub-reveal display-shell-title text-[#1C1D20]">
+                  ${escapeHtml(routes.about.headline)}
+                </h1>
+              </div>
+              <span class="sub-reveal text-3xl sm:text-4xl text-[#1C1D20]/70 self-end" aria-hidden="true">↘</span>
+            </div>
+          </section>
+
+          <!-- 2-Column Editorial Intro + Studio Portrait Card (#D6D8D9) -->
+          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              <div class="lg:col-span-6 space-y-6">
+                <p class="sub-reveal display-lead text-[#1C1D20]">
+                  ${escapeHtml(about.introPrimary)}
+                </p>
+                <p class="sub-reveal text-base sm:text-lg leading-relaxed text-[#1C1D20]/75 font-light max-w-xl">
+                  ${escapeHtml(about.introSecondary)}
+                </p>
+                <p class="sub-reveal text-xs sm:text-sm uppercase tracking-[0.18em] text-[#1C1D20]/45 pt-2">
+                  ${escapeHtml(about.introCaption)}
+                </p>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div
+                  id="about-portrait-frame"
+                  class="sub-reveal relative w-full aspect-[4/5] max-h-[600px] rounded-2xl overflow-hidden bg-[#D6D8D9] flex items-end justify-center"
+                >
+                  <img
+                    id="about-portrait-img"
+                    src="${escapeHtml(heroImgSrc)}"
+                    alt="${escapeHtml(profile.heroImageAlt)}"
+                    class="w-full h-full object-cover object-top scale-105 will-change-transform select-none"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- "I can help you with..." 3-Column Numbered Strip -->
+          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pb-20 sm:pb-28">
+            <h2 class="text-2xl sm:text-3xl font-normal tracking-tight text-[#1C1D20] pb-8 border-b border-black/15">
+              ${escapeHtml(about.helpHeading)}
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 pt-10">
+              ${servicesSection.rows
+                .map(
+                  (s) => `
+                <div class="space-y-3">
+                  <p class="text-xs text-[#1C1D20]/40 tabular-nums pb-3 border-b border-black/10">
+                    ${escapeHtml(s.number)}
+                  </p>
+                  <h3 class="text-xl font-normal tracking-tight text-[#1C1D20]">
+                    ${escapeHtml(s.title)}
+                  </h3>
+                  <p class="text-sm sm:text-base text-[#1C1D20]/65 font-light leading-relaxed">
+                    ${escapeHtml(s.description)}
+                  </p>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <!-- EXPERIENCE — Sticky Left Column + Right Role List -->
+          <section id="about-experience" class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24 border-t border-black/15">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+              <div class="lg:col-span-5 lg:sticky lg:top-28 self-start">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
+                  ${escapeHtml(about.experienceEyebrow)}
+                </p>
+                <h2 class="display-lead text-[#1C1D20]">
+                  ${escapeHtml(about.experienceHeading)}
+                </h2>
+              </div>
+
+              <div class="lg:col-span-7 divide-y divide-black/15 border-t border-b border-black/15 lg:border-t-0">
+                ${about.experience
+                  .map(
+                    (exp) => `
+                  <article class="py-8 sm:py-10 first:pt-0 lg:first:pt-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <span class="px-3 py-1 rounded-full bg-[#1C1D20]/6 text-xs text-[#1C1D20]/80 font-medium">
+                        ${escapeHtml(exp.badge)}
+                      </span>
+                      <span class="text-xs sm:text-sm text-[#1C1D20]/50 tabular-nums">
+                        ${escapeHtml(exp.date)}
+                      </span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20]">
+                      ${escapeHtml(exp.title)}
+                    </h3>
+                    <p class="mt-1 text-sm text-[#455CE9] font-normal">
+                      ${escapeHtml(exp.org)}
+                    </p>
+                    <p class="mt-3 text-sm sm:text-base text-[#1C1D20]/70 font-light leading-relaxed">
+                      ${escapeHtml(exp.description)}
+                    </p>
+                  </article>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- EDUCATION — Sticky Left Column + Right Timeline with Royal-Blue Dots -->
+          <section id="about-education" class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24 border-t border-black/15">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+              <div class="lg:col-span-5 lg:sticky lg:top-28 self-start">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
+                  ${escapeHtml(about.educationEyebrow)}
+                </p>
+                <h2 class="display-lead text-[#1C1D20]">
+                  ${escapeHtml(about.educationHeading)}
+                </h2>
+              </div>
+
+              <div class="lg:col-span-7 relative pl-7 sm:pl-9 border-l border-black/15 space-y-10 sm:space-y-12">
+                ${about.education
+                  .map(
+                    (edu) => `
+                  <article class="relative">
+                    <span
+                      class="absolute -left-[34px] sm:-left-[42px] top-1.5 w-3 h-3 rounded-full ${
+                        edu.active
+                          ? 'bg-[#455CE9] ring-4 ring-[#455CE9]/20'
+                          : 'bg-[#455CE9]/40 ring-4 ring-white'
+                      }"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="text-xs sm:text-sm text-[#1C1D20]/50 tabular-nums">
+                      ${escapeHtml(edu.period)}
+                    </span>
+                    <h3 class="mt-1.5 text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20]">
+                      ${escapeHtml(edu.degree)}
+                    </h3>
+                    <p class="mt-1.5 text-sm sm:text-base text-[#1C1D20]/65 font-light">
+                      ${escapeHtml(edu.institution)}
+                    </p>
+                  </article>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- ENGINEERING DOMAINS — 6-Card Expandable Accordion Grid -->
+          <section id="engineering-domains" class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24 border-t border-black/15">
+            <div class="mb-12 sm:mb-16">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
+                ${escapeHtml(about.domainsEyebrow)}
+              </p>
+              <h2 class="display-lead text-[#1C1D20]">
+                ${escapeHtml(about.domainsHeading)}
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+              ${about.engineeringDomains
+                .map(
+                  (domain) => `
+                <div class="domain-card group rounded-2xl border border-black/15 bg-[#FAFAFB] hover:border-black/30 transition-colors">
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    class="domain-card-trigger w-full text-left p-6 sm:p-7 flex items-start justify-between gap-4 cursor-pointer"
+                  >
+                    <div>
+                      <h3 class="domain-title text-lg sm:text-xl font-medium tracking-tight group-[.is-open]:text-[#455CE9] transition-colors">
+                        ${escapeHtml(domain.title)}
+                      </h3>
+                      <p class="mt-1.5 text-xs sm:text-sm text-[#1C1D20]/60 font-light leading-relaxed">
+                        ${escapeHtml(domain.summary)}
+                      </p>
+                    </div>
+                    <span class="domain-plus text-2xl leading-none font-light text-[#1C1D20]/50 shrink-0 select-none" aria-hidden="true">+</span>
+                  </button>
+
+                  <div class="domain-panel">
+                    <div class="domain-panel-inner px-6 sm:px-7">
+                      <div class="pb-6 pt-2 border-t border-black/10 grid grid-cols-2 gap-2.5">
+                        ${domain.tools
+                          .map(
+                            (tool) => `
+                          <div class="domain-tool-tile flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-black/10">
+                            <span class="w-7 h-7 rounded-lg bg-[#455CE9]/10 text-[#455CE9] text-[10px] font-semibold flex items-center justify-center shrink-0">
+                              ${escapeHtml(tool.badge)}
+                            </span>
+                            <span class="text-xs font-normal text-[#1C1D20]/85 leading-tight">
+                              ${escapeHtml(tool.name)}
+                            </span>
+                          </div>
+                        `
+                          )
+                          .join('')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+
+            <!-- Bottom Magnetic Pill CTAs -->
+            <div class="mt-16 sm:mt-20 flex flex-wrap gap-4">
+              <a
+                href="${escapeHtml(routes.credentials.hash)}"
+                data-route="credentials"
+                data-magnetic
+                data-magnetic-strength="0.3"
+                class="magnetic-fill-btn px-8 sm:px-10 py-4 sm:py-5 rounded-full bg-[#1C1D20] text-white text-sm sm:text-base font-normal"
+              >
+                <span class="btn-fill"></span>
+                <span data-magnetic-text>View Credentials →</span>
+              </a>
+
+              <a
+                href="https://github.com/hammadfidasial"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+                data-magnetic-strength="0.3"
+                class="magnetic-fill-btn px-8 sm:px-10 py-4 sm:py-5 rounded-full border border-black/20 text-[#1C1D20] hover:text-white transition-colors duration-300 text-sm sm:text-base font-normal"
+              >
+                <span class="btn-fill"></span>
+                <span data-magnetic-text>GitHub Profile ↗</span>
+              </a>
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+    return;
+  }
+
+  if (routeKey === 'services') {
+    const sp = portfolioData.servicesPage;
+
+    outlet.innerHTML = `
+      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-screen">
+        ${renderTopNavbar('light')}
+
+        <main class="pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-32">
+          <!-- Services Header -->
+          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pb-14 sm:pb-20">
+            <p class="sub-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
+              ${escapeHtml(routes.services.eyebrow)}
+            </p>
+            <h1 class="sub-reveal display-shell-title text-[#1C1D20] max-w-4xl">
+              ${escapeHtml(routes.services.headline)}
+            </h1>
+            <p class="sub-reveal mt-6 text-base sm:text-xl text-[#1C1D20]/65 font-light max-w-2xl leading-relaxed">
+              ${escapeHtml(routes.services.subtitle)}
+            </p>
+          </section>
+
+          <!-- Full-Width Blue-Flood Interactive Rows (Click pre-fills Contact) -->
+          <section class="w-full border-t border-black/15 divide-y divide-black/15 border-b border-black/15">
+            ${servicesSection.rows
+              .map(
+                (row) => `
+              <button
+                type="button"
+                data-service-title="${escapeHtml(row.title)}"
+                class="service-flood-row group block w-full text-left cursor-pointer"
+              >
+                <span class="service-flood-bg" aria-hidden="true"></span>
+                <div class="service-row-inner relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-9 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
+                  <div class="lg:col-span-5 flex items-baseline gap-5 sm:gap-8">
+                    <span class="service-text-muted text-xs sm:text-sm text-[#1C1D20]/45 group-hover:text-white/80 tabular-nums shrink-0">
+                      ${escapeHtml(row.number)}
+                    </span>
+                    <h2 class="service-text-primary text-xl sm:text-2xl md:text-[1.85rem] font-normal tracking-tight text-[#1C1D20] group-hover:text-white">
+                      ${escapeHtml(row.title)}
+                    </h2>
+                  </div>
+
+                  <p class="service-text-muted lg:col-span-6 text-sm sm:text-base text-[#1C1D20]/65 group-hover:text-white/90 font-light leading-relaxed">
+                    ${escapeHtml(row.description)}
+                  </p>
+
+                  <div class="hidden lg:flex lg:col-span-1 justify-end">
+                    <span class="service-arrow text-2xl text-[#1C1D20]/55 group-hover:text-white group-hover:translate-x-1.5 group-hover:-translate-y-1.5" aria-hidden="true">↗</span>
+                  </div>
+                </div>
+              </button>
+            `
+              )
+              .join('')}
+          </section>
+
+          <!-- THE PROCESS — 3-Column Path -->
+          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-20 sm:pt-28 pb-16 sm:pb-24">
+            <div class="pb-10 sm:pb-14 border-b border-black/15">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
+                ${escapeHtml(sp.processEyebrow)}
+              </p>
+              <h2 class="display-lead text-[#1C1D20]">
+                ${escapeHtml(sp.processHeading)}
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 pt-10 sm:pt-12 pb-16 sm:pb-20 border-b border-black/15">
+              ${sp.steps
+                .map(
+                  (step) => `
+                <article class="space-y-3">
+                  <span class="block text-xs text-[#455CE9] font-medium tabular-nums">
+                    ${escapeHtml(step.number)}
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20]">
+                    ${escapeHtml(step.title)}
+                  </h3>
+                  <p class="text-sm sm:text-base text-[#1C1D20]/65 font-light leading-relaxed">
+                    ${escapeHtml(step.description)}
+                  </p>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+
+            <!-- Bottom CTA Bar -->
+            <div class="pt-10 sm:pt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <p class="text-base sm:text-xl text-[#1C1D20]/75 font-light">
+                ${escapeHtml(sp.closingNote)}
+              </p>
+              <a
+                href="${escapeHtml(routes.contact.hash)}"
+                data-route="contact"
+                data-magnetic
+                data-magnetic-strength="0.3"
+                class="magnetic-fill-btn self-start sm:self-auto px-8 sm:px-10 py-4 sm:py-5 rounded-full bg-[#1C1D20] text-white text-sm sm:text-base font-normal shrink-0"
+              >
+                <span class="btn-fill"></span>
+                <span data-magnetic-text>${escapeHtml(sp.closingCta)}</span>
+              </a>
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+    return;
+  }
+
+  if (routeKey === 'credentials') {
+    const creds = portfolioData.credentialsPage;
+    const getCredCount = (cat) =>
+      cat === 'All' ? creds.items.length : creds.items.filter((i) => i.category === cat).length;
+
+    outlet.innerHTML = `
+      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-screen">
+        ${renderTopNavbar('light')}
+
+        <main class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-36">
+          <div class="max-w-4xl pb-10 sm:pb-14">
+            <p class="sub-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
+              ${escapeHtml(routes.credentials.eyebrow)}
+            </p>
+            <h1 class="sub-reveal display-shell-title text-[#1C1D20]">
+              ${escapeHtml(routes.credentials.headline)}
+            </h1>
+          </div>
+
+          <!-- Magnetic Category Filter Pills -->
+          <div class="sub-reveal flex flex-wrap gap-2.5 sm:gap-3 pb-10 sm:pb-14" role="group" aria-label="Filter credentials">
+            ${creds.categories
+              .map((cat) => {
+                const count = getCredCount(cat);
+                return `
+                  <button
+                    type="button"
+                    data-cred-filter="${escapeHtml(cat)}"
+                    data-magnetic
+                    data-magnetic-strength="0.24"
+                    aria-pressed="${cat === 'All'}"
+                    class="magnetic-fill-btn px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-black/20 text-xs sm:text-sm font-normal transition-colors cursor-pointer"
+                  >
+                    <span class="btn-fill"></span>
+                    <span data-magnetic-text>
+                      ${escapeHtml(cat)}<sup class="text-[10px] opacity-65 ml-1 tabular-nums">${count}</sup>
+                    </span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <!-- Credentials Editorial List -->
+          <div id="credentials-list" class="border-t border-black/15 divide-y divide-black/15 border-b border-black/15">
+            ${creds.items
+              .map(
+                (item) => `
+              <article
+                data-cred-category="${escapeHtml(item.category)}"
+                class="credential-row py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center"
+              >
+                <div class="md:col-span-5">
+                  <h2 class="text-lg sm:text-xl font-normal tracking-tight text-[#1C1D20]">
+                    ${escapeHtml(item.title)}
+                  </h2>
+                  <p class="mt-1 text-xs sm:text-sm text-[#1C1D20]/60 font-light">
+                    ${escapeHtml(item.issuer)}
+                  </p>
+                </div>
+
+                <div class="md:col-span-3 flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#1C1D20]/6 text-xs text-[#1C1D20]/80">
+                    ${escapeHtml(item.category)}
+                  </span>
+                </div>
+
+                <div class="md:col-span-2 text-xs sm:text-sm text-[#1C1D20]/55 tabular-nums">
+                  ${escapeHtml(item.date)}
+                </div>
+
+                <div class="md:col-span-2 flex md:justify-end items-center gap-3">
+                  ${
+                    item.credentialId
+                      ? `<span class="text-[11px] font-mono text-[#1C1D20]/50">${escapeHtml(
+                          item.credentialId
+                        )}</span>`
+                      : ''
+                  }
+                  ${
+                    item.verifyUrl
+                      ? `<a
+                          href="${escapeHtml(item.verifyUrl)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="px-3.5 py-1.5 rounded-full border border-black/20 text-xs text-[#1C1D20] hover:bg-[#455CE9] hover:text-white hover:border-[#455CE9] transition-colors shrink-0"
+                        >
+                          Verify ↗
+                        </a>`
+                      : `<span class="text-xs text-[#1C1D20]/40">Verified</span>`
+                  }
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </main>
+      </div>
+    `;
+    return;
+  }
+
+  // Dedicated Contact Page (#/contact)
+  const cp = portfolioData.contactPage;
+  outlet.innerHTML = `
+    <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-screen">
+      ${renderTopNavbar('light')}
+
+      <main class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-36">
+        <div class="max-w-4xl pb-14 sm:pb-20">
+          <p class="sub-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
+            ${escapeHtml(routes.contact.eyebrow)}
+          </p>
+          <h1 class="sub-reveal display-shell-title text-[#1C1D20]">
+            ${escapeHtml(routes.contact.headline)}
+          </h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+          <!-- Left Column: Numbered Minimal Hairline Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" novalidate class="border-t border-black/15">
+              <div class="py-7 sm:py-9 border-b border-black/15">
+                <label for="contact-name" class="flex items-baseline gap-5 text-lg sm:text-xl font-normal text-[#1C1D20]">
+                  <span class="text-xs text-[#1C1D20]/40 tabular-nums">01</span>
+                  <span>What&rsquo;s your name? *</span>
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="John Doe"
+                  class="mt-4 pl-8 w-full bg-transparent text-base sm:text-lg text-[#1C1D20] placeholder:text-[#1C1D20]/35 focus:outline-none"
+                />
+              </div>
+
+              <div class="py-7 sm:py-9 border-b border-black/15">
+                <label for="contact-email" class="flex items-baseline gap-5 text-lg sm:text-xl font-normal text-[#1C1D20]">
+                  <span class="text-xs text-[#1C1D20]/40 tabular-nums">02</span>
+                  <span>What&rsquo;s your email? *</span>
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="john@company.com"
+                  class="mt-4 pl-8 w-full bg-transparent text-base sm:text-lg text-[#1C1D20] placeholder:text-[#1C1D20]/35 focus:outline-none"
+                />
+              </div>
+
+              <div class="py-7 sm:py-9 border-b border-black/15">
+                <label for="contact-org" class="flex items-baseline gap-5 text-lg sm:text-xl font-normal text-[#1C1D20]">
+                  <span class="text-xs text-[#1C1D20]/40 tabular-nums">03</span>
+                  <span>What&rsquo;s the name of your organization?</span>
+                </label>
+                <input
+                  id="contact-org"
+                  name="organization"
+                  type="text"
+                  placeholder="Acme Studio"
+                  class="mt-4 pl-8 w-full bg-transparent text-base sm:text-lg text-[#1C1D20] placeholder:text-[#1C1D20]/35 focus:outline-none"
+                />
+              </div>
+
+              <div class="py-7 sm:py-9 border-b border-black/15">
+                <label for="contact-service" class="flex items-baseline gap-5 text-lg sm:text-xl font-normal text-[#1C1D20]">
+                  <span class="text-xs text-[#1C1D20]/40 tabular-nums">04</span>
+                  <span>What services are you looking for?</span>
+                </label>
+                <input
+                  id="contact-service"
+                  name="service"
+                  type="text"
+                  placeholder="Web portal, AI automation, portfolio..."
+                  class="mt-4 pl-8 w-full bg-transparent text-base sm:text-lg text-[#1C1D20] placeholder:text-[#1C1D20]/35 focus:outline-none"
+                />
+              </div>
+
+              <div class="py-7 sm:py-9 border-b border-black/15">
+                <label for="contact-message" class="flex items-baseline gap-5 text-lg sm:text-xl font-normal text-[#1C1D20]">
+                  <span class="text-xs text-[#1C1D20]/40 tabular-nums">05</span>
+                  <span>Your message *</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Hello Hammad, I'd like to discuss..."
+                  class="mt-4 pl-8 w-full bg-transparent text-base sm:text-lg text-[#1C1D20] placeholder:text-[#1C1D20]/35 focus:outline-none resize-y"
+                ></textarea>
+              </div>
+
+              <p class="mt-5 text-xs sm:text-sm text-[#1C1D20]/55 font-light">
+                ${escapeHtml(cp.helperNote)}
+              </p>
+
+              <p id="contact-error" class="hidden mt-4 text-sm text-rose-600 font-medium" role="alert"></p>
+
+              <div
+                id="contact-feedback"
+                class="hidden mt-6 p-5 rounded-2xl bg-[#F4F6FF] border border-[#455CE9]/25 text-sm text-[#1C1D20]"
+                role="status"
+              >
+                <p class="font-medium text-[#455CE9]">Email draft prepared for ${escapeHtml(profile.email)}.</p>
+                <p class="mt-1 text-[#1C1D20]/70">
+                  If your mail client did not open automatically,
+                  <a id="contact-draft-reopen" href="mailto:${escapeHtml(profile.email)}" class="underline text-[#455CE9]">
+                    click here to open the pre-filled email draft ↗
+                  </a>.
+                </p>
+              </div>
+
+              <div class="mt-10 flex flex-wrap items-center gap-6">
+                <button
+                  id="contact-submit-btn"
+                  type="submit"
+                  data-magnetic
+                  data-magnetic-strength="0.4"
+                  class="magnetic-fill-btn w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#455CE9] text-white text-sm sm:text-base font-normal shadow-xl cursor-pointer"
+                >
+                  <span class="btn-fill" style="background-color: #334bd3;"></span>
+                  <span data-magnetic-text>Let&rsquo;s talk</span>
+                </button>
+
+                <a
+                  id="contact-whatsapp-btn"
+                  href="${escapeHtml(profile.whatsappUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-magnetic
+                  data-magnetic-strength="0.25"
+                  class="magnetic-fill-btn px-7 sm:px-8 py-4 rounded-full border border-black/20 text-[#1C1D20] hover:text-white transition-colors duration-300 text-sm font-normal"
+                >
+                  <span class="btn-fill"></span>
+                  <span data-magnetic-text>Or send via WhatsApp ↗</span>
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Studio Portrait Card + Metadata Blocks -->
+          <aside class="lg:col-span-5 lg:pl-8 space-y-10">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-36 h-44 sm:w-44 sm:h-52 rounded-2xl overflow-hidden bg-[#D6D8D9] flex items-end justify-center">
+                <img
+                  src="${escapeHtml(heroImgSrc)}"
+                  alt="${escapeHtml(profile.heroImageAlt)}"
+                  class="w-full h-full object-cover object-top select-none"
+                />
+              </div>
+              <span class="text-3xl text-[#1C1D20]/60" aria-hidden="true">↘</span>
+            </div>
+
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#1C1D20]/45 mb-3">
+                Contact Details
+              </p>
+              <div class="flex flex-col items-start gap-2 text-base sm:text-lg">
+                <a href="mailto:${escapeHtml(profile.email)}" class="hover-underline text-[#1C1D20]">
+                  ${escapeHtml(profile.email)}
+                </a>
+                <a
+                  href="${escapeHtml(profile.whatsappUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover-underline text-[#1C1D20]"
+                >
+                  ${escapeHtml(profile.phone)}
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#1C1D20]/45 mb-2">
+                Location
+              </p>
+              <p class="text-base sm:text-lg text-[#1C1D20]">
+                ${escapeHtml(profile.locationLabel)}
+              </p>
+            </div>
+
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#1C1D20]/45 mb-3">
+                Connect
+              </p>
+              <div class="flex flex-col items-start gap-2 text-base sm:text-lg">
+                ${cp.connect
+                  .map(
+                    (c) => `
+                  <a
+                    href="${escapeHtml(c.url)}"
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    class="hover-underline text-[#1C1D20]"
+                  >
+                    ${escapeHtml(c.label)}
+                  </a>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  `;
+}

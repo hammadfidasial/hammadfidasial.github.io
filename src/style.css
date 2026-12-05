@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+:root {
+  --color-hero: #999d9e;
+  --color-light: #ffffff;
+  --color-dark: #1c1d20;
+  --color-preloader: #141517;
+  --color-accent: #455ce9;
+  --color-border-dark: rgba(28, 29, 32, 0.14);
+  --color-border-light: rgba(255, 255, 255, 0.18);
+}
+
+html {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--color-dark);
+  color: var(--color-dark);
+  overflow-x: clip;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--color-light);
+  overflow-x: clip;
+  margin: 0;
+}
+
+@layer components {
+  /* Fluid Typography Tokens */
+  .display-marquee {
+    font-size: clamp(4.25rem, 12.5vw, 12.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    font-weight: 400;
+  }
+
+  .display-hero-role {
+    font-size: clamp(1.35rem, 2.2vw, 2.35rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+  }
+
+  .display-lead {
+    font-size: clamp(1.5rem, 2.75vw, 2.5rem);
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+  }
+
+  .display-footer {
+    font-size: clamp(2.5rem, 6.2vw, 5.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 400;
+  }
+
+  .display-shell-title {
+    font-size: clamp(2.5rem, 6.5vw, 5.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 400;
+  }
+
+  /* Magnetic Button & Circular Bottom-to-Top Fill */
+  [data-magnetic] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+
+  [data-magnetic-text] {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  .magnetic-fill-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .magnetic-fill-btn .btn-fill {
+    position: absolute;
+    left: -25%;
+    top: -25%;
+    width: 150%;
+    height: 150%;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* Nav link hover & active dot */
+  .nav-dot-link {
+    position: relative;
+  }
+
+  .nav-dot-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.6rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.25s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .nav-dot-link:hover::after,
+  .nav-dot-link.is-active::after {
+    transform: translateX(-50%) scale(1);
+  }
+
+  /* Drawer active dot beside current route */
+  .drawer-dot-link {
+    position: relative;
+  }
+
+  .drawer-dot-link::before {
+    content: "";
+    position: absolute;
+    left: -1.35rem;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    transform: translateY(-50%) scale(0);
+    transition: transform 0.25s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .drawer-dot-link:hover::before,
+  .drawer-dot-link.is-active::before {
+    transform: translateY(-50%) scale(1);
+  }
+
+  /* Top-left Brand Hover Swap: Code by Hammad -> Hammad Hussain */
+  .brand-swap-wrap {
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: middle;
+  }
+
+  .brand-swap-primary,
+  .brand-swap-secondary {
+    grid-column-start: 1;
+    grid-row-start: 1;
+    white-space: nowrap;
+    transition: transform 0.48s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.36s ease;
+  }
+
+  .brand-swap-secondary {
+    transform: translateX(105%);
+    opacity: 0;
+  }
+
+  .brand-trigger:hover .brand-swap-primary {
+    transform: translateX(-105%);
+    opacity: 0;
+  }
+
+  .brand-trigger:hover .brand-swap-secondary {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  /* Preloader & Route Page-Wipe SVG overlays */
+  .preloader-overlay,
+  .page-wipe-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: transparent;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .preloader-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 300px);
+    pointer-events: none;
+  }
+
+  .page-wipe-svg {
+    position: absolute;
+    top: -300px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 600px);
+    pointer-events: none;
+  }
+
+  /* Drawer SVG curve */
+  .drawer-curve-svg {
+    position: absolute;
+    top: 0;
+    left: -99px;
+    width: 100px;
+    height: 100%;
+    fill: var(--color-dark);
+    pointer-events: none;
+  }
+
+  /* Hamburger lines */
+  .burger-lines {
+    position: relative;
+    width: 24px;
+    height: 10px;
+  }
+
+  .burger-lines::before,
+  .burger-lines::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: #ffffff;
+    transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1), top 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .burger-lines::before {
+    top: 1px;
+  }
+
+  .burger-lines::after {
+    top: 8px;
+  }
+
+  .is-open .burger-lines::before {
+    top: 4.5px;
+    transform: rotate(45deg);
+  }
+
+  .is-open .burger-lines::after {
+    top: 4.5px;
+    transform: rotate(-45deg);
+  }
+
+  /* Globe wireframe continuous spin */
+  @keyframes globeSpin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .globe-spin {
+    animation: globeSpin 12s linear infinite;
+  }
+
+  html.motion-paused .globe-spin {
+    animation-play-state: paused !important;
+  }
+
+  /* Subtle underline hover for footer links */
+  .hover-underline {
+    position: relative;
+  }
+
+  .hover-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .hover-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Services full-width blue-flood row */
+  .service-flood-row {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-flood-bg {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-accent);
+    z-index: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .service-flood-row .service-row-inner {
+    transition: padding 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-flood-row .service-text-primary,
+  .service-flood-row .service-text-muted,
+  .service-flood-row .service-arrow {
+    transition: color 0.3s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .service-flood-row.is-hovered .service-text-primary,
+  .service-flood-row.is-hovered .service-text-muted,
+  .service-flood-row.is-hovered .service-arrow {
+    color: #ffffff;
+  }
+
+  .service-flood-row.is-hovered .service-arrow {
+    transform: translate(5px, -5px);
+  }
+
+  @media (min-width: 768px) {
+    .service-flood-row.is-hovered .service-row-inner {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  }
+
+  /* Selected Projects card hover polish */
+  .project-card .project-mockup-wrap {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-card .project-scrim,
+  .project-card .project-hover-pill {
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover .project-mockup-wrap {
+      transform: scale(1.04);
+    }
+
+    .project-card:hover .project-scrim {
+      opacity: 1;
+    }
+
+    .project-card:hover .project-hover-pill {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Engineering Domains Expandable Accordion */
+  .domain-card .domain-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .domain-card .domain-panel-inner {
+    overflow: hidden;
+  }
+
+  .domain-card.is-open .domain-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .domain-card .domain-plus {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+  }
+
+  .domain-card.is-open .domain-plus {
+    transform: rotate(45deg);
+    color: var(--color-accent);
+  }
+
+  .domain-card.is-open .domain-title {
+    color: var(--color-accent);
+  }
+}
