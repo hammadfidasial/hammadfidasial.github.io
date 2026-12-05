@@ -16,6 +16,8 @@ export const portfolioData = {
     timezoneLabel: 'PKT',
     heroImage: './images/hero.png',
     heroImageAlt: 'Portrait of Hammad Hussain',
+    aboutImage: './images/about-headshot.webp',
+    aboutImageAlt: 'Corporate headshot of Hammad Hussain',
     multanGlobe: {
       eyebrow: 'A LITTLE CLOSER TO HOME',
       headline: 'Based in Multan. Building for everywhere.',

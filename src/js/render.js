@@ -980,6 +980,7 @@ export function renderRouteView(routeKey) {
 
   if (routeKey === 'about') {
     const about = portfolioData.aboutPage;
+    const aboutImgSrc = resolveAssetPath(profile.aboutImage || profile.heroImage);
 
     outlet.innerHTML = `
       <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-screen">
@@ -1019,12 +1020,12 @@ export function renderRouteView(routeKey) {
               <div class="lg:col-span-6">
                 <div
                   id="about-portrait-frame"
-                  class="sub-reveal relative w-full aspect-[4/5] max-h-[600px] rounded-2xl overflow-hidden bg-[#D6D8D9] flex items-end justify-center"
+                  class="sub-reveal relative w-full aspect-square max-h-[560px] rounded-2xl overflow-hidden bg-[#F7F8FA] border border-black/8 flex items-end justify-center"
                 >
                   <img
                     id="about-portrait-img"
-                    src="${escapeHtml(heroImgSrc)}"
-                    alt="${escapeHtml(profile.heroImageAlt)}"
+                    src="${escapeHtml(aboutImgSrc)}"
+                    alt="${escapeHtml(profile.aboutImageAlt || profile.heroImageAlt)}"
                     class="w-full h-full object-cover object-top scale-105 will-change-transform select-none"
                   />
                 </div>
