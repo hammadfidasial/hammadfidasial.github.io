@@ -25,7 +25,7 @@ export function initHomeAnimations() {
   // 1. Intro section scroll-reveal + "About me" circular button parallax
   const introSection = document.getElementById('about-intro');
   const introReveals = document.querySelectorAll('.intro-reveal');
-  const aboutBtn = document.getElementById('about-cta-btn');
+  const aboutBtnWrap = document.getElementById('about-cta-wrap');
 
   if (introSection && introReveals.length && !motionPaused()) {
     const revealTween = gsap.fromTo(
@@ -50,8 +50,8 @@ export function initHomeAnimations() {
     });
   }
 
-  if (aboutBtn && introSection) {
-    const parallaxTween = gsap.to(aboutBtn, {
+  if (aboutBtnWrap && introSection) {
+    const parallaxTween = gsap.to(aboutBtnWrap, {
       y: -44,
       ease: 'none',
       scrollTrigger: {

@@ -97,7 +97,7 @@ function renderProjectCard(project) {
         </div>
         <div class="project-scrim pointer-events-none absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <span class="project-hover-pill opacity-0 scale-90 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 px-5 py-2.5 rounded-full bg-[#1C1D20]/90 border border-white/20 text-white text-xs sm:text-sm font-normal backdrop-blur-md shadow-xl">
+          <span class="project-hover-pill opacity-0 scale-90 transition-[opacity,transform] duration-300 group-hover:opacity-100 group-hover:scale-100 px-5 py-2.5 rounded-full bg-[#1C1D20]/90 border border-white/20 text-white text-xs sm:text-sm font-normal backdrop-blur-md shadow-xl">
             View project ↗
           </span>
         </div>
@@ -495,7 +495,7 @@ export function renderRouteView(routeKey) {
               data-magnetic
               data-magnetic-strength="0.3"
               aria-label="Open interactive 3D Multan globe"
-              class="magnetic-fill-btn w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#999D9E]/25 hover:bg-[#455CE9] transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+              class="magnetic-fill-btn w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#999D9E]/25 flex items-center justify-center shrink-0 cursor-pointer"
             >
               <span class="btn-fill"></span>
               <span data-magnetic-text>${renderGlobeSvg()}</span>
@@ -508,9 +508,9 @@ export function renderRouteView(routeKey) {
                 href="${escapeHtml(routes.about.hash)}"
                 data-route="about"
                 data-magnetic
-                data-magnetic-strength="0.4"
+                data-magnetic-strength="0.25"
                 aria-label="Explore About page"
-                class="magnetic-fill-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-white/10 text-white hover:border-transparent transition-colors"
+                class="magnetic-fill-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-white/10 text-white hover:border-[#455CE9] duration-200"
               >
                 <span class="btn-fill"></span>
                 <span data-magnetic-text aria-hidden="true">
@@ -551,13 +551,13 @@ export function renderRouteView(routeKey) {
                 ${escapeHtml(profile.introBody)}
               </p>
 
-              <div class="mt-10 sm:mt-14 self-end lg:self-start">
+              <div id="about-cta-wrap" class="mt-10 sm:mt-14 self-end lg:self-start will-change-transform">
                 <a
                   id="about-cta-btn"
                   href="${escapeHtml(routes.about.hash)}"
                   data-route="about"
                   data-magnetic
-                  data-magnetic-strength="0.45"
+                  data-magnetic-strength="0.35"
                   class="magnetic-fill-btn w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#1C1D20] text-white text-sm sm:text-base font-normal shadow-md"
                 >
                   <span class="btn-fill"></span>
@@ -831,7 +831,7 @@ export function renderRouteView(routeKey) {
                   class="work-table-row group w-full text-left py-7 sm:py-9 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-start md:items-center cursor-pointer transition-colors hover:bg-black/[0.02]"
                 >
                   <div class="md:col-span-5">
-                    <h2 class="text-xl sm:text-2xl md:text-[1.75rem] font-normal tracking-tight text-[#1C1D20] transition-all duration-300 md:group-hover:-translate-x-2 md:group-hover:opacity-60">
+                    <h2 class="text-xl sm:text-2xl md:text-[1.75rem] font-normal tracking-tight text-[#1C1D20] transition-[transform,opacity] duration-300 md:group-hover:-translate-x-2 md:group-hover:opacity-60">
                       ${escapeHtml(p.title)}
                     </h2>
                   </div>
@@ -881,7 +881,7 @@ export function renderRouteView(routeKey) {
                     </div>
                     <div class="pointer-events-none absolute inset-0 bg-black/35 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
                     <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-                      <span class="opacity-0 scale-90 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 px-5 py-2.5 rounded-full bg-[#1C1D20]/90 border border-white/20 text-white text-xs sm:text-sm font-normal shadow-xl">
+                      <span class="opacity-0 scale-90 transition-[opacity,transform] duration-300 group-hover:opacity-100 group-hover:scale-100 px-5 py-2.5 rounded-full bg-[#1C1D20]/90 border border-white/20 text-white text-xs sm:text-sm font-normal shadow-xl">
                         View details ↗
                       </span>
                     </div>

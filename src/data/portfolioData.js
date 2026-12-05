@@ -562,12 +562,14 @@ export const portfolioData = {
       {
         id: 'fullstack-web',
         title: 'Full-Stack Web',
-        summary: 'Next.js, React, TypeScript, JavaScript, Tailwind CSS, Node.js',
+        summary: 'Next.js, React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Node.js',
         tools: [
           { name: 'Next.js', badge: 'NX' },
           { name: 'React', badge: 'RC' },
           { name: 'TypeScript', badge: 'TS' },
           { name: 'JavaScript', badge: 'JS' },
+          { name: 'HTML5', badge: 'H5' },
+          { name: 'CSS3', badge: 'C3' },
           { name: 'Tailwind CSS', badge: 'TW' },
           { name: 'Node.js', badge: 'ND' },
         ],
@@ -575,12 +577,13 @@ export const portfolioData = {
       {
         id: 'motion-frontend',
         title: 'Motion & Frontend Craft',
-        summary: 'GSAP & ScrollTrigger, Lenis, Framer Motion, Technical SEO...',
+        summary: 'Vite, Three.js, GSAP & ScrollTrigger, Lenis, Framer Motion...',
         tools: [
+          { name: 'Vite', badge: 'VT' },
+          { name: 'Three.js', badge: '3J' },
           { name: 'GSAP & ScrollTrigger', badge: 'GS' },
           { name: 'Lenis', badge: 'LN' },
           { name: 'Framer Motion', badge: 'FM' },
-          { name: 'HTML5 / CSS3', badge: 'H5' },
           { name: 'Technical SEO / AEO / GEO', badge: 'SE' },
         ],
       },

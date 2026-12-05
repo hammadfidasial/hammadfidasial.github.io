@@ -75,6 +75,12 @@ body {
     align-items: center;
     justify-content: center;
     will-change: transform;
+    transition-property: color, border-color, opacity !important;
+  }
+
+  [data-magnetic] *,
+  .domain-card-trigger * {
+    pointer-events: none;
   }
 
   [data-magnetic-text] {

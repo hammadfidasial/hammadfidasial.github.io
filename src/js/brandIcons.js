@@ -142,6 +142,43 @@ const BRAND_ICONS = {
       <path fill="#0055FF" d="M5 3h14v6h-7L5 3Zm0 6h7l7 6H5V9Zm0 6h7v6l-7-6Z"/>
     </svg>
   `,
+  HTML5: `
+    <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" aria-hidden="true">
+      <path fill="#E34F26" d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z"/>
+      <path fill="#EF652A" d="M12 4.3v15.4l5.3-1.5L18.5 4.3H12Z"/>
+      <path fill="#FFFFFF" d="M7.3 7.3h9.4l-.2 2.1H9.6l.2 2h6.5l-.6 5.5L12 18l-3.7-1.1-.2-2.6h2l.1 1.2 1.8.5 1.8-.5.2-2.1H7.9l-.6-6.1Z"/>
+    </svg>
+  `,
+  CSS3: `
+    <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" aria-hidden="true">
+      <path fill="#1572B6" d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z"/>
+      <path fill="#33A9DC" d="M12 4.3v15.4l5.3-1.5L18.5 4.3H12Z"/>
+      <path fill="#FFFFFF" d="M7.4 7.3h9.2l-.2 2H12v.1h4.1l-.2 2h-4v.1h3.8l-.5 5-3.2.9-3.2-.9-.2-2.4h2l.1 1 1.3.4 1.3-.4.2-1.8H8.6l-.2-2h3.6v-.1H8l-.2-2h4.2v-.1H7.6l-.2-1.8Z"/>
+    </svg>
+  `,
+  Vite: `
+    <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" aria-hidden="true">
+      <defs>
+        <linearGradient id="viteShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#41D1FF"/>
+          <stop offset="100%" stop-color="#BD34FE"/>
+        </linearGradient>
+        <linearGradient id="viteBoltGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+          <stop offset="0%" stop-color="#FFEA83"/>
+          <stop offset="10%" stop-color="#FFDD35"/>
+          <stop offset="100%" stop-color="#FFA800"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#viteShieldGrad)" d="M21.4 5.2 12.5 21.1a.6.6 0 0 1-1 0L2.6 5.2a.6.6 0 0 1 .6-.9l8.8 1.6a.6.6 0 0 0 .2 0l8.6-1.6a.6.6 0 0 1 .6.9Z"/>
+      <path fill="url(#viteBoltGrad)" d="M16.1 3.1 9.8 4.3a.3.3 0 0 0-.3.3l-.4 6.5a.3.3 0 0 0 .4.3l1.8-.4a.3.3 0 0 1 .4.4l-.5 2.7a.3.3 0 0 0 .4.4l1.1-.3a.3.3 0 0 1 .4.4l-.9 4.2c-.1.3.3.4.5.2l.2-.3 5.5-10.9a.3.3 0 0 0-.3-.5l-1.8.4a.3.3 0 0 1-.4-.4l1.2-4.1a.3.3 0 0 0-.4-.3Z"/>
+    </svg>
+  `,
+  'Three.js': `
+    <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
+      <path d="M5.2 3.8 19.6 7.9 9.1 18.4 5.2 3.8Z" fill="#455CE9" fill-opacity="0.08" stroke="#1C1D20" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M12.4 5.9 7.2 11.1l7.2 2-2-7.2Zm0 0 2 7.2 5.2-5.2-7.2-2Zm-5.2 5.2 1.9 7.3 5.3-5.3-7.2-2Z" stroke="#455CE9" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>
+  `,
   'HTML5 / CSS3': `
     <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" aria-hidden="true">
       <path fill="#E34F26" d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z"/>
