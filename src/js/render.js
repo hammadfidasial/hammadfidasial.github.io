@@ -1112,20 +1112,19 @@ export function renderRouteView(routeKey) {
                 </h2>
               </div>
 
-              <div class="lg:col-span-7 relative pl-7 sm:pl-9 border-l border-black/15 space-y-10 sm:space-y-12">
+              <div id="edu-timeline" class="lg:col-span-7 relative pl-7 sm:pl-9 space-y-10 sm:space-y-12">
+                <div id="edu-timeline-track" class="edu-timeline-track" aria-hidden="true">
+                  <div id="edu-timeline-fill" class="edu-timeline-fill"></div>
+                </div>
                 ${about.education
                   .map(
                     (edu) => `
-                  <article class="relative">
+                  <article class="edu-milestone relative">
                     <span
-                      class="absolute -left-[35px] sm:-left-[43px] top-1.5 w-3.5 h-3.5 rounded-full border-2 ${
-                        edu.active
-                          ? 'border-[#455CE9] bg-white ring-4 ring-[#455CE9]/15'
-                          : 'border-[#455CE9]/55 bg-white'
-                      }"
+                      class="edu-dot absolute z-10 -left-[34px] sm:-left-[42px] top-1.5 w-3.5 h-3.5 rounded-full"
                       aria-hidden="true"
                     ></span>
-                    <span class="text-xs sm:text-sm text-[#1C1D20]/50 tabular-nums">
+                    <span class="edu-year text-xs sm:text-sm font-medium tabular-nums">
                       ${escapeHtml(edu.period)}
                     </span>
                     <h3 class="mt-1.5 text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20]">

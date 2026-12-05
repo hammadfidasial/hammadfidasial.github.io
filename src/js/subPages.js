@@ -11,6 +11,8 @@ export function destroySubPages() {
   subCleanups = [];
 }
 
+export const destroyAboutPage = destroySubPages;
+
 function runSubReveal() {
   const reveals = document.querySelectorAll('.sub-reveal');
   if (!reveals.length || document.documentElement.classList.contains('motion-paused')) return;
@@ -68,6 +70,101 @@ export function initAboutPage() {
       window.removeEventListener('motionpausechange', onPause);
       parallax.scrollTrigger?.kill();
       parallax.kill();
+    });
+  }
+
+  // Scroll-scrubbed royal-blue Education timeline animation
+  const eduTimeline = document.getElementById('edu-timeline');
+  const eduTrack = document.getElementById('edu-timeline-track');
+  const eduFill = document.getElementById('edu-timeline-fill');
+  const eduItems = Array.from(document.querySelectorAll('#edu-timeline .edu-milestone'));
+
+  if (eduTimeline && eduTrack && eduFill && eduItems.length) {
+    let thresholds = eduItems.map((_, idx) =>
+      idx === 0 ? 0.015 : idx === eduItems.length - 1 ? 0.95 : idx / (eduItems.length - 1)
+    );
+
+    const syncTimelineGeometry = () => {
+      const containerRect = eduTimeline.getBoundingClientRect();
+      const dotCenters = eduItems.map((item) => {
+        const dot = item.querySelector('.edu-dot');
+        if (!dot) return 0;
+        const r = dot.getBoundingClientRect();
+        return r.top - containerRect.top + r.height / 2;
+      });
+
+      const firstY = dotCenters[0];
+      const lastY = dotCenters[dotCenters.length - 1];
+      const span = Math.max(1, lastY - firstY);
+
+      eduTrack.style.top = `${firstY}px`;
+      eduTrack.style.height = `${span}px`;
+
+      thresholds = dotCenters.map((y, idx) => {
+        if (idx === 0) return 0.015;
+        if (idx === dotCenters.length - 1) return 0.95;
+        return Math.min(0.9, Math.max(0.1, (y - firstY) / span));
+      });
+    };
+
+    const updateMilestones = (progress) => {
+      eduItems.forEach((item, idx) => {
+        item.classList.toggle('is-reached', progress >= thresholds[idx]);
+      });
+    };
+
+    const isStaticReducedMotion = () =>
+      document.documentElement.classList.contains('motion-paused') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    syncTimelineGeometry();
+
+    const eduTween = gsap.fromTo(
+      eduFill,
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: eduTimeline,
+          start: 'top 68%',
+          end: 'bottom 62%',
+          scrub: 0.25,
+          onRefresh: syncTimelineGeometry,
+          onUpdate: (self) => {
+            if (!isStaticReducedMotion()) {
+              updateMilestones(self.progress);
+            }
+          },
+        },
+      }
+    );
+
+    const applyReducedOrActive = () => {
+      if (isStaticReducedMotion()) {
+        eduTween.scrollTrigger?.disable(false);
+        gsap.set(eduFill, { scaleY: 1 });
+        eduItems.forEach((item) => item.classList.add('is-reached'));
+      } else {
+        eduTween.scrollTrigger?.enable();
+        updateMilestones(eduTween.scrollTrigger?.progress ?? 0);
+      }
+    };
+
+    applyReducedOrActive();
+
+    const onEduPauseChange = () => {
+      applyReducedOrActive();
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener('motionpausechange', onEduPauseChange);
+    window.addEventListener('resize', syncTimelineGeometry);
+
+    subCleanups.push(() => {
+      window.removeEventListener('motionpausechange', onEduPauseChange);
+      window.removeEventListener('resize', syncTimelineGeometry);
+      eduTween.scrollTrigger?.kill();
+      eduTween.kill();
     });
   }
 
