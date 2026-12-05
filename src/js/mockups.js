@@ -1,8 +1,31 @@
+function escapeAttr(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 /**
- * Shared bespoke HTML/SVG UI mockups for Selected Projects (Home) and Work Page (Phase 3).
+ * Shared project visual renderer for Selected Projects (Home) and Work Page.
+ * Uses real project screenshots when `project.previewImage` is defined,
+ * falling back to bespoke HTML/SVG UI mockups for private/in-progress items.
  * @param {string} type
+ * @param {{ previewImage?: string, title?: string }} [project]
  */
-export function renderProjectMockup(type) {
+export function renderProjectMockup(type, project = {}) {
+  if (project?.previewImage) {
+    return `
+      <img
+        src="${escapeAttr(project.previewImage)}"
+        alt="${escapeAttr(project.title || 'Project')} preview"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover object-top transition-transform duration-500"
+      />
+    `;
+  }
+
   switch (type) {
     case 'kps':
       return `

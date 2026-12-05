@@ -152,6 +152,7 @@ export const portfolioData = {
         category: 'FULL-STACK PORTAL · NEXT.JS & SUPABASE',
         url: 'https://kps-school-portal.vercel.app/login',
         mockupType: 'kps',
+        previewImage: './images/projects/kps-school-portal.webp',
       },
       {
         id: 'counslo',
@@ -159,6 +160,7 @@ export const portfolioData = {
         category: 'STUDY-ABROAD PLATFORM · NEXT.JS',
         url: 'https://counslo-website.vercel.app/',
         mockupType: 'counslo',
+        previewImage: './images/projects/counslo-admissions.webp',
       },
       {
         id: 'superior',
@@ -166,6 +168,7 @@ export const portfolioData = {
         category: 'CAMPUS MANAGEMENT · FULL-STACK',
         url: 'https://superior-portal-management.vercel.app/',
         mockupType: 'superior',
+        previewImage: './images/projects/superior-college-portal.webp',
       },
     ],
     lane2: [
@@ -175,6 +178,7 @@ export const portfolioData = {
         category: 'AI WORKFLOW · APPS SCRIPT & GEMINI',
         url: 'https://github.com/hammadfidasial/zero-cost-job-automation',
         mockupType: 'job-automation',
+        previewImage: './images/projects/zero-cost-job-automation.webp',
       },
       {
         id: 'whatsapp-ai',
@@ -182,6 +186,7 @@ export const portfolioData = {
         category: 'AI AGENT · N8N & WORKSPACE',
         url: 'https://hammadfidasial.github.io/projects/whatsapp-personal-assistant/',
         mockupType: 'whatsapp-ai',
+        previewImage: './images/projects/whatsapp-personal-assistant.webp',
       },
       {
         id: 'autofill-ext',
@@ -243,6 +248,7 @@ export const portfolioData = {
       secondaryUrl: 'https://hammadfidasial.github.io/projects/kps-school-portal/',
       secondaryLabel: 'Read Case Study ↗',
       mockupType: 'kps',
+      previewImage: './images/projects/kps-school-portal.webp',
       frameBg: '#161922',
     },
     {
@@ -259,6 +265,7 @@ export const portfolioData = {
       liveUrl: 'https://counslo-website.vercel.app/',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'counslo',
+      previewImage: './images/projects/counslo-admissions.webp',
       frameBg: '#E7EAF3',
     },
     {
@@ -275,6 +282,7 @@ export const portfolioData = {
       liveUrl: 'https://superior-portal-management.vercel.app/',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'superior',
+      previewImage: './images/projects/superior-college-portal.webp',
       frameBg: '#151821',
     },
     {
@@ -293,6 +301,7 @@ export const portfolioData = {
       secondaryUrl: 'https://hammadfidasial.github.io/projects/zero-cost-job-automation/',
       secondaryLabel: 'Read Case Study ↗',
       mockupType: 'job-automation',
+      previewImage: './images/projects/zero-cost-job-automation.webp',
       frameBg: '#13161F',
     },
     {
@@ -337,6 +346,7 @@ export const portfolioData = {
       liveUrl: 'https://hammadfidasial.github.io/projects/whatsapp-personal-assistant/',
       liveLabel: 'Read Case Study ↗',
       mockupType: 'whatsapp-ai',
+      previewImage: './images/projects/whatsapp-personal-assistant.webp',
       frameBg: '#0B141A',
     },
     {
@@ -353,6 +363,7 @@ export const portfolioData = {
       liveUrl: 'https://hammadfidasial.github.io/#instagram-sales-support',
       liveLabel: 'Read Case Study ↗',
       mockupType: 'instagram-ai',
+      previewImage: './images/projects/instagram-sales-support.webp',
       frameBg: '#171522',
     },
     {
@@ -385,6 +396,7 @@ export const portfolioData = {
       liveUrl: 'https://lms.khatoonepakistan.workers.dev/',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'kps-public',
+      previewImage: './images/projects/khatoon-e-pakistan.webp',
       frameBg: '#EFF2F8',
     },
     {
@@ -401,6 +413,7 @@ export const portfolioData = {
       liveUrl: 'https://ai.hammadfidasial.workers.dev/',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'ai-showcase',
+      previewImage: './images/projects/ai-automation-showcase.webp',
       frameBg: '#12131A',
     },
     {
@@ -417,7 +430,8 @@ export const portfolioData = {
       liveUrl: 'https://dr-anshakhadim.space-z.ai/',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'clinical-portfolio',
-      frameBg: '#EEF1F4',
+      previewImage: './images/projects/dr-ansha-khadim.webp',
+      frameBg: '#0B171B',
     },
     {
       id: 'recruiter-client-portfolios',
