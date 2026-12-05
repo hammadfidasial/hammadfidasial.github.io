@@ -71,29 +71,91 @@ export function initAboutPage() {
     });
   }
 
-  // 6-card Engineering Domains expandable accordion
-  const domainCards = document.querySelectorAll('.domain-card');
-  domainCards.forEach((card) => {
+  // 6-card Engineering Domains expandable accordion (hover-expand on desktop + click/keyboard accessible)
+  const domainCards = Array.from(document.querySelectorAll('.domain-card'));
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const setCardExpanded = (card, expanded, { pinned = card.dataset.pinned === '1' } = {}) => {
     const btn = card.querySelector('.domain-card-trigger');
     const tiles = card.querySelectorAll('.domain-tool-tile');
+    const wasOpen = card.classList.contains('is-open');
+
+    card.dataset.pinned = pinned && expanded ? '1' : '0';
+    card.classList.toggle('is-open', expanded);
+    btn?.setAttribute('aria-expanded', String(expanded));
+
+    if (!expanded) {
+      if (tiles.length) {
+        gsap.killTweensOf(tiles);
+        gsap.set(tiles, { clearProps: 'transform,opacity' });
+      }
+      if (wasOpen) ScrollTrigger.refresh();
+      return;
+    }
+
+    if (!wasOpen && tiles.length && !document.documentElement.classList.contains('motion-paused')) {
+      gsap.fromTo(
+        tiles,
+        { y: 8, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.26, stagger: 0.025, ease: 'power2.out', overwrite: 'auto' }
+      );
+    }
+    if (!wasOpen) ScrollTrigger.refresh();
+  };
+
+  domainCards.forEach((card) => {
+    const btn = card.querySelector('.domain-card-trigger');
     if (!btn) return;
 
-    const onToggle = () => {
-      const expanded = card.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(expanded));
+    const onClick = (e) => {
+      const isKeyboard = e.detail === 0;
+      const isOpen = card.classList.contains('is-open');
+      const isPinned = card.dataset.pinned === '1';
 
-      if (expanded && tiles.length && !document.documentElement.classList.contains('motion-paused')) {
-        gsap.fromTo(
-          tiles,
-          { y: 8, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.28, stagger: 0.03, ease: 'power2.out', overwrite: 'auto' }
-        );
+      if (supportsHover && !isKeyboard) {
+        // Mouse click on desktop: pin if unpinned, or collapse if already pinned
+        if (isOpen && !isPinned) {
+          setCardExpanded(card, true, { pinned: true });
+          return;
+        }
       }
-      ScrollTrigger.refresh();
+
+      const next = !isOpen;
+      if (next) {
+        domainCards.forEach((other) => {
+          if (other !== card) setCardExpanded(other, false, { pinned: false });
+        });
+      }
+      setCardExpanded(card, next, { pinned: next });
     };
 
-    btn.addEventListener('click', onToggle);
-    subCleanups.push(() => btn.removeEventListener('click', onToggle));
+    btn.addEventListener('click', onClick);
+    subCleanups.push(() => btn.removeEventListener('click', onClick));
+
+    if (supportsHover) {
+      const onMouseEnter = () => {
+        domainCards.forEach((other) => {
+          if (other !== card && other.dataset.pinned !== '1') {
+            setCardExpanded(other, false, { pinned: false });
+          }
+        });
+        if (!card.classList.contains('is-open')) {
+          setCardExpanded(card, true, { pinned: card.dataset.pinned === '1' });
+        }
+      };
+
+      const onMouseLeave = () => {
+        if (card.dataset.pinned === '1') return;
+        setCardExpanded(card, false, { pinned: false });
+      };
+
+      card.addEventListener('mouseenter', onMouseEnter);
+      card.addEventListener('mouseleave', onMouseLeave);
+      subCleanups.push(() => {
+        card.removeEventListener('mouseenter', onMouseEnter);
+        card.removeEventListener('mouseleave', onMouseLeave);
+      });
+    }
   });
 }
 

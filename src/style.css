@@ -278,7 +278,7 @@ body {
     transform: rotate(-45deg);
   }
 
-  /* Globe wireframe continuous spin */
+  /* Globe wireframe continuous spin & Miniature Hero Earth */
   @keyframes globeSpin {
     0% {
       transform: rotate(0deg);
@@ -292,7 +292,48 @@ body {
     animation: globeSpin 12s linear infinite;
   }
 
-  html.motion-paused .globe-spin {
+  @keyframes earthRotate {
+    0% {
+      background-position: 0% 42%;
+    }
+    100% {
+      background-position: -200% 42%;
+    }
+  }
+
+  .mini-earth-sphere {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    background-position: 0% 42%;
+    animation: earthRotate 20s linear infinite;
+    box-shadow:
+      inset -9px -7px 14px rgba(8, 12, 24, 0.72),
+      inset 5px 4px 10px rgba(255, 255, 255, 0.28),
+      0 0 10px rgba(69, 92, 233, 0.2);
+  }
+
+  .mini-earth-sphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 30% 28%,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(125, 178, 255, 0.08) 30%,
+      rgba(8, 12, 24, 0.14) 65%,
+      rgba(5, 8, 18, 0.65) 100%
+    );
+    pointer-events: none;
+  }
+
+  html.motion-paused .globe-spin,
+  html.motion-paused .mini-earth-sphere {
     animation-play-state: paused !important;
   }
 
@@ -390,7 +431,8 @@ body {
   .domain-card .domain-panel {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+    transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
   }
 
   .domain-card .domain-panel-inner {
@@ -399,6 +441,7 @@ body {
 
   .domain-card.is-open .domain-panel {
     grid-template-rows: 1fr;
+    opacity: 1;
   }
 
   .domain-card .domain-plus {

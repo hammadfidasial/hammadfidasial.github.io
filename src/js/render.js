@@ -19,21 +19,14 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function renderGlobeSvg() {
+function renderMiniEarthSphere() {
+  const earthUrl = resolveAssetPath('./images/earth-day.jpg');
   return `
-    <svg
-      class="globe-spin w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 text-white/95 shrink-0"
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <span
+      class="mini-earth-sphere"
+      style="background-image: url('${escapeHtml(earthUrl)}');"
       aria-hidden="true"
-    >
-      <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.35" />
-      <ellipse cx="20" cy="20" rx="8.5" ry="16" stroke="currentColor" stroke-width="1.2" />
-      <ellipse cx="20" cy="20" rx="16" ry="6.5" stroke="currentColor" stroke-width="1.2" />
-      <line x1="4" y1="20" x2="36" y2="20" stroke="currentColor" stroke-width="1.2" />
-      <line x1="20" y1="4" x2="20" y2="36" stroke="currentColor" stroke-width="1.2" />
-    </svg>
+    ></span>
   `;
 }
 
@@ -481,46 +474,51 @@ export function renderRouteView(routeKey) {
           />
         </div>
 
-        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-5 mb-auto md:my-auto md:pt-10 md:pb-36">
+        <div class="relative md:static z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-4 mb-auto md:my-0 md:absolute md:inset-x-0 md:bottom-[clamp(190px,28vh,270px)] md:pr-[clamp(2rem,7vw,6.5rem)] md:pointer-events-none">
           <div
-            class="self-start inline-flex items-center gap-3.5 sm:gap-5 bg-[#1C1D20] text-white pl-5 sm:pl-8 pr-2.5 sm:pr-3 py-2 sm:py-2.5 rounded-r-full shadow-lg"
+            id="hero-location-pill"
+            data-open-globe
+            class="md:pointer-events-auto self-start inline-flex items-center gap-4 sm:gap-5 bg-[#1C1D20] text-white pl-6 sm:pl-9 pr-2.5 sm:pr-3 py-2 sm:py-2.5 rounded-r-full shadow-lg cursor-pointer"
           >
-            <div style="word-spacing: 0.03em;" class="text-xs sm:text-sm leading-snug font-normal tracking-normal text-white/95 max-w-[11rem]">
-              ${escapeHtml(profile.locationBadge)}
+            <div style="word-spacing: 0.03em;" class="text-xs sm:text-sm leading-[1.3] font-normal tracking-normal text-white/95 select-none">
+              <span class="block">Located</span>
+              <span class="block">in Multan,</span>
+              <span class="block">Pakistan</span>
             </div>
             <button
               id="hero-globe-btn"
               type="button"
               data-open-globe
               data-magnetic
-              data-magnetic-strength="0.3"
+              data-magnetic-strength="0.25"
               aria-label="Open interactive 3D Multan globe"
-              class="magnetic-fill-btn w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#999D9E]/25 flex items-center justify-center shrink-0 cursor-pointer"
+              class="magnetic-fill-btn w-14 h-14 sm:w-[60px] sm:h-[60px] rounded-full ring-1 ring-[#999D9E]/45 bg-[#999D9E]/30 p-1.5 flex items-center justify-center shrink-0 cursor-pointer"
             >
               <span class="btn-fill"></span>
-              <span data-magnetic-text>${renderGlobeSvg()}</span>
+              <span data-magnetic-text class="w-full h-full">${renderMiniEarthSphere()}</span>
             </button>
           </div>
 
-          <div class="px-5 sm:px-10 md:px-16 md:text-right">
-            <div class="inline-flex mb-3 md:mb-5">
+          <div class="md:pointer-events-auto px-5 sm:px-10 md:px-0 text-left">
+            <div class="inline-flex mb-2 sm:mb-3 md:-ml-2.5">
               <a
+                id="hero-about-arrow"
                 href="${escapeHtml(routes.about.hash)}"
                 data-route="about"
                 data-magnetic
                 data-magnetic-strength="0.25"
                 aria-label="Explore About page"
-                class="magnetic-fill-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-white/10 text-white hover:border-[#455CE9] duration-200"
+                class="magnetic-fill-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-transparent text-white"
               >
                 <span class="btn-fill"></span>
                 <span data-magnetic-text aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
                     <path d="M7 7L17 17M17 17V9M17 17H9" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </span>
               </a>
             </div>
-            <h1 class="display-hero-role text-white">
+            <h1 class="display-hero-role text-white text-left">
               <span class="block">${escapeHtml(profile.roleLine1)}</span>
               <span class="block">${escapeHtml(profile.roleLine2)}</span>
             </h1>
