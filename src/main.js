@@ -45,7 +45,7 @@ gsap.ticker.lagSmoothing(0);
 
 // 3. Initialize persistent shell controllers
 initMagnetic(document);
-const drawerApi = initDrawer();
+const drawerApi = initDrawer({ lenis });
 const footerApi = initFooter({
   timezone: portfolioData.profile.timezone,
   timezoneLabel: portfolioData.profile.timezoneLabel,

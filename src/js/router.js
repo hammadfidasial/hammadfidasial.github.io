@@ -74,7 +74,7 @@ export function initRouter({ lenis, drawerApi, footerApi } = {}) {
 
   const navigate = (routeKey, { skipWipe = false } = {}) => {
     const target = portfolioData.routes[routeKey] ? routeKey : 'home';
-    drawerApi?.close();
+    drawerApi?.close({ resumeScroll: skipWipe || target === activeRoute });
 
     if (target === activeRoute && !skipWipe) {
       lenis?.scrollTo(0, { duration: 0.9 });

@@ -1,5 +1,6 @@
 import { portfolioData } from '../data/portfolioData.js';
 import { renderProjectMockup } from './mockups.js';
+import { renderBrandIcon } from './brandIcons.js';
 
 function resolveAssetPath(assetPath) {
   if (!assetPath) return '';
@@ -171,19 +172,20 @@ export function renderShell() {
 
     <aside
       id="nav-drawer"
+      data-lenis-prevent
       aria-hidden="true"
       aria-label="Site navigation"
-      class="fixed top-0 right-0 z-40 h-dvh w-[88vw] max-w-[480px] bg-[#1C1D20] text-white flex flex-col justify-between px-10 sm:px-14 pt-28 pb-10"
+      class="fixed top-0 right-0 z-40 h-dvh w-[88vw] max-w-[480px] bg-[#1C1D20] text-white flex flex-col justify-between px-9 sm:px-14 pt-20 sm:pt-24 pb-7 sm:pb-8"
     >
       <svg class="drawer-curve-svg" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
         <path id="drawer-curve-path" d="M100 0 L100 1000 L100 1000 Q-120 500 100 0 Z"></path>
       </svg>
 
       <div>
-        <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-5 border-b border-white/15">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-4 border-b border-white/15">
           Navigation
         </p>
-        <nav class="mt-7 flex flex-col gap-2">
+        <nav class="mt-5 flex flex-col gap-1 sm:gap-1.5">
           ${drawerRouteKeys
             .map((key) => {
               const r = routes[key];
@@ -194,7 +196,7 @@ export function renderShell() {
                   data-route-indicator
                   data-magnetic
                   data-magnetic-strength="0.22"
-                  class="drawer-nav-item drawer-dot-link self-start text-3xl sm:text-5xl font-normal tracking-tight py-1 text-white hover:text-white/80 transition-colors"
+                  class="drawer-nav-item drawer-dot-link self-start font-normal tracking-tight py-1 text-white hover:text-white/80 transition-colors"
                 >
                   <span data-magnetic-text>${escapeHtml(r.label)}</span>
                 </a>
@@ -204,11 +206,11 @@ export function renderShell() {
         </nav>
       </div>
 
-      <div>
-        <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-4 border-b border-white/15">
+      <div class="pt-6">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-3.5 border-b border-white/15">
           Connect
         </p>
-        <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
           ${profile.drawerConnect
             .map(
               (c) => `
@@ -231,20 +233,51 @@ export function renderShell() {
     <!-- 4. Interactive 3D Multan Earth Globe Modal -->
     <div
       id="globe-modal"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-labelledby="globe-modal-title"
       aria-hidden="true"
-      class="hidden fixed inset-0 z-[90] bg-[#111215] text-white overflow-hidden select-none"
+      class="hidden fixed inset-0 z-[90] h-[100dvh] flex-col justify-between bg-[#111215] text-white overflow-hidden select-none"
     >
-      <div id="globe-stage" class="absolute inset-0 cursor-grab active:cursor-grabbing">
+      <!-- Top Row: Eyebrow + Headline Left, Close Button Right -->
+      <div class="relative z-20 p-5 sm:p-10 md:px-14 md:pt-12 md:pb-2 flex items-start justify-between gap-4 shrink-0">
+        <div class="max-w-xl">
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/55 mb-2 sm:mb-3">
+            ${escapeHtml(globe.eyebrow)}
+          </p>
+          <h2 id="globe-modal-title" class="text-xl sm:text-3xl md:text-4xl font-normal tracking-tight text-white leading-tight">
+            ${escapeHtml(globe.headline)}
+          </h2>
+        </div>
+
+        <button
+          id="globe-close-btn"
+          type="button"
+          data-magnetic
+          data-magnetic-strength="0.4"
+          aria-label="Close 3D globe modal"
+          class="magnetic-fill-btn w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#1C1D20] border border-white/20 text-white text-base sm:text-lg cursor-pointer shadow-xl shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#455CE9]"
+        >
+          <span class="btn-fill"></span>
+          <span data-magnetic-text aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <!-- Center Dedicated 3D Earth Stage (responsive on desktop & mobile) -->
+      <div
+        id="globe-stage"
+        data-lenis-prevent
+        style="touch-action: none;"
+        class="relative flex-1 min-h-[260px] w-full cursor-grab active:cursor-grabbing overflow-hidden"
+      >
         <canvas id="globe-canvas" class="w-full h-full block"></canvas>
 
         <div
           id="globe-multan-pin"
-          class="absolute top-0 left-0 z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#1C1D20]/95 border border-white/15 shadow-2xl backdrop-blur-md transition-opacity duration-150"
+          class="absolute top-0 left-0 z-20 flex items-center gap-2.5 sm:gap-3 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-[#1C1D20]/95 border border-white/15 shadow-2xl backdrop-blur-md transition-opacity duration-150"
         >
-          <div class="w-9 h-9 rounded-full overflow-hidden bg-[#999D9E] shrink-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-[#999D9E] shrink-0">
             <img
               src="${escapeHtml(heroImgSrc)}"
               alt="${escapeHtml(profile.name)}"
@@ -253,52 +286,32 @@ export function renderShell() {
           </div>
           <div class="leading-tight pr-1">
             <p class="text-xs sm:text-sm font-medium text-white">${escapeHtml(globe.pinTitle)}</p>
-            <p class="text-[11px] text-white/60">${escapeHtml(globe.pinSubtitle)}</p>
+            <p class="text-[10px] sm:text-[11px] text-white/60 whitespace-nowrap">${escapeHtml(globe.pinSubtitle)}</p>
           </div>
         </div>
       </div>
 
-      <div class="pointer-events-none relative z-20 p-6 sm:p-10 md:p-14 max-w-xl">
-        <p class="text-[11px] uppercase tracking-[0.22em] text-white/55 mb-3">
-          ${escapeHtml(globe.eyebrow)}
-        </p>
-        <h2 id="globe-modal-title" class="text-2xl sm:text-4xl font-normal tracking-tight text-white leading-tight">
-          ${escapeHtml(globe.headline)}
-        </h2>
-      </div>
-
-      <button
-        id="globe-close-btn"
-        type="button"
-        data-magnetic
-        data-magnetic-strength="0.4"
-        aria-label="Close 3D globe modal"
-        class="magnetic-fill-btn fixed top-6 right-6 md:top-10 md:right-10 z-30 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#1C1D20] border border-white/20 text-white text-lg cursor-pointer shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#455CE9]"
-      >
-        <span class="btn-fill"></span>
-        <span data-magnetic-text aria-hidden="true">✕</span>
-      </button>
-
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-6 sm:p-10 md:p-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+      <!-- Bottom Bar: Coordinates Left & Back to Multan Right -->
+      <div class="relative z-20 p-5 sm:p-10 md:px-14 md:pb-12 md:pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-4 shrink-0">
         <div>
-          <p class="text-base sm:text-lg font-normal text-white">${escapeHtml(globe.cityUrdu)}</p>
-          <p class="mt-1 text-xs sm:text-sm text-white/55 tracking-wide tabular-nums">
+          <p class="text-sm sm:text-lg font-normal text-white">${escapeHtml(globe.cityUrdu)}</p>
+          <p class="mt-0.5 sm:mt-1 text-xs sm:text-sm text-white/55 tracking-wide tabular-nums">
             ${escapeHtml(globe.coordinates)}
           </p>
         </div>
 
-        <div class="pointer-events-auto flex flex-col items-start sm:items-end gap-2">
+        <div class="flex flex-col items-start sm:items-end gap-1.5 sm:gap-2">
           <button
             id="globe-reset-btn"
             type="button"
             data-magnetic
             data-magnetic-strength="0.3"
-            class="magnetic-fill-btn px-7 py-3.5 rounded-full bg-[#1C1D20] border border-white/25 text-white text-sm font-normal cursor-pointer shadow-lg"
+            class="magnetic-fill-btn px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#1C1D20] border border-white/25 text-white text-xs sm:text-sm font-normal cursor-pointer shadow-lg"
           >
             <span class="btn-fill"></span>
             <span data-magnetic-text>${escapeHtml(globe.resetLabel)}</span>
           </button>
-          <p class="text-[11px] uppercase tracking-[0.18em] text-white/45">
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/45">
             ${escapeHtml(globe.hint)}
           </p>
         </div>
@@ -459,7 +472,7 @@ export function renderRouteView(routeKey) {
         ${renderTopNavbar('hero')}
 
         <div
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-center items-end h-[66vh] sm:h-[78vh] md:h-[90vh]"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-center items-end h-[60vh] sm:h-[76vh] md:h-[90vh]"
         >
           <img
             src="${escapeHtml(heroImgSrc)}"
@@ -468,11 +481,11 @@ export function renderRouteView(routeKey) {
           />
         </div>
 
-        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-5 md:gap-8 mt-6 mb-auto md:my-auto md:pt-10 md:pb-36">
+        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-5 mb-auto md:my-auto md:pt-10 md:pb-36">
           <div
-            class="self-start inline-flex items-center gap-4 sm:gap-5 bg-[#1C1D20] text-white pl-5 sm:pl-8 pr-2.5 sm:pr-3 py-2 sm:py-2.5 rounded-r-full shadow-lg"
+            class="self-start inline-flex items-center gap-3.5 sm:gap-5 bg-[#1C1D20] text-white pl-5 sm:pl-8 pr-2.5 sm:pr-3 py-2 sm:py-2.5 rounded-r-full shadow-lg"
           >
-            <div class="text-xs sm:text-sm leading-snug font-normal tracking-normal text-white/95 max-w-[10.5rem]">
+            <div style="word-spacing: 0.03em;" class="text-xs sm:text-sm leading-snug font-normal tracking-normal text-white/95 max-w-[11rem]">
               ${escapeHtml(profile.locationBadge)}
             </div>
             <button
@@ -1107,10 +1120,10 @@ export function renderRouteView(routeKey) {
                     (edu) => `
                   <article class="relative">
                     <span
-                      class="absolute -left-[34px] sm:-left-[42px] top-1.5 w-3 h-3 rounded-full ${
+                      class="absolute -left-[35px] sm:-left-[43px] top-1.5 w-3.5 h-3.5 rounded-full border-2 ${
                         edu.active
-                          ? 'bg-[#455CE9] ring-4 ring-[#455CE9]/20'
-                          : 'bg-[#455CE9]/40 ring-4 ring-white'
+                          ? 'border-[#455CE9] bg-white ring-4 ring-[#455CE9]/15'
+                          : 'border-[#455CE9]/55 bg-white'
                       }"
                       aria-hidden="true"
                     ></span>
@@ -1131,7 +1144,7 @@ export function renderRouteView(routeKey) {
             </div>
           </section>
 
-          <!-- ENGINEERING DOMAINS — 6-Card Expandable Accordion Grid -->
+          <!-- ENGINEERING DOMAINS — Borderless Editorial 3x2 Expandable Grid with Real Brand Icons -->
           <section id="engineering-domains" class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24 border-t border-black/15">
             <div class="mb-12 sm:mb-16">
               <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
@@ -1142,38 +1155,36 @@ export function renderRouteView(routeKey) {
               </h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10 items-start">
               ${about.engineeringDomains
                 .map(
                   (domain) => `
-                <div class="domain-card group rounded-2xl border border-black/15 bg-[#FAFAFB] hover:border-black/30 transition-colors">
+                <div class="domain-card group border-t border-black/15 pt-6">
                   <button
                     type="button"
                     aria-expanded="false"
-                    class="domain-card-trigger w-full text-left p-6 sm:p-7 flex items-start justify-between gap-4 cursor-pointer"
+                    class="domain-card-trigger w-full text-left flex items-start justify-between gap-4 cursor-pointer"
                   >
                     <div>
                       <h3 class="domain-title text-lg sm:text-xl font-medium tracking-tight group-[.is-open]:text-[#455CE9] transition-colors">
                         ${escapeHtml(domain.title)}
                       </h3>
-                      <p class="mt-1.5 text-xs sm:text-sm text-[#1C1D20]/60 font-light leading-relaxed">
+                      <p class="mt-2 text-xs sm:text-sm text-[#1C1D20]/60 font-light leading-relaxed">
                         ${escapeHtml(domain.summary)}
                       </p>
                     </div>
-                    <span class="domain-plus text-2xl leading-none font-light text-[#1C1D20]/50 shrink-0 select-none" aria-hidden="true">+</span>
+                    <span class="domain-plus text-2xl leading-none font-light text-[#1C1D20]/55 shrink-0 select-none" aria-hidden="true">+</span>
                   </button>
 
                   <div class="domain-panel">
-                    <div class="domain-panel-inner px-6 sm:px-7">
-                      <div class="pb-6 pt-2 border-t border-black/10 grid grid-cols-2 gap-2.5">
+                    <div class="domain-panel-inner">
+                      <div class="pt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         ${domain.tools
                           .map(
                             (tool) => `
-                          <div class="domain-tool-tile flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-black/10">
-                            <span class="w-7 h-7 rounded-lg bg-[#455CE9]/10 text-[#455CE9] text-[10px] font-semibold flex items-center justify-center shrink-0">
-                              ${escapeHtml(tool.badge)}
-                            </span>
-                            <span class="text-xs font-normal text-[#1C1D20]/85 leading-tight">
+                          <div class="domain-tool-tile flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#F5F5F7]">
+                            ${renderBrandIcon(tool.name)}
+                            <span class="text-xs sm:text-[13px] font-normal text-[#1C1D20]/90 leading-tight">
                               ${escapeHtml(tool.name)}
                             </span>
                           </div>
@@ -1547,7 +1558,7 @@ export function renderRouteView(routeKey) {
                 </p>
               </div>
 
-              <div class="mt-10 flex flex-wrap items-center gap-6">
+              <div class="mt-10 pb-2 flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-6 sm:gap-8">
                 <button
                   id="contact-submit-btn"
                   type="submit"
@@ -1576,7 +1587,7 @@ export function renderRouteView(routeKey) {
           </div>
 
           <!-- Right Column: Studio Portrait Card + Metadata Blocks -->
-          <aside class="lg:col-span-5 lg:pl-8 space-y-10">
+          <aside class="lg:col-span-5 lg:pl-8 pt-10 border-t border-black/10 lg:pt-0 lg:border-t-0 space-y-10">
             <div class="flex items-start justify-between gap-4">
               <div class="w-36 h-44 sm:w-44 sm:h-52 rounded-2xl overflow-hidden bg-[#D6D8D9] flex items-end justify-center">
                 <img

@@ -15,6 +15,12 @@ html {
   background-color: var(--color-dark);
   color: var(--color-dark);
   overflow-x: clip;
+  scrollbar-gutter: stable;
+}
+
+html.drawer-scroll-locked,
+html.drawer-scroll-locked body {
+  overflow-y: hidden !important;
 }
 
 body {
@@ -36,7 +42,8 @@ body {
   .display-hero-role {
     font-size: clamp(1.35rem, 2.2vw, 2.35rem);
     line-height: 1.2;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.015em;
+    word-spacing: 0.04em;
     font-weight: 400;
   }
 
@@ -204,6 +211,18 @@ body {
     width: 100%;
     height: calc(100% + 600px);
     pointer-events: none;
+  }
+
+  /* Drawer responsive sizing & self-contained scroll */
+  #nav-drawer {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    max-height: 100dvh;
+  }
+
+  .drawer-nav-item {
+    font-size: clamp(1.75rem, 3.1vh + 0.6rem, 2.75rem);
+    line-height: 1.15;
   }
 
   /* Drawer SVG curve */

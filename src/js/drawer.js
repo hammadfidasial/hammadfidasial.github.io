@@ -3,9 +3,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 /**
  * Floating dark magnetic hamburger button and right-side curved SVG drawer
- * with elastic bowing-to-flat left curve, active route dots, and CONNECT links.
+ * with elastic bowing-to-flat left curve, active route dots, and Lenis scroll lock.
+ * @param {Object} [options]
+ * @param {import('lenis').default} [options.lenis]
  */
-export function initDrawer() {
+export function initDrawer({ lenis } = {}) {
   const burgerBtn = document.getElementById('floating-burger');
   const drawer = document.getElementById('nav-drawer');
   const backdrop = document.getElementById('drawer-backdrop');
@@ -46,6 +48,8 @@ export function initDrawer() {
     burgerBtn.setAttribute('aria-expanded', 'true');
     drawer.setAttribute('aria-hidden', 'false');
     updateBurgerVisibility(true);
+    lenis?.stop();
+    document.documentElement.classList.add('drawer-scroll-locked');
 
     gsap.set(drawer, { autoAlpha: 1 });
     const tl = gsap.timeline();
@@ -65,7 +69,7 @@ export function initDrawer() {
       );
   };
 
-  const closeDrawer = () => {
+  const closeDrawer = ({ resumeScroll = true } = {}) => {
     if (!isOpen) return;
     isOpen = false;
     burgerBtn.classList.remove('is-open');
@@ -75,6 +79,10 @@ export function initDrawer() {
     const tl = gsap.timeline({
       onComplete: () => {
         gsap.set(drawer, { autoAlpha: 0 });
+        document.documentElement.classList.remove('drawer-scroll-locked');
+        if (resumeScroll) {
+          lenis?.start();
+        }
         if (!isPastHero) {
           updateBurgerVisibility(false);
         }
@@ -121,7 +129,6 @@ export function initDrawer() {
         },
       });
     } else {
-      // On subpages, show the floating burger only after scrolling past the inline navbar
       isPastHero = window.scrollY > 120;
       updateBurgerVisibility(isOpen || isPastHero);
 
@@ -147,7 +154,17 @@ export function initDrawer() {
     else openDrawer();
   });
 
-  backdrop.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', () => closeDrawer());
+  backdrop.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+  drawer.addEventListener(
+    'wheel',
+    (e) => {
+      if (drawer.scrollHeight <= drawer.clientHeight) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen) {
