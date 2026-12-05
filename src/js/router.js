@@ -10,19 +10,22 @@ import {
   initServicesPage,
   initCredentialsPage,
   initContactPage,
+  initStatusPage,
   destroySubPages,
 } from './subPages.js';
 import { runPageWipe } from './pageWipe.js';
 
 function resolveRouteFromHash() {
   const raw = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
-  if (!raw || !portfolioData.routes[raw]) return 'home';
-  return raw;
+  if (!raw) return 'home';
+  if (raw === '404' || raw === 'notfound') return 'notFound';
+  if (portfolioData.routes[raw]) return raw;
+  return 'notFound';
 }
 
 /**
  * Hash-based client-side router supporting Home, Work, About, Services,
- * Credentials, and Contact with curved SVG Page-Wipe transitions.
+ * Credentials, Contact, Success, and 404 status views with curved SVG Page-Wipe transitions.
  */
 export function initRouter({ lenis, drawerApi, footerApi } = {}) {
   let activeRoute = resolveRouteFromHash();
@@ -30,7 +33,7 @@ export function initRouter({ lenis, drawerApi, footerApi } = {}) {
 
   const mountRoute = (routeKey) => {
     activeRoute = routeKey;
-    const route = portfolioData.routes[routeKey] || portfolioData.routes.home;
+    const route = portfolioData.routes[routeKey] || portfolioData.routes.notFound;
     document.title = route.title;
 
     destroyHomeAnimations();
@@ -63,8 +66,11 @@ export function initRouter({ lenis, drawerApi, footerApi } = {}) {
       initContactPage({
         prefillService: pendingServicePreFill,
         email: portfolioData.profile.email,
+        onSuccess: () => navigate('success'),
       });
       pendingServicePreFill = '';
+    } else if (routeKey === 'success' || routeKey === 'notFound') {
+      initStatusPage();
     }
 
     drawerApi?.syncRoute(routeKey);
@@ -72,8 +78,8 @@ export function initRouter({ lenis, drawerApi, footerApi } = {}) {
     ScrollTrigger.refresh();
   };
 
-  const navigate = (routeKey, { skipWipe = false } = {}) => {
-    const target = portfolioData.routes[routeKey] ? routeKey : 'home';
+  const navigate = (routeKey, { skipWipe = false, preserveHash = false } = {}) => {
+    const target = portfolioData.routes[routeKey] ? routeKey : 'notFound';
     drawerApi?.close({ resumeScroll: skipWipe || target === activeRoute });
 
     if (target === activeRoute && !skipWipe) {
@@ -83,7 +89,7 @@ export function initRouter({ lenis, drawerApi, footerApi } = {}) {
 
     const route = portfolioData.routes[target];
     const swap = () => {
-      if (window.location.hash !== route.hash) {
+      if (!preserveHash && window.location.hash !== route.hash) {
         history.pushState(null, '', route.hash);
       }
       lenis?.scrollTo(0, { immediate: true });
@@ -117,7 +123,7 @@ export function initRouter({ lenis, drawerApi, footerApi } = {}) {
   const handleHistorySync = () => {
     const next = resolveRouteFromHash();
     if (next !== activeRoute) {
-      navigate(next, { skipWipe: true });
+      navigate(next, { skipWipe: true, preserveHash: next === 'notFound' });
     }
   };
 

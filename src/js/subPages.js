@@ -23,6 +23,11 @@ function runSubReveal() {
   subCleanups.push(() => tween.kill());
 }
 
+export function initStatusPage() {
+  destroySubPages();
+  runSubReveal();
+}
+
 /**
  * Initializes #/about interactions: reveal, portrait ScrollTrigger parallax,
  * and 6-card Engineering Domains accordion grid.
@@ -219,7 +224,7 @@ export function initCredentialsPage() {
  * Initializes #/contact interactions: Services pre-fill, form validation,
  * mailto draft launcher + confirmation feedback, and WhatsApp pre-filled link.
  */
-export function initContactPage({ prefillService = '', email = 'hammadfida1@gmail.com' } = {}) {
+export function initContactPage({ prefillService = '', email = 'hammadfida1@gmail.com', onSuccess } = {}) {
   destroySubPages();
   runSubReveal();
 
@@ -254,6 +259,14 @@ export function initContactPage({ prefillService = '', email = 'hammadfida1@gmai
   };
 
   updateWhatsAppHref();
+
+  if (whatsappBtn && onSuccess) {
+    const onWhatsappClick = () => {
+      setTimeout(() => onSuccess(), 160);
+    };
+    whatsappBtn.addEventListener('click', onWhatsappClick);
+    subCleanups.push(() => whatsappBtn.removeEventListener('click', onWhatsappClick));
+  }
 
   const inputs = [nameInput, emailInput, orgInput, serviceInput, msgInput].filter(Boolean);
   inputs.forEach((inp) => {
@@ -333,6 +346,10 @@ export function initContactPage({ prefillService = '', email = 'hammadfida1@gmai
       document.body.appendChild(launcher);
       launcher.click();
       launcher.remove();
+
+      if (onSuccess) {
+        setTimeout(() => onSuccess(), 160);
+      }
     };
 
     form.addEventListener('submit', onSubmit);

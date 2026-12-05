@@ -1445,6 +1445,66 @@ export function renderRouteView(routeKey) {
     return;
   }
 
+  if (routeKey === 'success' || routeKey === 'notFound') {
+    const isNotFound = routeKey === 'notFound';
+    const route = isNotFound ? routes.notFound : routes.success;
+
+    outlet.innerHTML = `
+      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-[80vh]">
+        ${renderTopNavbar('light')}
+
+        <main class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-36">
+          <div class="max-w-4xl">
+            ${
+              isNotFound
+                ? `<p class="sub-reveal text-[clamp(4.5rem,14vw,10rem)] leading-[0.88] font-normal tracking-tighter text-[#1C1D20]/10 select-none mb-4" aria-hidden="true">404</p>`
+                : `<div class="sub-reveal w-12 h-12 rounded-full bg-[#455CE9]/12 text-[#455CE9] flex items-center justify-center mb-8" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>`
+            }
+            <p class="sub-reveal flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#455CE9]" aria-hidden="true"></span>
+              ${escapeHtml(route.eyebrow)}
+            </p>
+            <h1 class="sub-reveal display-shell-title text-[#1C1D20]">
+              ${escapeHtml(route.headline)}
+            </h1>
+            <p class="sub-reveal mt-6 text-base sm:text-xl text-[#1C1D20]/70 font-light max-w-2xl leading-relaxed">
+              ${escapeHtml(route.body)}
+            </p>
+
+            <div class="sub-reveal mt-10 sm:mt-14 flex flex-wrap gap-4">
+              <a
+                href="${escapeHtml(routes.home.hash)}"
+                data-route="home"
+                data-magnetic
+                data-magnetic-strength="0.3"
+                class="magnetic-fill-btn px-8 sm:px-10 py-4 sm:py-5 rounded-full bg-[#1C1D20] text-white text-sm sm:text-base font-normal"
+              >
+                <span class="btn-fill"></span>
+                <span data-magnetic-text>Back to Home →</span>
+              </a>
+
+              <a
+                href="${escapeHtml(routes.work.hash)}"
+                data-route="work"
+                data-magnetic
+                data-magnetic-strength="0.3"
+                class="magnetic-fill-btn px-8 sm:px-10 py-4 sm:py-5 rounded-full border border-black/20 text-[#1C1D20] hover:text-white transition-colors duration-300 text-sm sm:text-base font-normal"
+              >
+                <span class="btn-fill"></span>
+                <span data-magnetic-text>Explore Work ↗</span>
+              </a>
+            </div>
+          </div>
+        </main>
+      </div>
+    `;
+    return;
+  }
+
   // Dedicated Contact Page (#/contact)
   const cp = portfolioData.contactPage;
   outlet.innerHTML = `
