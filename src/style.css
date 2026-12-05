@@ -294,10 +294,10 @@ body {
 
   @keyframes earthRotate {
     0% {
-      background-position: 0% 42%;
+      background-position: 62% 42%;
     }
     100% {
-      background-position: -200% 42%;
+      background-position: -138% 42%;
     }
   }
 
@@ -309,12 +309,13 @@ body {
     border-radius: 9999px;
     background-repeat: repeat-x;
     background-size: auto 100%;
-    background-position: 0% 42%;
+    background-position: 62% 42%;
+    filter: brightness(1.16) saturate(1.15);
     animation: earthRotate 20s linear infinite;
     box-shadow:
-      inset -9px -7px 14px rgba(8, 12, 24, 0.72),
-      inset 5px 4px 10px rgba(255, 255, 255, 0.28),
-      0 0 10px rgba(69, 92, 233, 0.2);
+      inset -7px -6px 12px rgba(8, 12, 24, 0.56),
+      inset 5px 4px 10px rgba(255, 255, 255, 0.34),
+      0 0 10px rgba(69, 92, 233, 0.25);
   }
 
   .mini-earth-sphere::after {

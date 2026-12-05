@@ -474,7 +474,7 @@ export function renderRouteView(routeKey) {
           />
         </div>
 
-        <div class="relative md:static z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-4 mb-auto md:my-0 md:absolute md:inset-x-0 md:bottom-[clamp(190px,28vh,270px)] md:pr-[clamp(2rem,7vw,6.5rem)] md:pointer-events-none">
+        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-4 mb-auto md:mt-0 md:mb-0 md:absolute md:inset-x-0 md:bottom-[clamp(190px,28vh,270px)] md:pr-[clamp(2rem,7vw,6.5rem)] md:pointer-events-none">
           <div
             id="hero-location-pill"
             data-open-globe
