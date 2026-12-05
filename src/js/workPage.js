@@ -242,7 +242,7 @@ export function initWorkPage({ lenis, navigate } = {}) {
         style="background-color: ${escapeHtml(project.frameBg)};"
       >
         <div class="w-full h-full rounded-lg overflow-hidden shadow-xl">
-          ${renderProjectMockup(project.mockupType)}
+          ${renderProjectMockup(project.mockupType, project)}
         </div>
       </div>
 

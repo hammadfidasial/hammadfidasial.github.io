@@ -92,7 +92,7 @@ function renderProjectCard(project) {
     >
       <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-white/10 bg-[#1B1D24]">
         <div class="project-mockup-wrap w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-          ${renderProjectMockup(project.mockupType)}
+          ${renderProjectMockup(project.mockupType, project)}
         </div>
         <div class="project-scrim pointer-events-none absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -864,7 +864,7 @@ export function renderRouteView(routeKey) {
                     style="background-color: ${escapeHtml(p.frameBg)};"
                   >
                     <div class="w-full h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-                      ${renderProjectMockup(p.mockupType)}
+                      ${renderProjectMockup(p.mockupType, p)}
                     </div>
                     <div class="pointer-events-none absolute inset-0 bg-black/35 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
                     <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -917,7 +917,7 @@ export function renderRouteView(routeKey) {
                 style="background-color: ${escapeHtml(p.frameBg)};"
               >
                 <div class="w-full aspect-[16/10] rounded-lg overflow-hidden shadow-xl">
-                  ${renderProjectMockup(p.mockupType)}
+                  ${renderProjectMockup(p.mockupType, p)}
                 </div>
               </div>
             `
