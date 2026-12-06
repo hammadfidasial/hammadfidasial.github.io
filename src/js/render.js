@@ -77,11 +77,15 @@ function renderTopNavbar(tone = 'hero') {
 }
 
 function renderProjectCard(project) {
+  const hasExternalUrl = Boolean(project.url);
+  const linkAttrs = hasExternalUrl
+    ? `href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer"`
+    : `href="#/work" data-route="work"`;
+  const hoverLabel = hasExternalUrl ? 'View project ↗' : 'View details →';
+
   return `
     <a
-      href="${escapeHtml(project.url)}"
-      target="_blank"
-      rel="noopener noreferrer"
+      ${linkAttrs}
       class="project-card group block flex-1 min-w-0"
     >
       <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-white/10 bg-[#1B1D24]">
@@ -91,7 +95,7 @@ function renderProjectCard(project) {
         <div class="project-scrim pointer-events-none absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
           <span class="project-hover-pill opacity-0 scale-90 transition-[opacity,transform] duration-300 group-hover:opacity-100 group-hover:scale-100 px-5 py-2.5 rounded-full bg-[#1C1D20]/90 border border-white/20 text-white text-xs sm:text-sm font-normal backdrop-blur-md shadow-xl">
-            View project ↗
+            ${hoverLabel}
           </span>
         </div>
       </div>
