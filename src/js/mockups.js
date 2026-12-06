@@ -15,13 +15,17 @@ function escapeAttr(value) {
  */
 export function renderProjectMockup(type, project = {}) {
   if (project?.previewImage) {
+    const isContain = project?.previewFit === 'contain';
+    const fitClass = isContain ? 'object-contain' : 'object-cover object-top';
+    const bgStyle = isContain && project?.frameBg ? `background-color: ${escapeAttr(project.frameBg)};` : '';
     return `
       <img
         src="${escapeAttr(project.previewImage)}"
         alt="${escapeAttr(project.title || 'Project')} preview"
         loading="lazy"
         decoding="async"
-        class="w-full h-full object-cover object-top transition-transform duration-500"
+        style="${bgStyle}"
+        class="w-full h-full ${fitClass} transition-transform duration-500"
       />
     `;
   }

@@ -31,9 +31,9 @@ export const portfolioData = {
       hint: 'Drag to explore the globe',
     },
     introLead:
-      'Building intelligent web apps and AI workflows that turn ideas into practical products.',
+      'I build practical web apps and AI workflows that save teams real time.',
     introBody:
-      'Based in Multan, Pakistan, I combine full-stack web engineering with applied AI automation—shipping production portals, RAG assistants, and n8n workflows for founders and teams worldwide.',
+      'I am Hammad Hussain, a full-stack web developer and AI automation specialist based in Multan, Pakistan. I build school and admissions portals, n8n workflows, RAG assistants, and Chrome extensions for founders and teams working remotely worldwide.',
     aboutCta: 'About me',
     email: 'hammadfida1@gmail.com',
     phone: '+92 339 5121005',
@@ -75,7 +75,7 @@ export const portfolioData = {
       label: 'About',
       title: 'About — Hammad Hussain',
       eyebrow: 'About Me',
-      headline: 'Software with purpose. Engineering with care.',
+      headline: 'I build web apps and AI tools that people actually use.',
     },
     services: {
       key: 'services',
@@ -85,7 +85,7 @@ export const portfolioData = {
       eyebrow: 'SERVICES',
       headline: 'From an idea to a working product.',
       subtitle:
-        'Full-stack web portals, AI agents, and automation systems engineered around real business workflows.',
+        'Web portals, AI workflows, and custom automation built around how your team actually works.',
     },
     credentials: {
       key: 'credentials',
@@ -110,7 +110,7 @@ export const portfolioData = {
       title: 'Success — Hammad Hussain',
       eyebrow: 'MESSAGE DRAFT READY',
       headline: 'Your message draft is ready.',
-      body: 'Review and hit send in your email or WhatsApp app—I typically reply within 24 hours from Multan, Pakistan.',
+      body: 'Review and hit send in your email or WhatsApp app. I usually reply within 24 hours from Multan, Pakistan.',
     },
     notFound: {
       key: 'notFound',
@@ -146,19 +146,19 @@ export const portfolioData = {
         number: '01',
         title: 'Custom Portfolio & Business Websites',
         description:
-          'High-speed personal portfolios, agency sites, and landing pages engineered with modern motion and technical SEO/AEO readiness.',
+          'Fast personal portfolios, agency websites, and landing pages built with clean motion and solid technical SEO.',
       },
       {
         number: '02',
         title: 'AI Automation & RAG Workflows',
         description:
-          'Custom AI agents, document Q&A (RAG) assistants, n8n pipelines, and Meta Graph API / WhatsApp integrations that eliminate repetitive manual work.',
+          'Custom AI agents, document Q&A assistants, n8n workflows, and Meta Graph API or WhatsApp bots that cut down repetitive manual work.',
       },
       {
         number: '03',
         title: 'AI-Assisted Full-Stack Development',
         description:
-          'End-to-end web portals, dashboards, and scalable Next.js + Supabase systems tailored to real business operations.',
+          'Complete web portals, admin dashboards, and Next.js + Supabase apps built for everyday business operations.',
       },
     ],
   },
@@ -166,7 +166,7 @@ export const portfolioData = {
   selectedProjects: {
     eyebrow: 'SELECTED PROJECTS',
     heading: 'A look inside what I build.',
-    subtitle: 'Production web portals, AI agents, and automation systems.',
+    subtitle: 'Web portals, AI agents, and automation systems built for real use.',
     ctaLabel: 'Explore all work ↗',
     lane1: [
       {
@@ -226,26 +226,32 @@ export const portfolioData = {
       {
         number: '01',
         name: 'seo-content-writing-playbook',
-        description: 'MIT-licensed SEO brief, draft & audit playbook',
+        description: 'MIT-licensed SEO brief, draft, and audit playbook',
         url: 'https://github.com/hammadfidasial/seo-content-writing-playbook',
       },
       {
         number: '02',
         name: 'claude-web-design-stack-skill',
-        description: 'High-craft web design & Playwright verification workflow',
+        description: 'Web design and Playwright QA workflow for coding agents',
         url: 'https://github.com/hammadfidasial/claude-web-design-stack-skill',
       },
       {
         number: '03',
         name: 'desktop-app-builder-skill',
-        description: 'Zero-hosting Electron desktop app starter & packager',
+        description: 'Local-first Electron desktop app starter and packager',
         url: 'https://github.com/hammadfidasial/desktop-app-builder-skill',
       },
       {
         number: '04',
         name: 'zero-cost-job-automation-skill',
-        description: '$0/month Sheets + Apps Script + Gemini job tracker skill',
+        description: '$0/month Sheets, Apps Script, and Gemini job tracker skill',
         url: 'https://github.com/hammadfidasial/zero-cost-job-automation-skill',
+      },
+      {
+        number: '05',
+        name: 'business-brand-kit',
+        description: 'Offline Python CLI, prompts, and templates for consistent brand kits',
+        url: 'https://github.com/hammadfidasial/business-brand-kit',
       },
     ],
   },
@@ -263,7 +269,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['Next.js', 'TypeScript', 'Supabase', 'Vercel'],
       summary:
-        'Role-based school portal for Khatoon-e-Pakistan Govt. Girls Secondary School handling enrollment, attendance, timetables, exam marks, principal approvals, and parent results access.',
+        'School portal for Khatoon-e-Pakistan Govt. Girls Secondary School covering student enrollment, attendance, timetables, exam marks, principal approvals, and parent result lookups.',
       liveUrl: 'https://kps-school-portal.vercel.app/login',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'kps',
@@ -280,7 +286,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['Next.js', 'TypeScript', 'Supabase', 'Vercel'],
       summary:
-        'Study-abroad admissions platform allowing applicants to discover universities and track applications while staff coordinate admissions in a shared workspace.',
+        'Study-abroad admissions app where applicants browse universities and track applications while counselors manage cases in a shared workspace.',
       liveUrl: 'https://counslo-website.vercel.app/',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'counslo',
@@ -297,7 +303,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['Next.js', 'TypeScript'],
       summary:
-        'Multi-role campus portal enabling students, faculty, and administrators to manage classes, attendance, exam results, and fee records.',
+        'Multi-role college portal where students, teachers, and admins manage classes, daily attendance, exam results, and fee records.',
       liveUrl: 'https://superior-portal-management.vercel.app/',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'superior',
@@ -314,7 +320,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['Google Sheets', 'Apps Script', 'Gemini API', 'Simplify Copilot'],
       summary:
-        '$0/month job-search CRM with drafts-only Gmail safety, account-safety lock, automated portal apply kits, expired job-link scanner, and hourly Gmail reply sync.',
+        '$0/month job-search tracker and CRM with drafts-only Gmail safety, account-safety checks, tailored apply kits, expired-link scanning, and hourly Gmail reply sync.',
       liveUrl: 'https://github.com/hammadfidasial/zero-cost-job-automation',
       liveLabel: 'View on GitHub ↗',
       mockupType: 'job-automation',
@@ -331,7 +337,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['Chrome Manifest V3', 'JavaScript', 'Gemini API', 'Shadow DOM'],
       summary:
-        'Zero-cost Chrome extension syncing Drive profiles to autofill Workday, Greenhouse, AshbyHQ, Lever, SmartRecruiters, and Personio across Shadow DOM and iframes with human-in-the-loop pause controls.',
+        'Chrome extension that syncs your Google Drive profile to autofill Workday, Greenhouse, AshbyHQ, Lever, SmartRecruiters, and Personio across Shadow DOM and iframes, pausing for human review.',
       mockupType: 'autofill-ext',
       frameBg: '#151823',
     },
@@ -345,7 +351,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['Chrome Side Panel API', 'Gemini Vision API', 'JavaScript'],
       summary:
-        'Real-time Huawei Cloud AI lab assistant using live tab capture, copyable CLI commands, countdown timers, English/Roman Urdu toggle, and an isolated API vault.',
+        'Huawei Cloud AI lab helper in Chrome Side Panel using live tab capture, copyable CLI commands, step timers, English or Roman Urdu toggle, and a separate API vault.',
       mockupType: 'koolabs',
       frameBg: '#12151E',
     },
@@ -359,7 +365,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['n8n', 'WhatsApp Business API', 'Gmail', 'Google Calendar'],
       summary:
-        'Conversational AI assistant managing Gmail, Google Contacts, and Google Calendar from a single WhatsApp thread.',
+        'AI assistant that manages Gmail, Google Contacts, and Google Calendar from one WhatsApp chat.',
       mockupType: 'whatsapp-ai',
       previewImage: './images/projects/whatsapp-personal-assistant.webp',
       frameBg: '#0B141A',
@@ -374,7 +380,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['n8n', 'Meta Graph API', 'OCR'],
       summary:
-        'Autonomous e-commerce Instagram assistant handling customer queries, verifying payment receipts via OCR, and automating order workflows.',
+        'Instagram sales and support bot that answers customer questions, checks payment receipts with OCR, and routes orders through n8n.',
       mockupType: 'instagram-ai',
       previewImage: './images/projects/instagram-sales-support.webp',
       frameBg: '#171522',
@@ -389,7 +395,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['Flutter', 'Dart', 'Firebase', 'Agentic AI'],
       summary:
-        'Cross-platform mobile app (Grade A- BSCS Final Year Project) using AI agents to analyze team capacity, assign tasks, and recommend realistic deadlines.',
+        'Mobile app built for my BSCS Final Year Project (Grade A-) that checks team capacity, assigns tasks, and suggests practical deadlines.',
       mockupType: 'agentic-fyp',
       frameBg: '#141720',
     },
@@ -403,7 +409,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['Cloudflare Workers', 'HTML/CSS/JS'],
       summary:
-        'Fast edge-deployed public school website featuring academic information, staff directories, announcements, and campus gallery.',
+        'Public school website hosted on Cloudflare Workers with admissions info, staff directories, notices, and campus photos.',
       liveUrl: 'https://lms.khatoonepakistan.workers.dev/',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'kps-public',
@@ -420,7 +426,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['Cloudflare Workers', 'AI Agents'],
       summary:
-        'Interactive showcase of production AI agents, automation pipelines, and real-world workflow demos.',
+        'Live sandbox showing working AI agents, n8n pipelines, and automation workflows I built for clients and demos.',
       liveUrl: 'https://ai.hammadfidasial.workers.dev/',
       liveLabel: 'Open Live Site ↗',
       mockupType: 'ai-showcase',
@@ -437,7 +443,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['HTML/CSS/JS', 'Responsive UI', 'SEO'],
       summary:
-        'Clean healthcare professional portfolio highlighting physiotherapy clinical practice, education, and research.',
+        'Portfolio website for Dr. Ansha Khadim highlighting physiotherapy clinical work, degrees, and research.',
       mockupType: 'clinical-portfolio',
       previewImage: './images/projects/dr-ansha-khadim.webp',
       frameBg: '#0B171B',
@@ -452,7 +458,7 @@ export const portfolioData = {
       year: '2026',
       stack: ['HTML/CSS/JS', 'Responsive UI'],
       summary:
-        'Dedicated recruiter-ready professional portfolios built for Dr. Haseeb Arshad (Physiotherapy), Dr. Samraiz Ramzan (Medicine), and Ali Safdar (Mechanical Engineering).',
+        'Recruiter-friendly portfolio sites in progress for Dr. Haseeb Arshad (Physiotherapy), Dr. Samraiz Ramzan (Medicine), and Ali Safdar (Mechanical Engineering).',
       mockupType: 'client-suite',
       frameBg: '#1B1D24',
     },
@@ -466,31 +472,50 @@ export const portfolioData = {
       year: '2026',
       stack: ['MIT License', 'Playwright', 'Electron', 'Apps Script'],
       summary:
-        '4 public GitHub agent skills: seo-content-writing-playbook, claude-web-design-stack-skill, desktop-app-builder-skill, and zero-cost-job-automation-skill.',
+        'Five public GitHub skills and toolkits: seo-content-writing-playbook, claude-web-design-stack-skill, desktop-app-builder-skill, zero-cost-job-automation-skill, and business-brand-kit.',
       liveUrl: 'https://github.com/hammadfidasial',
       liveLabel: 'View on GitHub ↗',
       mockupType: 'skills-suite',
       frameBg: '#14161D',
     },
+    {
+      id: 'business-brand-kit',
+      title: 'Business Brand Kit',
+      focus: 'OPEN-SOURCE BRAND KIT TOOLKIT',
+      categories: ['Open Source', 'AI & Agents'],
+      platform: 'Python CLI · MIT',
+      status: 'Open Source',
+      year: '2026',
+      stack: ['Python CLI', 'MIT License', 'Brand Guidelines', 'SVG & Print Templates'],
+      summary:
+        'Open-source brand kit toolkit for startups, small businesses, and agencies. Includes an offline Python CLI, logo and identity prompt workflows, brand guidelines, social media assets, letterheads, and certificate templates, built using Brevta Systems as the live reference.',
+      liveUrl: 'https://github.com/hammadfidasial/business-brand-kit',
+      liveLabel: 'View on GitHub ↗',
+      mockupType: 'brand-kit',
+      previewImage: './images/projects/business-brand-kit.svg',
+      previewFit: 'contain',
+      frameBg: '#101C2C',
+    },
   ],
 
   aboutPage: {
     introPrimary:
-      "I'm Hammad Hussain, an AI-Assisted Full-Stack Developer & AI Automation Specialist based in Multan, Pakistan.",
+      'I am Hammad Hussain, a full-stack web developer and AI automation specialist based in Multan, Pakistan.',
     introSecondary:
-      'I build production web portals, n8n workflow automations, RAG knowledge-base assistants, Manifest V3 Chrome extensions, and Meta Graph API integrations for founders and teams worldwide.',
+      'I build web portals, n8n workflows, RAG knowledge assistants, Manifest V3 Chrome extensions, and Meta Graph API tools for founders and remote teams.',
     introCaption: 'Always building...',
     helpHeading: 'I can help you with...',
     experienceEyebrow: 'EXPERIENCE',
-    experienceHeading: 'Building. Learning. Moving forward.',
+    experienceHeading: 'Where I have worked and what I build.',
     experience: [
       {
         badge: 'Self-Employed · Agency',
         title: 'Freelance AI-Assisted Full-Stack Developer & Founder',
         org: 'Brevta Systems · Multan, Pakistan (Remote)',
+        logo: './images/brevta-logo.svg',
         date: 'Feb 2026',
         description:
-          'Building full-stack Next.js portals, SaaS dashboards, n8n workflow automations, RAG assistants, Meta Graph API bots, and technical SEO/AEO/GEO systems.',
+          'Building Next.js portals, client dashboards, n8n workflows, RAG assistants, Meta Graph API bots, and technical SEO setups.',
       },
       {
         badge: 'Part-time',
@@ -498,7 +523,7 @@ export const portfolioData = {
         org: 'Counslo Educating Generations · Multan',
         date: 'Oct 2026',
         description:
-          'Advising Schengen Zone healthcare & engineering candidates, managing multi-client job-search trackers powered by Google Sheets, Apps Script & Gemini API, and compiling study-abroad reports.',
+          'Advising Schengen Zone healthcare and engineering applicants, running multi-client job trackers built on Google Sheets, Apps Script, and Gemini API, and writing admission reports.',
       },
       {
         badge: 'Internship',
@@ -506,7 +531,7 @@ export const portfolioData = {
         org: 'Counslo Educating Generations · Multan',
         date: 'Aug – Oct 2025',
         description:
-          'Researched international study-abroad programs, university admission criteria, and student career pathways for counseling teams.',
+          'Researched study-abroad programs, admission criteria, and career paths for counseling teams.',
       },
       {
         badge: 'Full-time',
@@ -514,7 +539,7 @@ export const portfolioData = {
         org: 'Prime Information Technology Group (PITG) · Multan',
         date: 'Jan – Aug 2025',
         description:
-          'Managed website operations, catalog updates, online retail merchandising, and structured e-commerce data.',
+          'Handled website updates, product catalog management, online merchandising, and e-commerce spreadsheets.',
       },
     ],
     educationEyebrow: 'EDUCATION',
@@ -626,28 +651,28 @@ export const portfolioData = {
 
   servicesPage: {
     processEyebrow: 'THE PROCESS',
-    processHeading: 'A clear path forward.',
+    processHeading: 'How a project usually goes.',
     steps: [
       {
         number: '01',
         title: 'Understand',
         description:
-          'Define the workflow bottleneck, users, and exact deliverables that matter most.',
+          'Pin down the workflow bottleneck, users, and what needs to ship first.',
       },
       {
         number: '02',
         title: 'Build & test',
         description:
-          'Engineer the web app, APIs, or AI automation pipeline and verify every edge case.',
+          'Write the web app, APIs, or automation flow and test the tricky edge cases.',
       },
       {
         number: '03',
         title: 'Refine & hand over',
         description:
-          'Polish speed, SEO/motion details, documentation, and deploy cleanly to production.',
+          'Clean up speed, SEO basics, and docs before deploying live.',
       },
     ],
-    closingNote: "Have a project in mind? Let's work out the right starting point.",
+    closingNote: 'Have a project in mind? Tell me what you are trying to build.',
     closingCta: 'Discuss your project ↗',
   },
 
@@ -697,7 +722,7 @@ export const portfolioData = {
         verifyUrl: 'https://academy.beyondtahir.com/verify/BTA-2026-782D2C',
       },
       {
-        title: 'Certification in Prompt Engineering — BTA-CPE',
+        title: 'Certification in Prompt Engineering (BTA-CPE)',
         issuer: 'BeyondTahir Academy',
         date: 'Oct 22, 2026',
         category: 'BeyondTahir Academy',

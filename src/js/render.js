@@ -681,7 +681,7 @@ export function renderRouteView(routeKey) {
 
         <!-- 4. Light Open-Source & AI Skills Strip (No Testimonials) -->
         <section id="open-source" class="w-full bg-[#FFFFFF] text-[#1C1D20] py-[clamp(3.75rem,8vh,6.5rem)]">
-          <div class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14">
+          <div class="max-w-[1220px] mx-auto px-5 sm:px-10 md:px-14">
             <div class="mb-12 sm:mb-16">
               <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
                 ${escapeHtml(openSourceSkills.eyebrow)}
@@ -691,22 +691,26 @@ export function renderRouteView(routeKey) {
               </h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-black/15 lg:border-l">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-black/15 sm:border-l">
               ${openSourceSkills.repos
                 .map(
-                  (repo) => `
+                  (repo, idx) => `
                 <a
                   href="${escapeHtml(repo.url)}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group flex flex-col justify-between p-6 sm:p-8 border-b border-black/15 lg:border-r hover:bg-[#F7F8FA] transition-colors"
+                  class="group flex flex-col justify-between p-5 sm:p-6 border-b sm:border-r border-black/15 hover:bg-[#F7F8FA] transition-colors ${
+                    idx === openSourceSkills.repos.length - 1 && openSourceSkills.repos.length % 2 === 1
+                      ? 'sm:col-span-2 lg:col-span-1'
+                      : ''
+                  }"
                 >
                   <div>
-                    <div class="flex items-center justify-between text-xs text-[#1C1D20]/45 mb-6">
+                    <div class="flex items-center justify-between text-xs text-[#1C1D20]/45 mb-5">
                       <span class="tabular-nums">${escapeHtml(repo.number)}</span>
                       <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#059669]">↗</span>
                     </div>
-                    <h3 class="text-base sm:text-lg font-medium tracking-tight text-[#1C1D20] break-words group-hover:text-[#059669] transition-colors">
+                    <h3 class="text-base font-medium tracking-tight text-[#1C1D20] break-words group-hover:text-[#059669] transition-colors">
                       ${escapeHtml(repo.name)}
                     </h3>
                   </div>
@@ -1094,9 +1098,22 @@ export function renderRouteView(routeKey) {
                     <h3 class="text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20]">
                       ${escapeHtml(exp.title)}
                     </h3>
-                    <p class="mt-1 text-sm text-[#059669] font-normal">
-                      ${escapeHtml(exp.org)}
-                    </p>
+                    <div class="mt-2 flex flex-wrap items-center gap-3">
+                      ${
+                        exp.logo
+                          ? `<img
+                              src="${escapeHtml(resolveAssetPath(exp.logo))}"
+                              alt="${escapeHtml(exp.org)} logo"
+                              loading="lazy"
+                              decoding="async"
+                              class="h-6 sm:h-7 w-auto object-contain shrink-0"
+                            />`
+                          : ''
+                      }
+                      <p class="text-sm text-[#059669] font-normal">
+                        ${escapeHtml(exp.org)}
+                      </p>
+                    </div>
                     <p class="mt-3 text-sm sm:text-base text-[#1C1D20]/70 font-light leading-relaxed">
                       ${escapeHtml(exp.description)}
                     </p>
