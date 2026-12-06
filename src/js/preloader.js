@@ -1,11 +1,9 @@
 import gsap from 'gsap';
 
-const PRELOADER_SEEN_KEY = 'hh_preloader_seen';
-
 /**
- * First-visit-only fullscreen dark (#141517) intro preloader (~2.4s total).
- * Skipped on subsequent reloads in the same tab session, internal route transitions,
- * or prefers-reduced-motion. Ends with an Arabic RTL hold on "السلام عليكم".
+ * Fullscreen dark (#141517) intro preloader (~2.4s total).
+ * Plays on every full browser load / reload unless prefers-reduced-motion is enabled
+ * (internal SPA route changes use the SVG Page-Wipe instead). Ends with an Arabic RTL hold on "السلام عليكم".
  * @param {Object} options
  * @param {string[]} options.greetings
  * @param {import('lenis').default} [options.lenis]
@@ -22,27 +20,14 @@ export function initPreloader({ greetings = [], lenis, onComplete } = {}) {
     return;
   }
 
-  let alreadySeen = false;
-  try {
-    alreadySeen = sessionStorage.getItem(PRELOADER_SEEN_KEY) === '1';
-  } catch {
-    alreadySeen = false;
-  }
-
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (alreadySeen || prefersReducedMotion) {
+  if (prefersReducedMotion) {
     overlay.style.display = 'none';
     overlay.setAttribute('aria-hidden', 'true');
     lenis?.start();
     onComplete?.();
     return;
-  }
-
-  try {
-    sessionStorage.setItem(PRELOADER_SEEN_KEY, '1');
-  } catch {
-    // Ignore storage restriction
   }
 
   if (lenis) {

@@ -319,81 +319,83 @@ export function renderShell() {
     <div id="route-outlet"></div>
 
     <!-- 6. Shared Curved White Curtain + Parallax Dark Footer -->
-    <footer id="contact-footer" class="relative bg-[#1C1D20] text-white overflow-hidden">
+    <footer id="contact-footer" class="relative bg-[#1C1D20] text-white overflow-hidden md:min-h-[100dvh] flex flex-col">
       <div id="footer-curve-wrap" class="footer-curtain-wrap" aria-hidden="true">
         <div id="footer-curtain-belly" class="footer-curtain-belly"></div>
       </div>
 
-      <div id="footer-inner" class="relative z-10 max-w-[1080px] mx-auto px-[clamp(1.5rem,7vw,5rem)] pt-[clamp(3.5rem,8vh,6rem)] pb-[clamp(1.5rem,3vh,2.5rem)] will-change-transform">
-        <div class="relative">
-          <span
-            id="footer-corner-arrow"
-            class="hidden sm:inline-flex absolute top-2 right-0 text-white/80 pointer-events-none select-none will-change-transform"
-            aria-hidden="true"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M17 7L7 17M7 17V9M7 17H15" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-
-          <h2 id="footer-heading" class="display-footer text-white">
-            <span class="inline-flex items-center gap-3.5 sm:gap-5">
-              <span class="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden bg-[#999D9E] shrink-0 inline-block">
-                <img
-                  src="${escapeHtml(heroImgSrc)}"
-                  alt="${escapeHtml(profile.name)}"
-                  class="w-full h-full object-cover object-top scale-125 origin-top"
-                />
-              </span>
-              <span>Let&rsquo;s work</span>
-              <span class="text-[#059669] text-2xl sm:text-3xl" aria-hidden="true">✦</span>
+      <div id="footer-inner" class="relative z-10 flex-1 flex flex-col justify-between w-full max-w-[1140px] mx-auto px-[clamp(1.5rem,7vw,5.5rem)] pt-[clamp(3.5rem,10vh,7.5rem)] pb-[clamp(1.5rem,3.5vh,2.5rem)] will-change-transform">
+        <div class="my-auto w-full">
+          <div class="relative">
+            <span
+              id="footer-corner-arrow"
+              class="hidden sm:inline-flex absolute top-2 right-0 text-white/80 pointer-events-none select-none will-change-transform"
+              aria-hidden="true"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17 7L7 17M7 17V9M7 17H15" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </span>
-            <span class="block">together.</span>
-          </h2>
-        </div>
 
-        <div class="relative my-[clamp(2.25rem,5vh,3.75rem)] border-t border-white/15">
-          <div class="flex justify-end pt-6 sm:pt-0 sm:block sm:absolute sm:right-6 md:right-10 sm:top-1/2 sm:-translate-y-1/2 z-10">
-            <div id="footer-cta-wrap" class="inline-block will-change-transform">
-              <a
-                href="${escapeHtml(routes.contact.hash)}"
-                data-route="contact"
-                data-magnetic
-                data-magnetic-strength="0.45"
-                class="magnetic-fill-btn w-[136px] h-[136px] sm:w-[158px] sm:h-[158px] rounded-full bg-[#059669] text-white text-sm sm:text-[15px] font-normal shadow-xl"
-              >
-                <span class="btn-fill" style="background-color: #047857;"></span>
-                <span data-magnetic-text>Get in touch</span>
-              </a>
+            <h2 id="footer-heading" class="display-footer text-white">
+              <span class="inline-flex items-center gap-3.5 sm:gap-5">
+                <span class="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden bg-[#999D9E] shrink-0 inline-block">
+                  <img
+                    src="${escapeHtml(heroImgSrc)}"
+                    alt="${escapeHtml(profile.name)}"
+                    class="w-full h-full object-cover object-top scale-125 origin-top"
+                  />
+                </span>
+                <span>Let&rsquo;s work</span>
+                <span class="text-[#059669] text-2xl sm:text-3xl" aria-hidden="true">✦</span>
+              </span>
+              <span class="block">together.</span>
+            </h2>
+          </div>
+
+          <div class="relative my-[clamp(2.25rem,5vh,3.75rem)] border-t border-white/15">
+            <div class="flex justify-end pt-6 sm:pt-0 sm:block sm:absolute sm:right-6 md:right-10 sm:top-1/2 sm:-translate-y-1/2 z-10">
+              <div id="footer-cta-wrap" class="inline-block will-change-transform">
+                <a
+                  href="${escapeHtml(routes.contact.hash)}"
+                  data-route="contact"
+                  data-magnetic
+                  data-magnetic-strength="0.45"
+                  class="magnetic-fill-btn w-[136px] h-[136px] sm:w-[158px] sm:h-[158px] rounded-full bg-[#059669] text-white text-sm sm:text-[15px] font-normal shadow-xl"
+                >
+                  <span class="btn-fill" style="background-color: #047857;"></span>
+                  <span data-magnetic-text>Get in touch</span>
+                </a>
+              </div>
             </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3.5 sm:gap-4">
+            <a
+              href="mailto:${escapeHtml(profile.email)}"
+              data-magnetic
+              data-magnetic-strength="0.25"
+              class="magnetic-fill-btn px-7 py-4 rounded-full border border-white/25 text-sm sm:text-[15px] font-normal text-white"
+            >
+              <span class="btn-fill"></span>
+              <span data-magnetic-text>${escapeHtml(profile.email)}</span>
+            </a>
+
+            <a
+              href="${escapeHtml(profile.whatsappUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              data-magnetic-strength="0.25"
+              class="magnetic-fill-btn px-7 py-4 rounded-full border border-white/25 text-sm sm:text-[15px] font-normal text-white"
+            >
+              <span class="btn-fill"></span>
+              <span data-magnetic-text>${escapeHtml(profile.phone)}</span>
+            </a>
           </div>
         </div>
 
-        <div class="mb-[clamp(2.25rem,5vh,3.75rem)] flex flex-wrap gap-3.5 sm:gap-4">
-          <a
-            href="mailto:${escapeHtml(profile.email)}"
-            data-magnetic
-            data-magnetic-strength="0.25"
-            class="magnetic-fill-btn px-7 py-4 rounded-full border border-white/25 text-sm sm:text-[15px] font-normal text-white"
-          >
-            <span class="btn-fill"></span>
-            <span data-magnetic-text>${escapeHtml(profile.email)}</span>
-          </a>
-
-          <a
-            href="${escapeHtml(profile.whatsappUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-magnetic
-            data-magnetic-strength="0.25"
-            class="magnetic-fill-btn px-7 py-4 rounded-full border border-white/25 text-sm sm:text-[15px] font-normal text-white"
-          >
-            <span class="btn-fill"></span>
-            <span data-magnetic-text>${escapeHtml(profile.phone)}</span>
-          </a>
-        </div>
-
-        <div class="pt-5 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-sm">
+        <div class="mt-auto pt-8 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-sm">
           <div class="flex flex-wrap gap-10 sm:gap-14">
             <div>
               <p class="text-[11px] uppercase tracking-[0.18em] text-white/45 mb-2">Version</p>
@@ -472,7 +474,7 @@ export function renderRouteView(routeKey) {
           />
         </div>
 
-        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-4 mb-auto md:mt-0 md:mb-0 md:absolute md:inset-x-0 md:bottom-[clamp(165px,27vh,255px)] md:pr-[clamp(2rem,7vw,6.5rem)] md:pointer-events-none">
+        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-4 mb-auto md:mt-0 md:mb-0 md:absolute md:inset-x-0 md:bottom-[clamp(205px,31vh,310px)] md:pr-[clamp(2rem,7vw,6.5rem)] md:pointer-events-none">
           <div
             id="hero-location-pill"
             data-open-globe
@@ -498,7 +500,7 @@ export function renderRouteView(routeKey) {
           </div>
 
           <div class="md:pointer-events-auto px-5 sm:px-10 md:px-0 text-left">
-            <div class="inline-flex mb-2 sm:mb-3 md:-ml-2.5">
+            <div class="inline-flex mb-3 md:mb-5 md:-ml-2.5">
               <a
                 id="hero-about-arrow"
                 href="${escapeHtml(routes.about.hash)}"
