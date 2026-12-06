@@ -15,7 +15,7 @@ function latLonToVector3(lat, lon, radius) {
 
 /**
  * Interactive 3D Earth Globe Modal centered on Multan, Pakistan (30.1575° N, 71.5249° E).
- * Uses Three.js with the local NASA Blue Marble texture (./images/earth-day.jpg),
+ * Uses Three.js with the local NASA Blue Marble texture (./images/earth-day.webp),
  * studio lighting, exact Euler XYZ alignment centering Multan on the front face,
  * drag inertia, responsive mobile camera framing, and Lenis scroll lock.
  */
@@ -91,7 +91,7 @@ export function initGlobeModal({ lat = 30.1575, lon = 71.5249, lenis } = {}) {
 
     const earthGeom = new THREE.SphereGeometry(RADIUS, 64, 48);
     const loader = new THREE.TextureLoader();
-    const earthTex = loader.load('./images/earth-day.jpg');
+    const earthTex = loader.load('./images/earth-day.webp');
     earthTex.colorSpace = THREE.SRGBColorSpace;
     earthTex.anisotropy = 4;
 

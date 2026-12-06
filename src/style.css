@@ -225,6 +225,7 @@ body {
     overflow-y: auto;
     overscroll-behavior: contain;
     max-height: 100dvh;
+    will-change: transform;
   }
 
   .drawer-nav-item {

@@ -14,7 +14,7 @@ export const portfolioData = {
     locationLabel: 'Multan, Pakistan',
     timezone: 'Asia/Karachi',
     timezoneLabel: 'PKT',
-    heroImage: './images/hero.png',
+    heroImage: './images/hero.webp',
     heroImageAlt: 'Portrait of Hammad Hussain',
     aboutImage: './images/about-headshot.webp',
     aboutImageAlt: 'Corporate headshot of Hammad Hussain',

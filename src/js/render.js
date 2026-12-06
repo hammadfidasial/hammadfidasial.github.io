@@ -20,7 +20,7 @@ function escapeHtml(value) {
 }
 
 function renderMiniEarthSphere() {
-  const earthUrl = resolveAssetPath('./images/earth-day.jpg');
+  const earthUrl = resolveAssetPath('./images/earth-mini.webp');
   return `
     <span
       class="mini-earth-sphere"
@@ -163,7 +163,8 @@ export function renderShell() {
 
     <div
       id="drawer-backdrop"
-      class="fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px] pointer-events-auto opacity-0 invisible"
+      style="background: rgba(0, 0, 0, 0.38);"
+      class="fixed inset-0 z-40 pointer-events-auto opacity-0 invisible will-change-[opacity]"
       aria-hidden="true"
     ></div>
 
@@ -207,7 +208,7 @@ export function renderShell() {
         <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-3.5 border-b border-white/15">
           Connect
         </p>
-        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
+        <div class="mt-4 flex flex-wrap sm:flex-nowrap items-center gap-4 text-[13px] text-white/85 whitespace-nowrap">
           ${profile.drawerConnect
             .map(
               (c) => `
@@ -470,6 +471,8 @@ export function renderRouteView(routeKey) {
           <img
             src="${escapeHtml(heroImgSrc)}"
             alt="${escapeHtml(profile.heroImageAlt)}"
+            fetchpriority="high"
+            decoding="async"
             class="h-full w-auto max-w-[92vw] object-contain object-bottom select-none"
           />
         </div>
