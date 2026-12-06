@@ -220,12 +220,20 @@ body {
     pointer-events: none;
   }
 
-  /* Drawer responsive sizing & self-contained scroll */
+  /* Drawer outer shell (must stay overflow: visible so left SVG curve never clips) */
   #nav-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    overflow: visible !important;
+    will-change: transform;
+  }
+
+  .drawer-scroll-inner {
+    height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
-    max-height: 100dvh;
-    will-change: transform;
   }
 
   .drawer-nav-item {
@@ -233,12 +241,12 @@ body {
     line-height: 1.15;
   }
 
-  /* Drawer SVG curve */
+  /* Drawer SVG curve (2px right overlap eliminates hairline seam) */
   .drawer-curve-svg {
     position: absolute;
     top: 0;
-    left: -99px;
-    width: 100px;
+    left: -140px;
+    width: 142px;
     height: 100%;
     fill: var(--color-dark);
     pointer-events: none;

@@ -18,8 +18,9 @@ export function initDrawer({ lenis } = {}) {
     return { syncRoute: () => {}, close: () => {} };
   }
 
-  const bowedPath = 'M100 0 L100 1000 L100 1000 Q-120 500 100 0 Z';
-  const flatPath = 'M100 0 L100 1000 L100 1000 Q100 500 100 0 Z';
+  const scrollInner = drawer.querySelector('.drawer-scroll-inner') || drawer;
+  const bowedPath = 'M100 0 L100 100 Q-80 50 100 0 Z';
+  const flatPath = 'M100 0 L100 100 Q100 50 100 0 Z';
 
   let isOpen = false;
   let isPastHero = false;
@@ -28,7 +29,7 @@ export function initDrawer({ lenis } = {}) {
   let activeTl = null;
 
   gsap.set(burgerBtn, { scale: 0, autoAlpha: 0 });
-  gsap.set(drawer, { xPercent: 100, x: 110, autoAlpha: 0, force3D: true });
+  gsap.set(drawer, { xPercent: 100, x: 150, autoAlpha: 0, force3D: true });
   gsap.set(backdrop, { autoAlpha: 0 });
   gsap.set(curvePath, { attr: { d: bowedPath } });
 
@@ -53,7 +54,7 @@ export function initDrawer({ lenis } = {}) {
     lenis?.stop();
     document.documentElement.classList.add('drawer-scroll-locked');
 
-    gsap.set(drawer, { autoAlpha: 1, xPercent: 100, x: 110, force3D: true });
+    gsap.set(drawer, { autoAlpha: 1, xPercent: 100, x: 150, force3D: true });
     gsap.set(curvePath, { attr: { d: bowedPath } });
     const tl = gsap.timeline({
       onComplete: () => {
@@ -63,13 +64,18 @@ export function initDrawer({ lenis } = {}) {
     activeTl = tl;
 
     tl.to(backdrop, { autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, 0)
-      .to(drawer, { xPercent: 0, x: 0, duration: 0.72, ease: 'expo.out', force3D: true }, 0)
-      .to(curvePath, { attr: { d: flatPath }, duration: 0.72, ease: 'expo.out' }, 0)
+      .to(drawer, { xPercent: 0, x: 0, duration: 0.75, ease: 'power4.inOut', force3D: true }, 0)
+      .fromTo(
+        curvePath,
+        { attr: { d: bowedPath } },
+        { attr: { d: flatPath }, duration: 0.85, ease: 'power3.out' },
+        0
+      )
       .fromTo(
         navItems,
         { x: 72, opacity: 0 },
         { x: 0, opacity: 1, duration: 0.55, stagger: 0.04, ease: 'power3.out', force3D: true },
-        0.08
+        0.1
       );
   };
 
@@ -96,9 +102,9 @@ export function initDrawer({ lenis } = {}) {
     });
     activeTl = tl;
 
-    tl.to(backdrop, { autoAlpha: 0, duration: 0.42, ease: 'power2.inOut' }, 0)
-      .to(drawer, { xPercent: 100, x: 110, duration: 0.55, ease: 'power3.inOut', force3D: true }, 0)
-      .to(curvePath, { attr: { d: bowedPath }, duration: 0.55, ease: 'power3.inOut' }, 0);
+    tl.to(backdrop, { autoAlpha: 0, duration: 0.45, ease: 'power2.inOut' }, 0)
+      .to(drawer, { xPercent: 100, x: 150, duration: 0.6, ease: 'power3.inOut', force3D: true }, 0)
+      .to(curvePath, { attr: { d: bowedPath }, duration: 0.6, ease: 'power3.inOut' }, 0);
   };
 
   const syncRoute = (routeKey) => {
@@ -163,10 +169,10 @@ export function initDrawer({ lenis } = {}) {
 
   backdrop.addEventListener('click', () => closeDrawer());
   backdrop.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
-  drawer.addEventListener(
+  scrollInner.addEventListener(
     'wheel',
     (e) => {
-      if (drawer.scrollHeight <= drawer.clientHeight) {
+      if (scrollInner.scrollHeight <= scrollInner.clientHeight) {
         e.preventDefault();
       }
     },

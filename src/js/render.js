@@ -170,60 +170,64 @@ export function renderShell() {
 
     <aside
       id="nav-drawer"
-      data-lenis-prevent
       aria-hidden="true"
       aria-label="Site navigation"
-      class="fixed top-0 right-0 z-40 h-dvh w-[88vw] max-w-[480px] bg-[#1C1D20] text-white flex flex-col justify-between px-9 sm:px-14 pt-20 sm:pt-24 pb-7 sm:pb-8"
+      class="fixed top-0 right-0 z-40 h-dvh w-[88vw] max-w-[480px] bg-[#1C1D20] text-white"
     >
-      <svg class="drawer-curve-svg" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
-        <path id="drawer-curve-path" d="M100 0 L100 1000 L100 1000 Q-120 500 100 0 Z"></path>
+      <svg class="drawer-curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path id="drawer-curve-path" d="M100 0 L100 100 Q-80 50 100 0 Z"></path>
       </svg>
 
-      <div>
-        <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-4 border-b border-white/15">
-          Navigation
-        </p>
-        <nav class="mt-5 flex flex-col gap-1 sm:gap-1.5">
-          ${drawerRouteKeys
-            .map((key) => {
-              const r = routes[key];
-              return `
-                <a
-                  href="${escapeHtml(r.hash)}"
-                  data-route="${escapeHtml(r.key)}"
-                  data-route-indicator
-                  data-magnetic
-                  data-magnetic-strength="0.22"
-                  class="drawer-nav-item drawer-dot-link self-start font-normal tracking-tight py-1 text-white hover:text-white/80 transition-colors"
-                >
-                  <span data-magnetic-text>${escapeHtml(r.label)}</span>
-                </a>
-              `;
-            })
-            .join('')}
-        </nav>
-      </div>
+      <div
+        data-lenis-prevent
+        class="drawer-scroll-inner relative z-10 flex flex-col justify-between px-9 sm:px-14 pt-20 sm:pt-24 pb-7 sm:pb-8"
+      >
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-4 border-b border-white/15">
+            Navigation
+          </p>
+          <nav class="mt-5 flex flex-col gap-1 sm:gap-1.5">
+            ${drawerRouteKeys
+              .map((key) => {
+                const r = routes[key];
+                return `
+                  <a
+                    href="${escapeHtml(r.hash)}"
+                    data-route="${escapeHtml(r.key)}"
+                    data-route-indicator
+                    data-magnetic
+                    data-magnetic-strength="0.22"
+                    class="drawer-nav-item drawer-dot-link self-start font-normal tracking-tight py-1 text-white hover:text-white/80 transition-colors"
+                  >
+                    <span data-magnetic-text>${escapeHtml(r.label)}</span>
+                  </a>
+                `;
+              })
+              .join('')}
+          </nav>
+        </div>
 
-      <div class="pt-6">
-        <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-3.5 border-b border-white/15">
-          Connect
-        </p>
-        <div class="mt-4 flex flex-wrap sm:flex-nowrap items-center gap-4 text-[13px] text-white/85 whitespace-nowrap">
-          ${profile.drawerConnect
-            .map(
-              (c) => `
-            <a
-              href="${escapeHtml(c.url)}"
-              ${c.external ? 'target="_blank" rel="me noopener noreferrer"' : ''}
-              data-magnetic
-              data-magnetic-strength="0.25"
-              class="hover-underline py-1"
-            >
-              <span data-magnetic-text>${escapeHtml(c.label)}</span>
-            </a>
-          `
-            )
-            .join('')}
+        <div class="pt-6">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-white/45 pb-3.5 border-b border-white/15">
+            Connect
+          </p>
+          <div class="mt-4 flex flex-wrap sm:flex-nowrap items-center gap-4 text-[13px] text-white/85 whitespace-nowrap">
+            ${profile.drawerConnect
+              .map(
+                (c) => `
+              <a
+                href="${escapeHtml(c.url)}"
+                ${c.external ? 'target="_blank" rel="me noopener noreferrer"' : ''}
+                data-magnetic
+                data-magnetic-strength="0.25"
+                class="hover-underline py-1"
+              >
+                <span data-magnetic-text>${escapeHtml(c.label)}</span>
+              </a>
+            `
+              )
+              .join('')}
+          </div>
         </div>
       </div>
     </aside>
