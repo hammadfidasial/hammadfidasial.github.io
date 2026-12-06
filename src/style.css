@@ -5,7 +5,8 @@
   --color-light: #ffffff;
   --color-dark: #1c1d20;
   --color-preloader: #141517;
-  --color-accent: #455ce9;
+  --color-accent: #059669;
+  --color-accent-hover: #047857;
   --color-border-dark: rgba(28, 29, 32, 0.14);
   --color-border-light: rgba(255, 255, 255, 0.18);
 }
@@ -315,7 +316,7 @@ body {
     box-shadow:
       inset -7px -6px 12px rgba(8, 12, 24, 0.56),
       inset 5px 4px 10px rgba(255, 255, 255, 0.34),
-      0 0 10px rgba(69, 92, 233, 0.25);
+      0 0 10px rgba(5, 150, 105, 0.35);
   }
 
   .mini-earth-sphere::after {
@@ -363,7 +364,7 @@ body {
     transform-origin: left;
   }
 
-  /* Services full-width blue-flood row */
+  /* Services full-width emerald-flood row */
   .service-flood-row {
     position: relative;
     overflow: hidden;
@@ -460,7 +461,7 @@ body {
     color: var(--color-accent);
   }
 
-  /* About Education Scroll-Scrubbed Royal-Blue Timeline */
+  /* About Education Scroll-Scrubbed Emerald Timeline */
   .edu-timeline-track {
     position: absolute;
     left: 0;
@@ -484,7 +485,7 @@ body {
   .edu-dot {
     border: 2px solid #cbd0d8;
     background-color: #ffffff;
-    box-shadow: 0 0 0 0 rgba(69, 92, 233, 0);
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
     transition:
       background-color 0.25s ease,
       border-color 0.25s ease,
@@ -499,7 +500,7 @@ body {
   .edu-milestone.is-reached .edu-dot {
     background-color: var(--color-accent);
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 4px rgba(69, 92, 233, 0.16);
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.16);
   }
 
   /* Shared Curved White Curtain above Dark Footer */

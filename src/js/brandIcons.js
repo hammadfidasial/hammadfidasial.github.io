@@ -23,9 +23,9 @@ const BRAND_ICONS = {
   `,
   'RAG & Vector DBs': `
     <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
-      <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="#455CE9" fill-opacity="0.16" stroke="#455CE9" stroke-width="1.6"/>
-      <path d="M4.5 5.5v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.5" stroke="#455CE9" stroke-width="1.6"/>
-      <path d="M4.5 12v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12" stroke="#455CE9" stroke-width="1.6"/>
+      <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.6"/>
+      <path d="M4.5 5.5v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.5" stroke="#059669" stroke-width="1.6"/>
+      <path d="M4.5 12v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12" stroke="#059669" stroke-width="1.6"/>
     </svg>
   `,
   'Prompt Engineering': `
@@ -37,7 +37,7 @@ const BRAND_ICONS = {
   `,
   'Agentic AI': `
     <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
-      <circle cx="12" cy="5" r="2.6" fill="#455CE9"/>
+      <circle cx="12" cy="5" r="2.6" fill="#059669"/>
       <circle cx="5.5" cy="18" r="2.6" fill="#10B981"/>
       <circle cx="18.5" cy="18" r="2.6" fill="#8B5CF6"/>
       <path d="M10.7 7.3 6.8 15.6m6.5-8.3 3.9 8.3M8.2 18h7.6" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
@@ -134,7 +134,7 @@ const BRAND_ICONS = {
   Lenis: `
     <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
       <rect x="4" y="3.5" width="16" height="17" rx="8" stroke="#1C1D20" stroke-width="1.8"/>
-      <path d="M12 7.5v4.5m0 0-2-2m2 2 2-2" stroke="#455CE9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 7.5v4.5m0 0-2-2m2 2 2-2" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   `,
   'Framer Motion': `
@@ -175,8 +175,8 @@ const BRAND_ICONS = {
   `,
   'Three.js': `
     <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
-      <path d="M5.2 3.8 19.6 7.9 9.1 18.4 5.2 3.8Z" fill="#455CE9" fill-opacity="0.08" stroke="#1C1D20" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M12.4 5.9 7.2 11.1l7.2 2-2-7.2Zm0 0 2 7.2 5.2-5.2-7.2-2Zm-5.2 5.2 1.9 7.3 5.3-5.3-7.2-2Z" stroke="#455CE9" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M5.2 3.8 19.6 7.9 9.1 18.4 5.2 3.8Z" fill="#059669" fill-opacity="0.08" stroke="#1C1D20" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M12.4 5.9 7.2 11.1l7.2 2-2-7.2Zm0 0 2 7.2 5.2-5.2-7.2-2Zm-5.2 5.2 1.9 7.3 5.3-5.3-7.2-2Z" stroke="#059669" stroke-width="1.2" stroke-linejoin="round"/>
     </svg>
   `,
   'HTML5 / CSS3': `
@@ -268,7 +268,7 @@ export function renderBrandIcon(name) {
   return (
     BRAND_ICONS[name] ||
     `<svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="8" stroke="#455CE9" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="8" stroke="#059669" stroke-width="1.8"/>
     </svg>`
   );
 }

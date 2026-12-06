@@ -122,7 +122,7 @@ export function initGlobeModal({ lat = 30.1575, lon = 71.5249, lenis } = {}) {
 
     const ringGeom = new THREE.RingGeometry(0.036, 0.052, 32);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x455ce9,
+      color: 0x059669,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.95,

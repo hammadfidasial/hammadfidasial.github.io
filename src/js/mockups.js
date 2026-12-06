@@ -32,7 +32,7 @@ export function renderProjectMockup(type, project = {}) {
         <div class="w-full h-full bg-[#1C2029] p-4 sm:p-5 flex flex-col justify-between text-white">
           <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#455CE9]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span>
               <span class="text-[11px] font-medium tracking-wide text-white/90">KPS School Portal · Admin</span>
             </div>
             <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px]">Supabase Live</span>
@@ -46,7 +46,7 @@ export function renderProjectMockup(type, project = {}) {
               <p class="text-[9px] text-white/45 uppercase">Attendance</p>
               <p class="mt-0.5 text-sm sm:text-base font-medium text-emerald-300 tabular-nums">96.4%</p>
             </div>
-            <div class="rounded-lg bg-[#455CE9]/20 border border-[#455CE9]/40 p-2.5">
+            <div class="rounded-lg bg-[#059669]/20 border border-[#059669]/40 p-2.5">
               <p class="text-[9px] text-white/60 uppercase">Approvals</p>
               <p class="mt-0.5 text-sm sm:text-base font-medium tabular-nums">Principal</p>
             </div>
@@ -58,7 +58,7 @@ export function renderProjectMockup(type, project = {}) {
             </div>
             <div class="flex items-center justify-between rounded bg-white/5 px-2.5 py-1.5">
               <span class="text-white/80">Exam Results · Parent Portal</span>
-              <span class="text-[#8FA2FF]">Published</span>
+              <span class="text-[#6EE7B7]">Published</span>
             </div>
           </div>
         </div>
@@ -72,7 +72,7 @@ export function renderProjectMockup(type, project = {}) {
             <div class="flex gap-1.5 text-[9px] text-[#1C1D20]/60">
               <span class="px-2 py-0.5 rounded-full bg-black/5">UK</span>
               <span class="px-2 py-0.5 rounded-full bg-black/5">AUS</span>
-              <span class="px-2 py-0.5 rounded-full bg-[#455CE9] text-white">Fall 2026</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#059669] text-white">Fall 2026</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5 my-2.5">
@@ -83,13 +83,13 @@ export function renderProjectMockup(type, project = {}) {
               </div>
               <p class="mt-1 text-[9px] text-black/55">MSc Data Science · Sep Intake</p>
               <div class="mt-2 h-1.5 w-full rounded-full bg-black/10 overflow-hidden">
-                <div class="h-full w-4/5 bg-[#455CE9] rounded-full"></div>
+                <div class="h-full w-4/5 bg-[#059669] rounded-full"></div>
               </div>
             </div>
             <div class="rounded-lg bg-white border border-black/10 p-2.5 shadow-xs">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-medium">Monash Univ.</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#455CE9]/12 text-[#455CE9]">Offer Ready</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#059669]/12 text-[#059669]">Offer Ready</span>
               </div>
               <p class="mt-1 text-[9px] text-black/55">B.S. Software · Melbourne</p>
               <div class="mt-2 h-1.5 w-full rounded-full bg-black/10 overflow-hidden">
@@ -99,7 +99,7 @@ export function renderProjectMockup(type, project = {}) {
           </div>
           <div class="flex items-center justify-between rounded-md bg-[#1C1D20] text-white px-3 py-1.5 text-[10px]">
             <span>Shared Staff Workspace · 14 Docs Ready</span>
-            <span class="text-[#8FA2FF]">Track →</span>
+            <span class="text-[#6EE7B7]">Track →</span>
           </div>
         </div>
       `;
@@ -122,7 +122,7 @@ export function renderProjectMockup(type, project = {}) {
             </div>
             <div class="rounded-lg bg-white/5 border border-white/10 p-2.5">
               <p class="text-[9px] text-white/45">Fee Records</p>
-              <p class="mt-0.5 text-sm font-medium text-[#8FA2FF]">Synced</p>
+              <p class="mt-0.5 text-sm font-medium text-[#6EE7B7]">Synced</p>
             </div>
           </div>
           <div class="rounded-lg bg-white/5 border border-white/10 p-2.5 space-y-1.5 text-[10px]">
@@ -151,8 +151,8 @@ export function renderProjectMockup(type, project = {}) {
               <p class="text-[10px] font-medium mt-0.5">Gmail Safe</p>
             </div>
             <span class="text-white/35 text-xs">→</span>
-            <div class="flex-1 rounded-lg bg-[#455CE9]/25 border border-[#455CE9]/60 p-2 text-center">
-              <p class="text-[9px] text-[#B8C4FF]">AI Kit</p>
+            <div class="flex-1 rounded-lg bg-[#059669]/25 border border-[#059669]/60 p-2 text-center">
+              <p class="text-[9px] text-[#A7F3D0]">AI Kit</p>
               <p class="text-[10px] font-medium mt-0.5">Gemini API</p>
             </div>
             <span class="text-white/35 text-xs">→</span>
@@ -178,13 +178,13 @@ export function renderProjectMockup(type, project = {}) {
               <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
               <span class="ml-2 text-[10px] text-white/55">workday · greenhouse · lever</span>
             </div>
-            <span class="text-[9px] px-2 py-0.5 rounded bg-[#455CE9]/25 text-[#A5B4FF]">MV3 v5</span>
+            <span class="text-[9px] px-2 py-0.5 rounded bg-[#059669]/25 text-[#A7F3D0]">MV3 v5</span>
           </div>
           <div class="grid grid-cols-12 gap-2.5 my-2 flex-1">
             <div class="col-span-7 rounded-lg bg-white/5 border border-white/10 p-2.5 flex flex-col justify-between text-[9px]">
               <div>
                 <p class="text-white/45">Shadow DOM / iframe</p>
-                <div class="mt-1 px-2 py-1 rounded bg-[#455CE9]/20 border border-[#455CE9]/50 text-white/90">Hammad Hussain</div>
+                <div class="mt-1 px-2 py-1 rounded bg-[#059669]/20 border border-[#059669]/50 text-white/90">Hammad Hussain</div>
               </div>
               <div>
                 <p class="text-white/45">Drive Profile Sync</p>
@@ -193,10 +193,10 @@ export function renderProjectMockup(type, project = {}) {
             </div>
             <div class="col-span-5 rounded-lg bg-[#1F2433] border border-white/15 p-2.5 flex flex-col justify-between">
               <div>
-                <p class="text-[9px] text-[#98AAFF] font-medium">Gemini ATS</p>
+                <p class="text-[9px] text-[#6EE7B7] font-medium">Gemini ATS</p>
                 <p class="text-[9px] text-white/55 mt-1">6 ATS platforms</p>
               </div>
-              <div class="rounded bg-[#455CE9] py-1.5 text-center text-[9px] font-medium">
+              <div class="rounded bg-[#059669] py-1.5 text-center text-[9px] font-medium">
                 Auto-Fill 100%
               </div>
             </div>
@@ -209,7 +209,7 @@ export function renderProjectMockup(type, project = {}) {
         <div class="w-full h-full bg-[#131722] p-4 sm:p-5 flex flex-col justify-between text-white">
           <div class="flex items-center justify-between border-b border-white/10 pb-2">
             <span class="text-[11px] font-medium text-white/90">HCCDA-AI KooLabs Side Panel</span>
-            <span class="px-2 py-0.5 rounded bg-[#455CE9]/30 text-[#B3C2FF] text-[9px]">EN / Roman Urdu</span>
+            <span class="px-2 py-0.5 rounded bg-[#059669]/30 text-[#A7F3D0] text-[9px]">EN / Roman Urdu</span>
           </div>
           <div class="grid grid-cols-12 gap-2.5 my-2 flex-1">
             <div class="col-span-7 rounded-lg bg-white/5 border border-white/10 p-2.5 flex flex-col justify-between text-[9px]">
@@ -235,7 +235,7 @@ export function renderProjectMockup(type, project = {}) {
         <div class="w-full h-full bg-[#0B141A] p-4 sm:p-5 flex flex-col justify-between text-white">
           <div class="flex items-center justify-between bg-[#202C33] -mx-4 sm:-mx-5 -mt-4 sm:-mt-5 px-4 py-2.5 border-b border-white/10">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-[#455CE9] flex items-center justify-center text-[10px] font-semibold">AI</span>
+              <span class="w-6 h-6 rounded-full bg-[#059669] flex items-center justify-center text-[10px] font-semibold">AI</span>
               <div>
                 <p class="text-[11px] font-medium leading-none">Personal Assistant</p>
                 <p class="text-[9px] text-emerald-400 mt-0.5">n8n · Workspace Connected</p>
@@ -269,8 +269,8 @@ export function renderProjectMockup(type, project = {}) {
                 PKR 4,500 · Verified ✓
               </div>
             </div>
-            <div class="col-span-6 rounded-lg bg-[#455CE9]/20 border border-[#455CE9]/45 p-2.5 text-[9px] space-y-1">
-              <p class="text-[#B3C2FF] font-medium">n8n Order Flow</p>
+            <div class="col-span-6 rounded-lg bg-[#059669]/20 border border-[#059669]/45 p-2.5 text-[9px] space-y-1">
+              <p class="text-[#A7F3D0] font-medium">n8n Order Flow</p>
               <p class="text-white/80">DM Reply Sent</p>
               <p class="text-emerald-300">Order #814 Queued</p>
             </div>
@@ -294,12 +294,12 @@ export function renderProjectMockup(type, project = {}) {
               <p class="text-white/45 uppercase">Capacity Agent</p>
               <div class="flex justify-between"><span>Ali</span><span class="text-emerald-300">72%</span></div>
               <div class="h-1.5 rounded bg-white/10"><div class="h-full w-3/4 bg-emerald-400 rounded"></div></div>
-              <div class="flex justify-between"><span>Sara</span><span class="text-[#8FA2FF]">54%</span></div>
-              <div class="h-1.5 rounded bg-white/10"><div class="h-full w-1/2 bg-[#455CE9] rounded"></div></div>
+              <div class="flex justify-between"><span>Sara</span><span class="text-[#6EE7B7]">54%</span></div>
+              <div class="h-1.5 rounded bg-white/10"><div class="h-full w-1/2 bg-[#059669] rounded"></div></div>
             </div>
             <div class="rounded-lg bg-[#1F2433] border border-white/15 p-2.5 text-[9px] flex flex-col justify-between">
               <div>
-                <p class="text-[#9DB0FF] font-medium">AI Deadline Rec.</p>
+                <p class="text-[#A7F3D0] font-medium">AI Deadline Rec.</p>
                 <p class="mt-1 text-white/75">Sprint 04 · 6 Days</p>
               </div>
               <span class="px-2 py-1 rounded bg-white/8 text-center text-white/80">Flutter · Firebase</span>
@@ -313,7 +313,7 @@ export function renderProjectMockup(type, project = {}) {
         <div class="w-full h-full bg-[#F2F5FA] p-4 sm:p-5 flex flex-col justify-between text-[#1C1D20]">
           <div class="flex items-center justify-between border-b border-black/10 pb-2">
             <span class="text-[11px] font-semibold">Khatoon-e-Pakistan School</span>
-            <span class="px-2 py-0.5 rounded bg-[#455CE9]/12 text-[#455CE9] text-[9px]">Cloudflare Edge</span>
+            <span class="px-2 py-0.5 rounded bg-[#059669]/12 text-[#059669] text-[9px]">Cloudflare Edge</span>
           </div>
           <div class="rounded-lg bg-[#1C1D20] text-white p-3 my-2">
             <p class="text-[9px] uppercase tracking-widest text-white/50">Public Institutional Portal</p>
@@ -332,11 +332,11 @@ export function renderProjectMockup(type, project = {}) {
         <div class="w-full h-full bg-[#11131A] p-4 sm:p-5 flex flex-col justify-between text-white">
           <div class="flex items-center justify-between border-b border-white/10 pb-2">
             <span class="text-[11px] font-medium">AI Automation Showcase</span>
-            <span class="px-2 py-0.5 rounded-full bg-[#455CE9]/25 text-[#A5B4FF] text-[9px]">Workers Edge</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#059669]/25 text-[#A7F3D0] text-[9px]">Workers Edge</span>
           </div>
           <div class="grid grid-cols-2 gap-2.5 my-2.5">
             <div class="rounded-lg bg-white/5 border border-white/10 p-2.5">
-              <p class="text-[9px] text-[#8FA2FF]">Agent Demo 01</p>
+              <p class="text-[9px] text-[#6EE7B7]">Agent Demo 01</p>
               <p class="text-[10px] font-medium mt-1">RAG Knowledge Bot</p>
             </div>
             <div class="rounded-lg bg-white/5 border border-white/10 p-2.5">
@@ -405,11 +405,11 @@ export function renderProjectMockup(type, project = {}) {
             <div class="rounded bg-white/5 border border-white/10 p-2">seo-content-writing</div>
             <div class="rounded bg-white/5 border border-white/10 p-2">claude-web-design-stack</div>
             <div class="rounded bg-white/5 border border-white/10 p-2">desktop-app-builder</div>
-            <div class="rounded bg-[#455CE9]/25 border border-[#455CE9]/50 p-2">zero-cost-job-automation</div>
+            <div class="rounded bg-[#059669]/25 border border-[#059669]/50 p-2">zero-cost-job-automation</div>
           </div>
           <div class="text-[9px] text-white/55 flex justify-between">
             <span>Claude Code &amp; Gemini Skills</span>
-            <span class="text-[#8FA2FF]">github.com/hammadfidasial</span>
+            <span class="text-[#6EE7B7]">github.com/hammadfidasial</span>
           </div>
         </div>
       `;

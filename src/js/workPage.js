@@ -27,7 +27,7 @@ export function destroyWorkPage() {
  * - Header reveal
  * - Category filtering ("All", "Web", "AI & Agents", "Extensions", "Open Source")
  * - List / Grid view toggle with smooth transitions
- * - Desktop floating preview modal + faster #455CE9 "View" cursor via gsap.quickTo
+ * - Desktop floating preview modal + faster #059669 "View" cursor via gsap.quickTo
  * - Editorial Project Detail Modal (clickable from both List & Grid views)
  */
 export function initWorkPage({ lenis, navigate } = {}) {
@@ -191,7 +191,7 @@ export function initWorkPage({ lenis, navigate } = {}) {
           href="${escapeHtml(project.liveUrl)}"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#455CE9] hover:bg-[#3449cc] text-white text-sm font-normal transition-colors"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white text-sm font-normal transition-colors"
         >
           <span>${escapeHtml(project.liveLabel || 'Open Live Site ↗')}</span>
         </a>
@@ -200,7 +200,7 @@ export function initWorkPage({ lenis, navigate } = {}) {
         <button
           type="button"
           data-detail-contact
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1C1D20] hover:bg-[#455CE9] text-white text-sm font-normal transition-colors cursor-pointer"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1C1D20] hover:bg-[#059669] text-white text-sm font-normal transition-colors cursor-pointer"
         >
           <span>Request Demo via Contact →</span>
         </button>
@@ -212,7 +212,7 @@ export function initWorkPage({ lenis, navigate } = {}) {
           href="${escapeHtml(project.secondaryUrl)}"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-black/20 hover:border-[#455CE9] hover:text-[#455CE9] text-[#1C1D20] text-sm font-normal transition-colors"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-black/20 hover:border-[#059669] hover:text-[#059669] text-[#1C1D20] text-sm font-normal transition-colors"
         >
           <span>${escapeHtml(project.secondaryLabel || 'Read Case Study ↗')}</span>
         </a>

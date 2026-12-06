@@ -62,7 +62,7 @@ export function initAboutPage() {
     });
   }
 
-  // Scroll-scrubbed royal-blue Education timeline animation
+  // Scroll-scrubbed emerald Education timeline animation
   const eduTimeline = document.getElementById('edu-timeline');
   const eduTrack = document.getElementById('edu-timeline-track');
   const eduFill = document.getElementById('edu-timeline-fill');

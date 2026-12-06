@@ -155,7 +155,7 @@ export function renderShell() {
       aria-label="Toggle navigation menu"
       aria-expanded="false"
       aria-controls="nav-drawer"
-      class="magnetic-fill-btn fixed top-6 right-6 md:top-8 md:right-8 z-50 w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#1C1D20] border border-white/15 text-white shadow-xl cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#455CE9]"
+      class="magnetic-fill-btn fixed top-6 right-6 md:top-8 md:right-8 z-50 w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#1C1D20] border border-white/15 text-white shadow-xl cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
     >
       <span class="btn-fill"></span>
       <span data-magnetic-text class="burger-lines"></span>
@@ -254,7 +254,7 @@ export function renderShell() {
           data-magnetic
           data-magnetic-strength="0.4"
           aria-label="Close 3D globe modal"
-          class="magnetic-fill-btn w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#1C1D20] border border-white/20 text-white text-base sm:text-lg cursor-pointer shadow-xl shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#455CE9]"
+          class="magnetic-fill-btn w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#1C1D20] border border-white/20 text-white text-base sm:text-lg cursor-pointer shadow-xl shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
         >
           <span class="btn-fill"></span>
           <span data-magnetic-text aria-hidden="true">✕</span>
@@ -272,7 +272,7 @@ export function renderShell() {
 
         <div
           id="globe-multan-pin"
-          class="absolute top-0 left-0 z-20 flex items-center gap-2.5 sm:gap-3 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-[#1C1D20]/95 border border-white/15 shadow-2xl backdrop-blur-md transition-opacity duration-150"
+          class="absolute top-0 left-0 z-20 flex items-center gap-2.5 sm:gap-3 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-[#1C1D20]/95 border border-[#059669]/50 shadow-[0_10px_32px_rgba(5,150,105,0.35)] backdrop-blur-md transition-opacity duration-150"
         >
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-[#999D9E] shrink-0">
             <img
@@ -346,7 +346,7 @@ export function renderShell() {
                 />
               </span>
               <span>Let&rsquo;s work</span>
-              <span class="text-[#455CE9] text-2xl sm:text-3xl" aria-hidden="true">✦</span>
+              <span class="text-[#059669] text-2xl sm:text-3xl" aria-hidden="true">✦</span>
             </span>
             <span class="block">together.</span>
           </h2>
@@ -360,9 +360,9 @@ export function renderShell() {
                 data-route="contact"
                 data-magnetic
                 data-magnetic-strength="0.45"
-                class="magnetic-fill-btn w-[136px] h-[136px] sm:w-[158px] sm:h-[158px] rounded-full bg-[#455CE9] text-white text-sm sm:text-[15px] font-normal shadow-xl"
+                class="magnetic-fill-btn w-[136px] h-[136px] sm:w-[158px] sm:h-[158px] rounded-full bg-[#059669] text-white text-sm sm:text-[15px] font-normal shadow-xl"
               >
-                <span class="btn-fill" style="background-color: #334bd3;"></span>
+                <span class="btn-fill" style="background-color: #047857;"></span>
                 <span data-magnetic-text>Get in touch</span>
               </a>
             </div>
@@ -564,7 +564,7 @@ export function renderRouteView(routeKey) {
           </div>
         </section>
 
-        <!-- 2. Services Section (Full-Width Blue-Flood Hover Rows) -->
+        <!-- 2. Services Section (Full-Width Emerald-Flood Hover Rows) -->
         <section id="services" class="w-full pt-[clamp(1.5rem,3vh,2.5rem)] pb-[clamp(3.75rem,8vh,6.5rem)]">
           <div class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pb-8 sm:pb-12">
             <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
@@ -695,9 +695,9 @@ export function renderRouteView(routeKey) {
                   <div>
                     <div class="flex items-center justify-between text-xs text-[#1C1D20]/45 mb-6">
                       <span class="tabular-nums">${escapeHtml(repo.number)}</span>
-                      <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#455CE9]">↗</span>
+                      <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#059669]">↗</span>
                     </div>
-                    <h3 class="text-base sm:text-lg font-medium tracking-tight text-[#1C1D20] break-words group-hover:text-[#455CE9] transition-colors">
+                    <h3 class="text-base sm:text-lg font-medium tracking-tight text-[#1C1D20] break-words group-hover:text-[#059669] transition-colors">
                       ${escapeHtml(repo.name)}
                     </h3>
                   </div>
@@ -885,7 +885,7 @@ export function renderRouteView(routeKey) {
 
                   <div class="mt-4 pb-5 border-b border-black/15 flex items-start justify-between gap-4">
                     <div>
-                      <h2 class="text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20] group-hover:text-[#455CE9] transition-colors">
+                      <h2 class="text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20] group-hover:text-[#059669] transition-colors">
                         ${escapeHtml(p.title)}
                       </h2>
                       <p class="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#1C1D20]/55">
@@ -938,7 +938,7 @@ export function renderRouteView(routeKey) {
         <div
           id="work-view-cursor"
           aria-hidden="true"
-          class="hidden md:flex fixed top-0 left-0 z-30 w-20 h-20 rounded-full bg-[#455CE9] text-white text-sm font-normal items-center justify-center pointer-events-none shadow-lg"
+          class="hidden md:flex fixed top-0 left-0 z-30 w-20 h-20 rounded-full bg-[#059669] text-white text-sm font-normal items-center justify-center pointer-events-none shadow-lg"
         >
           View
         </div>
@@ -1085,7 +1085,7 @@ export function renderRouteView(routeKey) {
                     <h3 class="text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20]">
                       ${escapeHtml(exp.title)}
                     </h3>
-                    <p class="mt-1 text-sm text-[#455CE9] font-normal">
+                    <p class="mt-1 text-sm text-[#059669] font-normal">
                       ${escapeHtml(exp.org)}
                     </p>
                     <p class="mt-3 text-sm sm:text-base text-[#1C1D20]/70 font-light leading-relaxed">
@@ -1099,7 +1099,7 @@ export function renderRouteView(routeKey) {
             </div>
           </section>
 
-          <!-- EDUCATION — Sticky Left Column + Right Timeline with Royal-Blue Dots -->
+          <!-- EDUCATION — Sticky Left Column + Right Timeline with Emerald Dots -->
           <section id="about-education" class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 py-[clamp(3.5rem,7vh,5.5rem)] border-t border-black/15">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
               <div class="lg:col-span-5 lg:sticky lg:top-28 self-start">
@@ -1162,7 +1162,7 @@ export function renderRouteView(routeKey) {
                     class="domain-card-trigger w-full text-left flex items-start justify-between gap-4 cursor-pointer"
                   >
                     <div>
-                      <h3 class="domain-title text-lg sm:text-xl font-medium tracking-tight group-[.is-open]:text-[#455CE9] transition-colors">
+                      <h3 class="domain-title text-lg sm:text-xl font-medium tracking-tight group-[.is-open]:text-[#059669] transition-colors">
                         ${escapeHtml(domain.title)}
                       </h3>
                       <p class="mt-2 text-xs sm:text-sm text-[#1C1D20]/60 font-light leading-relaxed">
@@ -1300,7 +1300,7 @@ export function renderRouteView(routeKey) {
                 .map(
                   (step) => `
                 <article class="space-y-3">
-                  <span class="block text-xs text-[#455CE9] font-medium tabular-nums">
+                  <span class="block text-xs text-[#059669] font-medium tabular-nums">
                     ${escapeHtml(step.number)}
                   </span>
                   <h3 class="text-xl sm:text-2xl font-normal tracking-tight text-[#1C1D20]">
@@ -1423,7 +1423,7 @@ export function renderRouteView(routeKey) {
                           href="${escapeHtml(item.verifyUrl)}"
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="px-3.5 py-1.5 rounded-full border border-black/20 text-xs text-[#1C1D20] hover:bg-[#455CE9] hover:text-white hover:border-[#455CE9] transition-colors shrink-0"
+                          class="px-3.5 py-1.5 rounded-full border border-black/20 text-xs text-[#1C1D20] hover:bg-[#059669] hover:text-white hover:border-[#059669] transition-colors shrink-0"
                         >
                           Verify ↗
                         </a>`
@@ -1454,14 +1454,14 @@ export function renderRouteView(routeKey) {
             ${
               isNotFound
                 ? `<p class="sub-reveal text-[clamp(4.5rem,14vw,10rem)] leading-[0.88] font-normal tracking-tighter text-[#1C1D20]/10 select-none mb-4" aria-hidden="true">404</p>`
-                : `<div class="sub-reveal w-12 h-12 rounded-full bg-[#455CE9]/12 text-[#455CE9] flex items-center justify-center mb-8" aria-hidden="true">
+                : `<div class="sub-reveal w-12 h-12 rounded-full bg-[#059669]/12 text-[#059669] flex items-center justify-center mb-8" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </div>`
             }
             <p class="sub-reveal flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#455CE9]" aria-hidden="true"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#059669]" aria-hidden="true"></span>
               ${escapeHtml(route.eyebrow)}
             </p>
             <h1 class="sub-reveal display-shell-title text-[#1C1D20]">
@@ -1602,13 +1602,13 @@ export function renderRouteView(routeKey) {
 
               <div
                 id="contact-feedback"
-                class="hidden mt-6 p-5 rounded-2xl bg-[#F4F6FF] border border-[#455CE9]/25 text-sm text-[#1C1D20]"
+                class="hidden mt-6 p-5 rounded-2xl bg-[#ECFDF5] border border-[#059669]/25 text-sm text-[#1C1D20]"
                 role="status"
               >
-                <p class="font-medium text-[#455CE9]">Email draft prepared for ${escapeHtml(profile.email)}.</p>
+                <p class="font-medium text-[#059669]">Email draft prepared for ${escapeHtml(profile.email)}.</p>
                 <p class="mt-1 text-[#1C1D20]/70">
                   If your mail client did not open automatically,
-                  <a id="contact-draft-reopen" href="mailto:${escapeHtml(profile.email)}" class="underline text-[#455CE9]">
+                  <a id="contact-draft-reopen" href="mailto:${escapeHtml(profile.email)}" class="underline text-[#059669]">
                     click here to open the pre-filled email draft ↗
                   </a>.
                 </p>
@@ -1620,9 +1620,9 @@ export function renderRouteView(routeKey) {
                   type="submit"
                   data-magnetic
                   data-magnetic-strength="0.4"
-                  class="magnetic-fill-btn w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#455CE9] text-white text-sm sm:text-base font-normal shadow-xl cursor-pointer"
+                  class="magnetic-fill-btn w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#059669] text-white text-sm sm:text-base font-normal shadow-xl cursor-pointer"
                 >
-                  <span class="btn-fill" style="background-color: #334bd3;"></span>
+                  <span class="btn-fill" style="background-color: #047857;"></span>
                   <span data-magnetic-text>Let&rsquo;s talk</span>
                 </button>
 

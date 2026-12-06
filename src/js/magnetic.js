@@ -3,7 +3,7 @@ import gsap from 'gsap';
 /**
  * Initializes magnetic pointer attraction via gsap.quickTo on [data-magnetic]
  * elements, inner parallax on [data-magnetic-text], and reliable circular
- * bottom-to-top #455CE9 hover fills on .magnetic-fill-btn elements.
+ * bottom-to-top #059669 hover fills on .magnetic-fill-btn elements.
  * Safe to re-run after dynamic route transitions (skips already-bound elements).
  * @param {ParentNode} [root=document]
  */
