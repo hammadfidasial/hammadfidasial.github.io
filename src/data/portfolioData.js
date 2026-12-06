@@ -58,7 +58,7 @@ export const portfolioData = {
       key: 'home',
       hash: '#/',
       label: 'Home',
-      title: 'Hammad Hussain — Web & AI Automation Dev',
+      title: 'Hammad Hussain | Full-Stack Web & AI Automation Developer in Multan',
     },
     work: {
       key: 'work',
