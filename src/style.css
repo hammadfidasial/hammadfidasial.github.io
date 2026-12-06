@@ -31,16 +31,16 @@ body {
 }
 
 @layer components {
-  /* Fluid Typography Tokens */
+  /* Fluid Typography Tokens (1280x720 / 1366x768 calibrated) */
   .display-marquee {
-    font-size: clamp(4.25rem, 12.5vw, 12.5rem);
+    font-size: clamp(3.75rem, 11.2vw, 11.5rem);
     line-height: 0.94;
     letter-spacing: -0.035em;
     font-weight: 400;
   }
 
   .display-hero-role {
-    font-size: clamp(1.35rem, 2.2vw, 2.35rem);
+    font-size: clamp(1.25rem, 2.05vw, 2.2rem);
     line-height: 1.2;
     letter-spacing: -0.015em;
     word-spacing: 0.04em;
@@ -48,23 +48,23 @@ body {
   }
 
   .display-lead {
-    font-size: clamp(1.5rem, 2.75vw, 2.5rem);
+    font-size: clamp(1.45rem, 2.6vw, 2.5rem);
     line-height: 1.28;
     letter-spacing: -0.025em;
     font-weight: 400;
   }
 
   .display-footer {
-    font-size: clamp(2.5rem, 6.2vw, 5.75rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
     font-weight: 400;
   }
 
   .display-shell-title {
-    font-size: clamp(2.5rem, 6.5vw, 5.75rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.4rem, 4.8vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
     font-weight: 400;
   }
 

@@ -324,8 +324,8 @@ export function renderShell() {
         <div id="footer-curtain-belly" class="footer-curtain-belly"></div>
       </div>
 
-      <div id="footer-inner" class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-24 sm:pt-32 md:pt-36 pb-10 will-change-transform">
-        <div class="relative pb-12 sm:pb-20 border-b border-white/15">
+      <div id="footer-inner" class="relative z-10 max-w-[1080px] mx-auto px-[clamp(1.5rem,7vw,5rem)] pt-[clamp(3.5rem,8vh,6rem)] pb-[clamp(1.5rem,3vh,2.5rem)] will-change-transform">
+        <div class="relative">
           <span
             id="footer-corner-arrow"
             class="hidden sm:inline-flex absolute top-2 right-0 text-white/80 pointer-events-none select-none will-change-transform"
@@ -335,44 +335,46 @@ export function renderShell() {
               <path d="M17 7L7 17M7 17V9M7 17H15" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </span>
-          <div class="flex items-center gap-4 sm:gap-6">
-            <div class="w-14 h-14 sm:w-18 sm:h-18 rounded-full overflow-hidden bg-[#999D9E] shrink-0">
-              <img
-                src="${escapeHtml(heroImgSrc)}"
-                alt="${escapeHtml(profile.name)}"
-                class="w-full h-full object-cover object-top scale-125 origin-top"
-              />
-            </div>
-            <h2 class="display-footer text-white inline-flex items-center gap-3">
+
+          <h2 id="footer-heading" class="display-footer text-white">
+            <span class="inline-flex items-center gap-3.5 sm:gap-5">
+              <span class="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden bg-[#999D9E] shrink-0 inline-block">
+                <img
+                  src="${escapeHtml(heroImgSrc)}"
+                  alt="${escapeHtml(profile.name)}"
+                  class="w-full h-full object-cover object-top scale-125 origin-top"
+                />
+              </span>
               <span>Let&rsquo;s work</span>
-              <span class="text-[#455CE9] text-2xl sm:text-4xl" aria-hidden="true">✦</span>
-            </h2>
-          </div>
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-8 mt-1">
-            <p class="display-footer text-white">together.</p>
-            <div class="relative z-10 self-end sm:self-auto sm:mr-8 lg:mr-14 sm:translate-y-[calc(50%+5rem)]">
-              <div id="footer-cta-wrap" class="inline-block will-change-transform">
-                <a
-                  href="${escapeHtml(routes.contact.hash)}"
-                  data-route="contact"
-                  data-magnetic
-                  data-magnetic-strength="0.45"
-                  class="magnetic-fill-btn w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#455CE9] text-white text-sm sm:text-base font-normal shadow-xl"
-                >
-                  <span class="btn-fill" style="background-color: #334bd3;"></span>
-                  <span data-magnetic-text>Get in touch</span>
-                </a>
-              </div>
+              <span class="text-[#455CE9] text-2xl sm:text-3xl" aria-hidden="true">✦</span>
+            </span>
+            <span class="block">together.</span>
+          </h2>
+        </div>
+
+        <div class="relative my-[clamp(2.25rem,5vh,3.75rem)] border-t border-white/15">
+          <div class="flex justify-end pt-6 sm:pt-0 sm:block sm:absolute sm:right-6 md:right-10 sm:top-1/2 sm:-translate-y-1/2 z-10">
+            <div id="footer-cta-wrap" class="inline-block will-change-transform">
+              <a
+                href="${escapeHtml(routes.contact.hash)}"
+                data-route="contact"
+                data-magnetic
+                data-magnetic-strength="0.45"
+                class="magnetic-fill-btn w-[136px] h-[136px] sm:w-[158px] sm:h-[158px] rounded-full bg-[#455CE9] text-white text-sm sm:text-[15px] font-normal shadow-xl"
+              >
+                <span class="btn-fill" style="background-color: #334bd3;"></span>
+                <span data-magnetic-text>Get in touch</span>
+              </a>
             </div>
           </div>
         </div>
 
-        <div class="pt-12 sm:pt-24 pb-16 sm:pb-24 flex flex-wrap gap-4 sm:gap-5">
+        <div class="mb-[clamp(2.25rem,5vh,3.75rem)] flex flex-wrap gap-3.5 sm:gap-4">
           <a
             href="mailto:${escapeHtml(profile.email)}"
             data-magnetic
             data-magnetic-strength="0.25"
-            class="magnetic-fill-btn px-7 sm:px-9 py-4 sm:py-5 rounded-full border border-white/25 text-sm sm:text-base font-normal text-white"
+            class="magnetic-fill-btn px-7 py-4 rounded-full border border-white/25 text-sm sm:text-[15px] font-normal text-white"
           >
             <span class="btn-fill"></span>
             <span data-magnetic-text>${escapeHtml(profile.email)}</span>
@@ -384,14 +386,14 @@ export function renderShell() {
             rel="noopener noreferrer"
             data-magnetic
             data-magnetic-strength="0.25"
-            class="magnetic-fill-btn px-7 sm:px-9 py-4 sm:py-5 rounded-full border border-white/25 text-sm sm:text-base font-normal text-white"
+            class="magnetic-fill-btn px-7 py-4 rounded-full border border-white/25 text-sm sm:text-[15px] font-normal text-white"
           >
             <span class="btn-fill"></span>
             <span data-magnetic-text>${escapeHtml(profile.phone)}</span>
           </a>
         </div>
 
-        <div class="pt-6 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8 text-sm">
+        <div class="pt-5 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-sm">
           <div class="flex flex-wrap gap-10 sm:gap-14">
             <div>
               <p class="text-[11px] uppercase tracking-[0.18em] text-white/45 mb-2">Version</p>
@@ -470,7 +472,7 @@ export function renderRouteView(routeKey) {
 
         <div
           id="hero-portrait-wrap"
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-center items-end h-[60vh] sm:h-[76vh] md:h-[90vh] will-change-transform"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-center items-end h-[60vh] sm:h-[76vh] md:h-[88vh] will-change-transform"
         >
           <img
             src="${escapeHtml(heroImgSrc)}"
@@ -479,7 +481,7 @@ export function renderRouteView(routeKey) {
           />
         </div>
 
-        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-4 mb-auto md:mt-0 md:mb-0 md:absolute md:inset-x-0 md:bottom-[clamp(190px,28vh,270px)] md:pr-[clamp(2rem,7vw,6.5rem)] md:pointer-events-none">
+        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-4 mb-auto md:mt-0 md:mb-0 md:absolute md:inset-x-0 md:bottom-[clamp(165px,27vh,255px)] md:pr-[clamp(2rem,7vw,6.5rem)] md:pointer-events-none">
           <div
             id="hero-location-pill"
             data-open-globe
@@ -541,7 +543,7 @@ export function renderRouteView(routeKey) {
       <!-- Main Home Body -->
       <main class="relative z-10 bg-[#FFFFFF] text-[#1C1D20]">
         <!-- 1. Editorial Intro Section -->
-        <section id="about-intro" class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-24 sm:pt-32 md:pt-40 pb-20 sm:pb-28">
+        <section id="about-intro" class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 py-[clamp(3.75rem,8vh,6.5rem)]">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div class="lg:col-span-7">
               <p class="intro-reveal display-lead text-[#1C1D20]">
@@ -572,8 +574,8 @@ export function renderRouteView(routeKey) {
         </section>
 
         <!-- 2. Services Section (Full-Width Blue-Flood Hover Rows) -->
-        <section id="services" class="w-full pt-8 sm:pt-12 pb-20 sm:pb-28">
-          <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pb-10 sm:pb-14">
+        <section id="services" class="w-full pt-[clamp(1.5rem,3vh,2.5rem)] pb-[clamp(3.75rem,8vh,6.5rem)]">
+          <div class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pb-8 sm:pb-12">
             <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
               ${escapeHtml(servicesSection.eyebrow)}
             </p>
@@ -592,7 +594,7 @@ export function renderRouteView(routeKey) {
                 class="service-flood-row group block w-full cursor-pointer"
               >
                 <span class="service-flood-bg" aria-hidden="true"></span>
-                <div class="service-row-inner relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-9 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
+                <div class="service-row-inner relative z-10 max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 py-7 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
                   <div class="lg:col-span-5 flex items-baseline gap-5 sm:gap-8">
                     <span class="service-text-muted text-xs sm:text-sm text-[#1C1D20]/45 group-hover:text-white/80 tabular-nums shrink-0">
                       ${escapeHtml(row.number)}
@@ -616,7 +618,7 @@ export function renderRouteView(routeKey) {
               .join('')}
           </div>
 
-          <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-10 sm:pt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pt-8 sm:pt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <p class="text-base sm:text-lg text-[#1C1D20]/70 font-light">
               ${escapeHtml(servicesSection.closingText)}
             </p>
@@ -634,8 +636,8 @@ export function renderRouteView(routeKey) {
         </section>
 
         <!-- 3. Dark Selected Projects (Dual-Lane Opposite-Scrolling Showcase) -->
-        <section id="selected-projects" class="w-full bg-[#141517] text-white py-24 sm:py-32 md:py-36 overflow-hidden">
-          <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 text-center mb-14 sm:mb-20">
+        <section id="selected-projects" class="w-full bg-[#141517] text-white py-[clamp(3.75rem,8vh,6.5rem)] overflow-hidden">
+          <div class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 text-center mb-12 sm:mb-16">
             <p class="text-[11px] uppercase tracking-[0.22em] text-white/50 mb-4">
               ${escapeHtml(selectedProjects.eyebrow)}
             </p>
@@ -678,8 +680,8 @@ export function renderRouteView(routeKey) {
         </section>
 
         <!-- 4. Light Open-Source & AI Skills Strip (No Testimonials) -->
-        <section id="open-source" class="w-full bg-[#FFFFFF] text-[#1C1D20] py-24 sm:py-32">
-          <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16">
+        <section id="open-source" class="w-full bg-[#FFFFFF] text-[#1C1D20] py-[clamp(3.75rem,8vh,6.5rem)]">
+          <div class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14">
             <div class="mb-12 sm:mb-16">
               <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
                 ${escapeHtml(openSourceSkills.eyebrow)}
@@ -733,11 +735,11 @@ export function renderRouteView(routeKey) {
         : allProjects.filter((p) => p.categories.includes(cat)).length;
 
     outlet.innerHTML = `
-      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-[85vh]">
+      <div class="bg-[#FFFFFF] text-[#1C1D20]">
         ${renderTopNavbar('light')}
 
-        <main class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-36">
-          <div class="max-w-4xl pb-10 sm:pb-14">
+        <main class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pt-[clamp(3rem,7vh,5.5rem)] pb-[clamp(3.75rem,8vh,6.5rem)]">
+          <div class="max-w-4xl pb-8 sm:pb-12">
             <p class="work-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
               ${escapeHtml(routes.work.eyebrow)}
             </p>
@@ -988,12 +990,12 @@ export function renderRouteView(routeKey) {
     const aboutImgSrc = resolveAssetPath(profile.aboutImage || profile.heroImage);
 
     outlet.innerHTML = `
-      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-screen">
+      <div class="bg-[#FFFFFF] text-[#1C1D20]">
         ${renderTopNavbar('light')}
 
-        <main class="pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-32">
+        <main class="pt-[clamp(3rem,7vh,5.5rem)] pb-[clamp(3.75rem,8vh,6.5rem)]">
           <!-- Hero Header -->
-          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pb-16 sm:pb-24 border-b border-black/15">
+          <section class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pb-[clamp(2.5rem,5vh,4.5rem)] border-b border-black/15">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div class="max-w-4xl">
                 <p class="sub-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
@@ -1008,7 +1010,7 @@ export function renderRouteView(routeKey) {
           </section>
 
           <!-- 2-Column Editorial Intro + Studio Portrait Card (#D6D8D9) -->
-          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24">
+          <section class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 py-[clamp(3.5rem,7vh,5.5rem)]">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               <div class="lg:col-span-6 space-y-6">
                 <p class="sub-reveal display-lead text-[#1C1D20]">
@@ -1039,7 +1041,7 @@ export function renderRouteView(routeKey) {
           </section>
 
           <!-- "I can help you with..." 3-Column Numbered Strip -->
-          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pb-20 sm:pb-28">
+          <section class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pb-[clamp(3.5rem,7vh,5.5rem)]">
             <h2 class="text-2xl sm:text-3xl font-normal tracking-tight text-[#1C1D20] pb-8 border-b border-black/15">
               ${escapeHtml(about.helpHeading)}
             </h2>
@@ -1065,7 +1067,7 @@ export function renderRouteView(routeKey) {
           </section>
 
           <!-- EXPERIENCE — Sticky Left Column + Right Role List -->
-          <section id="about-experience" class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24 border-t border-black/15">
+          <section id="about-experience" class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 py-[clamp(3.5rem,7vh,5.5rem)] border-t border-black/15">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
               <div class="lg:col-span-5 lg:sticky lg:top-28 self-start">
                 <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
@@ -1107,7 +1109,7 @@ export function renderRouteView(routeKey) {
           </section>
 
           <!-- EDUCATION — Sticky Left Column + Right Timeline with Royal-Blue Dots -->
-          <section id="about-education" class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24 border-t border-black/15">
+          <section id="about-education" class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 py-[clamp(3.5rem,7vh,5.5rem)] border-t border-black/15">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
               <div class="lg:col-span-5 lg:sticky lg:top-28 self-start">
                 <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
@@ -1148,7 +1150,7 @@ export function renderRouteView(routeKey) {
           </section>
 
           <!-- ENGINEERING DOMAINS — Borderless Editorial 3x2 Expandable Grid with Real Brand Icons -->
-          <section id="engineering-domains" class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24 border-t border-black/15">
+          <section id="engineering-domains" class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pt-[clamp(3.5rem,7vh,5.5rem)] border-t border-black/15">
             <div class="mb-12 sm:mb-16">
               <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
                 ${escapeHtml(about.domainsEyebrow)}
@@ -1239,12 +1241,12 @@ export function renderRouteView(routeKey) {
     const sp = portfolioData.servicesPage;
 
     outlet.innerHTML = `
-      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-screen">
+      <div class="bg-[#FFFFFF] text-[#1C1D20]">
         ${renderTopNavbar('light')}
 
-        <main class="pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-32">
+        <main class="pt-[clamp(3rem,7vh,5.5rem)] pb-[clamp(3.75rem,8vh,6.5rem)]">
           <!-- Services Header -->
-          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pb-14 sm:pb-20">
+          <section class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pb-10 sm:pb-14">
             <p class="sub-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
               ${escapeHtml(routes.services.eyebrow)}
             </p>
@@ -1267,7 +1269,7 @@ export function renderRouteView(routeKey) {
                 class="service-flood-row group block w-full text-left cursor-pointer"
               >
                 <span class="service-flood-bg" aria-hidden="true"></span>
-                <div class="service-row-inner relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 py-9 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
+                <div class="service-row-inner relative z-10 max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 py-7 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
                   <div class="lg:col-span-5 flex items-baseline gap-5 sm:gap-8">
                     <span class="service-text-muted text-xs sm:text-sm text-[#1C1D20]/45 group-hover:text-white/80 tabular-nums shrink-0">
                       ${escapeHtml(row.number)}
@@ -1292,7 +1294,7 @@ export function renderRouteView(routeKey) {
           </section>
 
           <!-- THE PROCESS — 3-Column Path -->
-          <section class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-20 sm:pt-28 pb-16 sm:pb-24">
+          <section class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pt-[clamp(3.5rem,7vh,5.5rem)]">
             <div class="pb-10 sm:pb-14 border-b border-black/15">
               <p class="text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-3">
                 ${escapeHtml(sp.processEyebrow)}
@@ -1351,11 +1353,11 @@ export function renderRouteView(routeKey) {
       cat === 'All' ? creds.items.length : creds.items.filter((i) => i.category === cat).length;
 
     outlet.innerHTML = `
-      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-screen">
+      <div class="bg-[#FFFFFF] text-[#1C1D20]">
         ${renderTopNavbar('light')}
 
-        <main class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-36">
-          <div class="max-w-4xl pb-10 sm:pb-14">
+        <main class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pt-[clamp(3rem,7vh,5.5rem)] pb-[clamp(3.75rem,8vh,6.5rem)]">
+          <div class="max-w-4xl pb-8 sm:pb-12">
             <p class="sub-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
               ${escapeHtml(routes.credentials.eyebrow)}
             </p>
@@ -1453,10 +1455,10 @@ export function renderRouteView(routeKey) {
     const route = isNotFound ? routes.notFound : routes.success;
 
     outlet.innerHTML = `
-      <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-[80vh]">
+      <div class="bg-[#FFFFFF] text-[#1C1D20]">
         ${renderTopNavbar('light')}
 
-        <main class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-36">
+        <main class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pt-[clamp(3rem,7vh,5.5rem)] pb-[clamp(3.75rem,8vh,6.5rem)]">
           <div class="max-w-4xl">
             ${
               isNotFound
@@ -1511,11 +1513,11 @@ export function renderRouteView(routeKey) {
   // Dedicated Contact Page (#/contact)
   const cp = portfolioData.contactPage;
   outlet.innerHTML = `
-    <div class="bg-[#FFFFFF] text-[#1C1D20] min-h-screen">
+    <div class="bg-[#FFFFFF] text-[#1C1D20]">
       ${renderTopNavbar('light')}
 
-      <main class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-16 sm:pt-24 md:pt-28 pb-24 sm:pb-36">
-        <div class="max-w-4xl pb-14 sm:pb-20">
+      <main class="max-w-[1160px] mx-auto px-5 sm:px-10 md:px-14 pt-[clamp(3rem,7vh,5.5rem)] pb-[clamp(3.75rem,8vh,6.5rem)]">
+        <div class="max-w-4xl pb-10 sm:pb-14">
           <p class="sub-reveal text-[11px] uppercase tracking-[0.22em] text-[#1C1D20]/50 mb-4">
             ${escapeHtml(routes.contact.eyebrow)}
           </p>
