@@ -56,7 +56,7 @@ export function initWorkPage({ lenis, navigate } = {}) {
 
   // 1. Work page headline entrance reveal
   const revealEls = document.querySelectorAll('.work-reveal');
-  if (revealEls.length && !document.documentElement.classList.contains('motion-paused')) {
+  if (revealEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const t = gsap.fromTo(
       revealEls,
       { y: 26, opacity: 0 },
@@ -381,7 +381,7 @@ export function initWorkPage({ lenis, navigate } = {}) {
       gridViewEl.classList.toggle('hidden', activeView !== 'grid');
     }
 
-    if (animate && !document.documentElement.classList.contains('motion-paused')) {
+    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const targetContainer = activeView === 'list' ? listRowsWrap : gridCardsWrap;
       const visibleItems = targetContainer
         ? Array.from(targetContainer.children).filter((el) => !el.classList.contains('hidden'))

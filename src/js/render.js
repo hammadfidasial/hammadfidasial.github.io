@@ -431,15 +431,6 @@ export function renderShell() {
                   .join('')}
               </div>
             </div>
-
-            <button
-              id="pause-motion-btn"
-              type="button"
-              aria-pressed="false"
-              class="self-start sm:self-end px-4 py-2 rounded-full border border-white/20 text-xs text-white/80 hover:text-white hover:border-white/45 transition-colors cursor-pointer"
-            >
-              <span id="pause-motion-label">Pause motion</span>
-            </button>
           </div>
         </div>
       </div>

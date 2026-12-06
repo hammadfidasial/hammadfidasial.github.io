@@ -32,7 +32,6 @@ export function initMagnetic(root = document) {
         : null;
 
       el.addEventListener('mousemove', (e) => {
-        if (document.documentElement.classList.contains('motion-paused')) return;
         const rect = el.getBoundingClientRect();
         const curX = Number(gsap.getProperty(el, 'x')) || 0;
         const curY = Number(gsap.getProperty(el, 'y')) || 0;

@@ -186,7 +186,7 @@ export function initGlobeModal({ lat = 30.1575, lon = 71.5249, lenis } = {}) {
       globeGroup.rotation.set(rotX, rotY, 0);
     }
 
-    if (beaconRing && !document.documentElement.classList.contains('motion-paused')) {
+    if (beaconRing && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const pulse = 1 + 0.35 * ((Math.sin(now * 0.004) + 1) * 0.5);
       beaconRing.scale.set(pulse, pulse, 1);
     }

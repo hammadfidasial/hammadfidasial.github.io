@@ -15,7 +15,7 @@ export const destroyAboutPage = destroySubPages;
 
 function runSubReveal() {
   const reveals = document.querySelectorAll('.sub-reveal');
-  if (!reveals.length || document.documentElement.classList.contains('motion-paused')) return;
+  if (!reveals.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const tween = gsap.fromTo(
     reveals,
@@ -40,7 +40,7 @@ export function initAboutPage() {
 
   const portraitWrap = document.getElementById('about-portrait-frame');
   const portraitImg = document.getElementById('about-portrait-img');
-  if (portraitWrap && portraitImg) {
+  if (portraitWrap && portraitImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const parallax = gsap.fromTo(
       portraitImg,
       { y: -18 },
@@ -56,18 +56,7 @@ export function initAboutPage() {
       }
     );
 
-    if (document.documentElement.classList.contains('motion-paused')) {
-      parallax.scrollTrigger?.disable(false);
-    }
-
-    const onPause = (e) => {
-      if (e.detail?.paused) parallax.scrollTrigger?.disable(false);
-      else parallax.scrollTrigger?.enable();
-    };
-    window.addEventListener('motionpausechange', onPause);
-
     subCleanups.push(() => {
-      window.removeEventListener('motionpausechange', onPause);
       parallax.scrollTrigger?.kill();
       parallax.kill();
     });
@@ -113,9 +102,7 @@ export function initAboutPage() {
       });
     };
 
-    const isStaticReducedMotion = () =>
-      document.documentElement.classList.contains('motion-paused') ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isStaticReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     syncTimelineGeometry();
 
@@ -140,28 +127,18 @@ export function initAboutPage() {
       }
     );
 
-    const applyReducedOrActive = () => {
-      if (isStaticReducedMotion()) {
-        eduTween.scrollTrigger?.disable(false);
-        gsap.set(eduFill, { scaleY: 1 });
-        eduItems.forEach((item) => item.classList.add('is-reached'));
-      } else {
-        eduTween.scrollTrigger?.enable();
-        updateMilestones(eduTween.scrollTrigger?.progress ?? 0);
-      }
-    };
+    if (isStaticReducedMotion()) {
+      eduTween.scrollTrigger?.disable(false);
+      gsap.set(eduFill, { scaleY: 1 });
+      eduItems.forEach((item) => item.classList.add('is-reached'));
+    } else {
+      eduTween.scrollTrigger?.enable();
+      updateMilestones(eduTween.scrollTrigger?.progress ?? 0);
+    }
 
-    applyReducedOrActive();
-
-    const onEduPauseChange = () => {
-      applyReducedOrActive();
-      ScrollTrigger.refresh();
-    };
-    window.addEventListener('motionpausechange', onEduPauseChange);
     window.addEventListener('resize', syncTimelineGeometry);
 
     subCleanups.push(() => {
-      window.removeEventListener('motionpausechange', onEduPauseChange);
       window.removeEventListener('resize', syncTimelineGeometry);
       eduTween.scrollTrigger?.kill();
       eduTween.kill();
@@ -190,7 +167,7 @@ export function initAboutPage() {
       return;
     }
 
-    if (!wasOpen && tiles.length && !document.documentElement.classList.contains('motion-paused')) {
+    if (!wasOpen && tiles.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.fromTo(
         tiles,
         { y: 8, opacity: 0 },
@@ -353,7 +330,7 @@ export function initCredentialsPage() {
       if (match) visible.push(row);
     });
 
-    if (animate && visible.length && !document.documentElement.classList.contains('motion-paused')) {
+    if (animate && visible.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.fromTo(
         visible,
         { y: 12, opacity: 0 },

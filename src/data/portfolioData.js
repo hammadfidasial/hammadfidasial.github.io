@@ -42,12 +42,14 @@ export const portfolioData = {
       { label: 'GitHub', url: 'https://github.com/hammadfidasial' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/maharhammadhussainsial/' },
       { label: 'Instagram', url: 'https://www.instagram.com/maharhammadhussainsial/' },
+      { label: 'Facebook', url: 'https://www.facebook.com/maharhammadhussainsial' },
     ],
     drawerConnect: [
       { label: 'Email', url: 'mailto:hammadfida1@gmail.com', external: false },
       { label: 'WhatsApp', url: 'https://wa.me/923395121005', external: true },
       { label: 'GitHub', url: 'https://github.com/hammadfidasial', external: true },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/maharhammadhussainsial/', external: true },
+      { label: 'Facebook', url: 'https://www.facebook.com/maharhammadhussainsial', external: true },
     ],
   },
 
@@ -126,11 +128,12 @@ export const portfolioData = {
 
   preloaderGreetings: [
     'Hello',
-    'Assalam-o-Alaikum',
     'Bonjour',
     'Ciao',
     'Olá',
+    'Guten Tag',
     'Hallo',
+    'السلام عليكم',
   ],
 
   servicesSection: {
@@ -833,6 +836,7 @@ export const portfolioData = {
       { label: 'GitHub', url: 'https://github.com/hammadfidasial' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/maharhammadhussainsial/' },
       { label: 'Instagram', url: 'https://www.instagram.com/maharhammadhussainsial/' },
+      { label: 'Facebook', url: 'https://www.facebook.com/maharhammadhussainsial' },
     ],
   },
 };

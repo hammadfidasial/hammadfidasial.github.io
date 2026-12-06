@@ -18,11 +18,9 @@ export function runPageWipe({ label, onSwap, lenis } = {}) {
   const labelWrap = document.getElementById('page-wipe-label-wrap');
   const labelEl = document.getElementById('page-wipe-label');
 
-  const motionPaused =
-    document.documentElement.classList.contains('motion-paused') ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!overlay || !svgEl || !pathEl || !labelWrap || !labelEl || motionPaused) {
+  if (!overlay || !svgEl || !pathEl || !labelWrap || !labelEl || reducedMotion) {
     onSwap?.();
     return;
   }

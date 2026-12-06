@@ -19,9 +19,7 @@ export function destroyHomeAnimations() {
 export function initHomeAnimations() {
   destroyHomeAnimations();
 
-  const motionPaused = () =>
-    document.documentElement.classList.contains('motion-paused') ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // 0. Hero Portrait vertical depth parallax + Hero ↘ inner glyph scroll rotation
@@ -29,7 +27,7 @@ export function initHomeAnimations() {
   const heroPortraitWrap = document.getElementById('hero-portrait-wrap');
   const heroArrowIcon = document.getElementById('hero-about-arrow-icon');
 
-  if (heroSection && heroPortraitWrap) {
+  if (heroSection && heroPortraitWrap && !reducedMotion()) {
     const heroPortraitParallax = gsap.fromTo(
       heroPortraitWrap,
       { yPercent: 0 },
@@ -45,29 +43,13 @@ export function initHomeAnimations() {
       }
     );
 
-    if (motionPaused()) {
-      heroPortraitParallax.scrollTrigger?.disable(false);
-      gsap.set(heroPortraitWrap, { yPercent: 0 });
-    }
-
-    const onHeroPortraitPause = (e) => {
-      if (e.detail?.paused) {
-        heroPortraitParallax.scrollTrigger?.disable(false);
-        gsap.set(heroPortraitWrap, { yPercent: 0 });
-      } else {
-        heroPortraitParallax.scrollTrigger?.enable();
-      }
-    };
-    window.addEventListener('motionpausechange', onHeroPortraitPause);
-
     cleanups.push(() => {
-      window.removeEventListener('motionpausechange', onHeroPortraitPause);
       heroPortraitParallax.scrollTrigger?.kill();
       heroPortraitParallax.kill();
     });
   }
 
-  if (heroSection && heroArrowIcon) {
+  if (heroSection && heroArrowIcon && !reducedMotion()) {
     const heroArrowTween = gsap.fromTo(
       heroArrowIcon,
       { rotate: 0 },
@@ -83,23 +65,7 @@ export function initHomeAnimations() {
       }
     );
 
-    if (motionPaused()) {
-      heroArrowTween.scrollTrigger?.disable(false);
-      gsap.set(heroArrowIcon, { rotate: 0 });
-    }
-
-    const onHeroArrowPause = (e) => {
-      if (e.detail?.paused) {
-        heroArrowTween.scrollTrigger?.disable(false);
-        gsap.set(heroArrowIcon, { rotate: 0 });
-      } else {
-        heroArrowTween.scrollTrigger?.enable();
-      }
-    };
-    window.addEventListener('motionpausechange', onHeroArrowPause);
-
     cleanups.push(() => {
-      window.removeEventListener('motionpausechange', onHeroArrowPause);
       heroArrowTween.scrollTrigger?.kill();
       heroArrowTween.kill();
     });
@@ -110,7 +76,7 @@ export function initHomeAnimations() {
   const introReveals = document.querySelectorAll('.intro-reveal');
   const aboutBtnWrap = document.getElementById('about-cta-wrap');
 
-  if (introSection && introReveals.length && !motionPaused()) {
+  if (introSection && introReveals.length && !reducedMotion()) {
     const revealTween = gsap.fromTo(
       introReveals,
       { y: 28, opacity: 0 },
@@ -133,7 +99,7 @@ export function initHomeAnimations() {
     });
   }
 
-  if (aboutBtnWrap && introSection) {
+  if (aboutBtnWrap && introSection && !reducedMotion()) {
     const parallaxTween = gsap.to(aboutBtnWrap, {
       y: -44,
       ease: 'none',
@@ -144,16 +110,7 @@ export function initHomeAnimations() {
         scrub: true,
       },
     });
-    if (motionPaused()) {
-      parallaxTween.scrollTrigger?.disable(false);
-    }
-    const onPause = (e) => {
-      if (e.detail?.paused) parallaxTween.scrollTrigger?.disable(false);
-      else parallaxTween.scrollTrigger?.enable();
-    };
-    window.addEventListener('motionpausechange', onPause);
     cleanups.push(() => {
-      window.removeEventListener('motionpausechange', onPause);
       parallaxTween.scrollTrigger?.kill();
       parallaxTween.kill();
     });
@@ -209,7 +166,7 @@ export function initHomeAnimations() {
   const lane1 = document.getElementById('projects-lane-1');
   const lane2 = document.getElementById('projects-lane-2');
 
-  if (projectsSection && lane1 && lane2) {
+  if (projectsSection && lane1 && lane2 && !reducedMotion()) {
     const t1 = gsap.fromTo(
       lane1,
       { xPercent: 2.5 },
@@ -240,24 +197,7 @@ export function initHomeAnimations() {
       }
     );
 
-    if (motionPaused()) {
-      t1.scrollTrigger?.disable(false);
-      t2.scrollTrigger?.disable(false);
-    }
-
-    const onPause = (e) => {
-      if (e.detail?.paused) {
-        t1.scrollTrigger?.disable(false);
-        t2.scrollTrigger?.disable(false);
-      } else {
-        t1.scrollTrigger?.enable();
-        t2.scrollTrigger?.enable();
-      }
-    };
-    window.addEventListener('motionpausechange', onPause);
-
     cleanups.push(() => {
-      window.removeEventListener('motionpausechange', onPause);
       t1.scrollTrigger?.kill();
       t2.scrollTrigger?.kill();
       t1.kill();

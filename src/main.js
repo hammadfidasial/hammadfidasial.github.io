@@ -8,22 +8,13 @@ import { renderShell } from './js/render.js';
 import { initPreloader } from './js/preloader.js';
 import { initMagnetic } from './js/magnetic.js';
 import { initDrawer } from './js/drawer.js';
-import { initFooter, MOTION_STORAGE_KEY } from './js/footer.js';
+import { initFooter } from './js/footer.js';
 import { initGlobeModal } from './js/globeModal.js';
 import { initRouter } from './js/router.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Restore persisted "Pause motion" preference before rendering/animating
-let initialMotionPaused = false;
-try {
-  initialMotionPaused = localStorage.getItem(MOTION_STORAGE_KEY) === 'true';
-} catch {
-  initialMotionPaused = false;
-}
-if (initialMotionPaused) {
-  document.documentElement.classList.add('motion-paused');
-}
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 1. Render persistent core shell
 renderShell();
@@ -32,7 +23,7 @@ renderShell();
 const lenis = new Lenis({
   duration: 1.2,
   easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: !initialMotionPaused,
+  smoothWheel: !prefersReducedMotion,
 });
 
 lenis.on('scroll', ScrollTrigger.update);
@@ -49,7 +40,6 @@ const drawerApi = initDrawer({ lenis });
 const footerApi = initFooter({
   timezone: portfolioData.profile.timezone,
   timezoneLabel: portfolioData.profile.timezoneLabel,
-  lenis,
 });
 initGlobeModal({
   lat: portfolioData.profile.multanGlobe.lat,

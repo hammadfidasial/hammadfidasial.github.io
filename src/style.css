@@ -333,9 +333,11 @@ body {
     pointer-events: none;
   }
 
-  html.motion-paused .globe-spin,
-  html.motion-paused .mini-earth-sphere {
-    animation-play-state: paused !important;
+  @media (prefers-reduced-motion: reduce) {
+    .globe-spin,
+    .mini-earth-sphere {
+      animation-play-state: paused !important;
+    }
   }
 
   /* Subtle underline hover for footer links */
