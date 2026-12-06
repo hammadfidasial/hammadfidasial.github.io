@@ -169,3 +169,7 @@ npm run build
 - **GitHub:** [github.com/hammadfidasial](https://github.com/hammadfidasial)
 - **LinkedIn:** [linkedin.com/in/maharhammadhussainsial](https://www.linkedin.com/in/maharhammadhussainsial/)
 - **Instagram:** [instagram.com/maharhammadhussainsial](https://www.instagram.com/maharhammadhussainsial/)
+
+---
+
+© 2026 Hammad Hussain. All rights reserved. Personal branding, portraits, and portfolio source are copyrighted and may not be redistributed or reused without written permission.
