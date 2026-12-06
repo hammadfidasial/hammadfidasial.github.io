@@ -22,7 +22,8 @@ export function initMarquee() {
 
   let xPercent = 0;
   let direction = -1; // scroll down => -1 (left), scroll up => +1 (right)
-  const baseSpeed = 0.045;
+  let smoothDirection = -1;
+  const baseSpeed = 0.05;
   const scrollState = { boost: 0 };
 
   const trigger = ScrollTrigger.create({
@@ -33,16 +34,16 @@ export function initMarquee() {
       if (self.direction !== 0) {
         direction = self.direction * -1;
       }
-      const velocityBoost = Math.min(Math.abs(self.getVelocity()) / 900, 1.8);
+      const velocityBoost = Math.min(Math.abs(self.getVelocity()) / 750, 2.6);
       gsap.to(scrollState, {
         boost: velocityBoost,
-        duration: 0.25,
+        duration: 0.2,
         ease: 'power2.out',
         overwrite: true,
         onComplete: () => {
           gsap.to(scrollState, {
             boost: 0,
-            duration: 0.6,
+            duration: 0.65,
             ease: 'power2.out',
           });
         },
@@ -53,7 +54,10 @@ export function initMarquee() {
   const tick = () => {
     if (document.documentElement.classList.contains('motion-paused')) return;
     const dt = gsap.ticker.deltaRatio(60);
-    xPercent += (baseSpeed + scrollState.boost * 0.08) * direction * dt;
+    // Smoothly damp direction reversal so up/down flips glide organically
+    smoothDirection += (direction - smoothDirection) * Math.min(1, 0.16 * dt);
+    const stepSpeed = baseSpeed + scrollState.boost * 0.095;
+    xPercent += stepSpeed * smoothDirection * dt;
 
     if (xPercent <= -50) {
       xPercent += 50;

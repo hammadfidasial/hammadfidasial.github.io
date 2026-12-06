@@ -19,8 +19,91 @@ export function destroyHomeAnimations() {
 export function initHomeAnimations() {
   destroyHomeAnimations();
 
-  const motionPaused = () => document.documentElement.classList.contains('motion-paused');
+  const motionPaused = () =>
+    document.documentElement.classList.contains('motion-paused') ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 0. Hero Portrait vertical depth parallax + Hero ↘ inner glyph scroll rotation
+  const heroSection = document.getElementById('hero');
+  const heroPortraitWrap = document.getElementById('hero-portrait-wrap');
+  const heroArrowIcon = document.getElementById('hero-about-arrow-icon');
+
+  if (heroSection && heroPortraitWrap) {
+    const heroPortraitParallax = gsap.fromTo(
+      heroPortraitWrap,
+      { yPercent: 0 },
+      {
+        yPercent: 14,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroSection,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      }
+    );
+
+    if (motionPaused()) {
+      heroPortraitParallax.scrollTrigger?.disable(false);
+      gsap.set(heroPortraitWrap, { yPercent: 0 });
+    }
+
+    const onHeroPortraitPause = (e) => {
+      if (e.detail?.paused) {
+        heroPortraitParallax.scrollTrigger?.disable(false);
+        gsap.set(heroPortraitWrap, { yPercent: 0 });
+      } else {
+        heroPortraitParallax.scrollTrigger?.enable();
+      }
+    };
+    window.addEventListener('motionpausechange', onHeroPortraitPause);
+
+    cleanups.push(() => {
+      window.removeEventListener('motionpausechange', onHeroPortraitPause);
+      heroPortraitParallax.scrollTrigger?.kill();
+      heroPortraitParallax.kill();
+    });
+  }
+
+  if (heroSection && heroArrowIcon) {
+    const heroArrowTween = gsap.fromTo(
+      heroArrowIcon,
+      { rotate: 0 },
+      {
+        rotate: 20,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroSection,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      }
+    );
+
+    if (motionPaused()) {
+      heroArrowTween.scrollTrigger?.disable(false);
+      gsap.set(heroArrowIcon, { rotate: 0 });
+    }
+
+    const onHeroArrowPause = (e) => {
+      if (e.detail?.paused) {
+        heroArrowTween.scrollTrigger?.disable(false);
+        gsap.set(heroArrowIcon, { rotate: 0 });
+      } else {
+        heroArrowTween.scrollTrigger?.enable();
+      }
+    };
+    window.addEventListener('motionpausechange', onHeroArrowPause);
+
+    cleanups.push(() => {
+      window.removeEventListener('motionpausechange', onHeroArrowPause);
+      heroArrowTween.scrollTrigger?.kill();
+      heroArrowTween.kill();
+    });
+  }
 
   // 1. Intro section scroll-reveal + "About me" circular button parallax
   const introSection = document.getElementById('about-intro');

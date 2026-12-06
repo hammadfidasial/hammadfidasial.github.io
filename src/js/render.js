@@ -318,25 +318,23 @@ export function renderShell() {
     <!-- 5. Dynamic Route Outlet -->
     <div id="route-outlet"></div>
 
-    <!-- 6. Shared Curved Dark Footer -->
+    <!-- 6. Shared Curved White Curtain + Parallax Dark Footer -->
     <footer id="contact-footer" class="relative bg-[#1C1D20] text-white overflow-hidden">
-      <div id="footer-curve-wrap" class="relative w-full h-20 sm:h-28 md:h-36 bg-[#1C1D20] -mb-px">
-        <svg
-          class="w-full h-full block"
-          viewBox="0 0 1440 160"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            id="footer-curve-path"
-            fill="#FFFFFF"
-            d="M0 0 L1440 0 L1440 0 Q720 160 0 0 Z"
-          ></path>
-        </svg>
+      <div id="footer-curve-wrap" class="footer-curtain-wrap" aria-hidden="true">
+        <div id="footer-curtain-belly" class="footer-curtain-belly"></div>
       </div>
 
-      <div class="max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-10 sm:pt-16 pb-10">
+      <div id="footer-inner" class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10 md:px-16 pt-24 sm:pt-32 md:pt-36 pb-10 will-change-transform">
         <div class="relative pb-12 sm:pb-20 border-b border-white/15">
+          <span
+            id="footer-corner-arrow"
+            class="hidden sm:inline-flex absolute top-2 right-0 text-white/80 pointer-events-none select-none will-change-transform"
+            aria-hidden="true"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17 7L7 17M7 17V9M7 17H15" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
           <div class="flex items-center gap-4 sm:gap-6">
             <div class="w-14 h-14 sm:w-18 sm:h-18 rounded-full overflow-hidden bg-[#999D9E] shrink-0">
               <img
@@ -353,16 +351,18 @@ export function renderShell() {
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-8 mt-1">
             <p class="display-footer text-white">together.</p>
             <div class="relative z-10 self-end sm:self-auto sm:mr-8 lg:mr-14 sm:translate-y-[calc(50%+5rem)]">
-              <a
-                href="${escapeHtml(routes.contact.hash)}"
-                data-route="contact"
-                data-magnetic
-                data-magnetic-strength="0.45"
-                class="magnetic-fill-btn w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#455CE9] text-white text-sm sm:text-base font-normal shadow-xl"
-              >
-                <span class="btn-fill" style="background-color: #334bd3;"></span>
-                <span data-magnetic-text>Get in touch</span>
-              </a>
+              <div id="footer-cta-wrap" class="inline-block will-change-transform">
+                <a
+                  href="${escapeHtml(routes.contact.hash)}"
+                  data-route="contact"
+                  data-magnetic
+                  data-magnetic-strength="0.45"
+                  class="magnetic-fill-btn w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#455CE9] text-white text-sm sm:text-base font-normal shadow-xl"
+                >
+                  <span class="btn-fill" style="background-color: #334bd3;"></span>
+                  <span data-magnetic-text>Get in touch</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -469,7 +469,8 @@ export function renderRouteView(routeKey) {
         ${renderTopNavbar('hero')}
 
         <div
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-center items-end h-[60vh] sm:h-[76vh] md:h-[90vh]"
+          id="hero-portrait-wrap"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-center items-end h-[60vh] sm:h-[76vh] md:h-[90vh] will-change-transform"
         >
           <img
             src="${escapeHtml(heroImgSrc)}"
@@ -516,7 +517,7 @@ export function renderRouteView(routeKey) {
               >
                 <span class="btn-fill"></span>
                 <span data-magnetic-text aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+                  <svg id="hero-about-arrow-icon" class="will-change-transform" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
                     <path d="M7 7L17 17M17 17V9M17 17H9" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </span>
