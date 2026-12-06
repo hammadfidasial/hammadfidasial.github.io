@@ -121,6 +121,7 @@ export function renderShell() {
 
   const { profile, routes, drawerRouteKeys } = portfolioData;
   const heroImgSrc = resolveAssetPath(profile.heroImage);
+  const contactAvatarSrc = resolveAssetPath(profile.contactAvatar || profile.heroImage);
   const globe = profile.multanGlobe;
 
   app.innerHTML = `
@@ -344,11 +345,13 @@ export function renderShell() {
 
             <h2 id="footer-heading" class="display-footer text-white">
               <span class="inline-flex items-center gap-3.5 sm:gap-5">
-                <span class="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden bg-[#999D9E] shrink-0 inline-block">
+                <span class="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden bg-[#050810] ring-1 ring-white/15 shrink-0 inline-block">
                   <img
-                    src="${escapeHtml(heroImgSrc)}"
-                    alt="${escapeHtml(profile.name)}"
-                    class="w-full h-full object-cover object-top scale-125 origin-top"
+                    src="${escapeHtml(contactAvatarSrc)}"
+                    alt="${escapeHtml(profile.contactAvatarAlt || profile.name)}"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-center"
                   />
                 </span>
                 <span>Let&rsquo;s work</span>
@@ -1529,6 +1532,7 @@ export function renderRouteView(routeKey) {
 
   // Dedicated Contact Page (#/contact)
   const cp = portfolioData.contactPage;
+  const contactAvatarSrc = resolveAssetPath(profile.contactAvatar || profile.heroImage);
   outlet.innerHTML = `
     <div class="bg-[#FFFFFF] text-[#1C1D20]">
       ${renderTopNavbar('light')}
@@ -1671,11 +1675,12 @@ export function renderRouteView(routeKey) {
           <!-- Right Column: Studio Portrait Card + Metadata Blocks -->
           <aside class="lg:col-span-5 lg:pl-8 pt-10 border-t border-black/10 lg:pt-0 lg:border-t-0 space-y-10">
             <div class="flex items-start justify-between gap-4">
-              <div class="w-36 h-44 sm:w-44 sm:h-52 rounded-2xl overflow-hidden bg-[#D6D8D9] flex items-end justify-center">
+              <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden bg-[#050810] ring-1 ring-black/10 shadow-lg flex items-center justify-center">
                 <img
-                  src="${escapeHtml(heroImgSrc)}"
-                  alt="${escapeHtml(profile.heroImageAlt)}"
-                  class="w-full h-full object-cover object-top select-none"
+                  src="${escapeHtml(contactAvatarSrc)}"
+                  alt="${escapeHtml(profile.contactAvatarAlt || profile.heroImageAlt)}"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center select-none"
                 />
               </div>
               <span class="text-3xl text-[#1C1D20]/60" aria-hidden="true">↘</span>

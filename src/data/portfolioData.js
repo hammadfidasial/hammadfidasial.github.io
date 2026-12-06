@@ -18,6 +18,8 @@ export const portfolioData = {
     heroImageAlt: 'Portrait of Hammad Hussain',
     aboutImage: './images/about-headshot.webp',
     aboutImageAlt: 'Corporate headshot of Hammad Hussain',
+    contactAvatar: './images/contact-avatar.webp',
+    contactAvatarAlt: 'Profile portrait of Hammad Hussain under a glowing cyan moon',
     multanGlobe: {
       eyebrow: 'A LITTLE CLOSER TO HOME',
       headline: 'Based in Multan. Building for everywhere.',
