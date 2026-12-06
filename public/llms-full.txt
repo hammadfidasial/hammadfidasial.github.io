@@ -1,0 +1,112 @@
+# Hammad Hussain: Full Engineering & AI Profile
+
+> Complete canonical reference for Hammad Hussain (Mahar Hammad Hussain Sial / Hammad Fida Sial / hammadfidasial), Full-Stack Web Developer & AI Automation Specialist based in Multan, Punjab, Pakistan, and founder of Brevta Systems.
+
+## Identity & Online Presence
+- Primary Name: Hammad Hussain
+- Alternate Names: Mahar Hammad Hussain Sial, Hammad Fida Sial, Hammad Sial, hammadfidasial
+- Base Location: Multan, Punjab, Pakistan (Coordinates: 30.1575 N, 71.5249 E, Timezone: Asia/Karachi / PKT)
+- Email: hammadfida1@gmail.com
+- Phone / WhatsApp: +92 339 5121005 (https://wa.me/923395121005)
+- Portfolio URL: https://hammadfidasial.github.io/
+- Work Archive: https://hammadfidasial.github.io/#/work
+- About Page: https://hammadfidasial.github.io/#/about
+- Services Page: https://hammadfidasial.github.io/#/services
+- Credentials Archive: https://hammadfidasial.github.io/#/credentials
+- Contact Page: https://hammadfidasial.github.io/#/contact
+- GitHub: https://github.com/hammadfidasial
+- LinkedIn: https://www.linkedin.com/in/maharhammadhussainsial/
+- Instagram: https://www.instagram.com/maharhammadhussainsial/
+- Facebook: https://www.facebook.com/maharhammadhussainsial
+
+## Portfolio Architecture & Stack
+Built using Vite, HTML5, CSS3, Tailwind CSS, modular JavaScript, GSAP & ScrollTrigger, Lenis smooth scroll, and Three.js (interactive 3D NASA Blue Marble Earth globe centered on Multan, Pakistan).
+
+## Services & How Projects Work
+1. **Custom Portfolio & Business Websites**: Fast personal portfolios, agency websites, and landing pages built with clean motion and solid technical SEO.
+2. **AI Automation & RAG Workflows**: Custom AI agents, document Q&A assistants, n8n workflows, and Meta Graph API or WhatsApp bots that cut down repetitive manual work.
+3. **AI-Assisted Full-Stack Development**: Complete web portals, admin dashboards, and Next.js + Supabase apps built for everyday business operations.
+
+Workflow steps:
+- **01. Understand**: Pin down the workflow bottleneck, users, and what needs to ship first.
+- **02. Build & test**: Write the web app, APIs, or automation flow and test the tricky edge cases.
+- **03. Refine & hand over**: Clean up speed, SEO basics, and docs before deploying live.
+
+## Experience
+- **Freelance AI-Assisted Full-Stack Developer & Founder at Brevta Systems** (Multan, Pakistan, Remote, Feb 2026): Building Next.js portals, client dashboards, n8n workflows, RAG assistants, Meta Graph API bots, and technical SEO setups.
+- **International Career & Application Support Consultant at Counslo Educating Generations** (Multan, Part-time, Oct 2026): Advising Schengen Zone healthcare and engineering applicants, running multi-client job trackers built on Google Sheets, Apps Script, and Gemini API, and writing admission reports.
+- **Research & Development Intern at Counslo Educating Generations** (Multan, Aug to Oct 2025): Researched study-abroad programs, admission criteria, and career paths for counseling teams.
+- **E-Commerce & Data Manager at Prime Information Technology Group (PITG)** (Multan, Full-time, Jan to Aug 2025): Handled website updates, product catalog management, online merchandising, and e-commerce spreadsheets.
+
+## Education
+- **Bachelor of Science in Computer Science (BSCS)**, University of Southern Punjab, Multan (2022 to 2026, CGPA 3.25 / 4.00, FYP Grade A-)
+- **Intermediate (F.Sc. Pre-Engineering)**, Global H.S.S. of Science (For Boys), Mailsi, BISE Multan (2018 to 2020)
+- **Matriculation (Science, Computer Science)**, Govt. Public High School Dokota, Mailsi, BISE Multan, Grade A+ (933/1100) (2016 to 2018)
+
+## Full Project Archive (15 Projects)
+1. **KPS School Portal** (`Web · Next.js`, `Live`, `2026`): School portal for Khatoon-e-Pakistan Govt. Girls Secondary School covering student enrollment, attendance, timetables, exam marks, principal approvals, and parent result lookups. Live: https://kps-school-portal.vercel.app/login
+2. **Counslo Admissions Platform** (`Web · Next.js`, `Live`, `2026`): Study-abroad admissions app where applicants browse universities and track applications while counselors manage cases in a shared workspace. Live: https://counslo-website.vercel.app/
+3. **Superior College Portal** (`Web · Full-Stack`, `Live`, `2026`): Multi-role college portal where students, teachers, and admins manage classes, daily attendance, exam results, and fee records. Live: https://superior-portal-management.vercel.app/
+4. **Zero-Cost Job Automation v3.4** (`AI / Open Source`, `Open Source`, `2026`): $0/month job-search tracker and CRM with drafts-only Gmail safety, account-safety checks, tailored apply kits, expired-link scanning, and hourly Gmail reply sync. GitHub: https://github.com/hammadfidasial/zero-cost-job-automation
+5. **Universal AI Job Portal Autofill (v5)** (`Chrome MV3 · AI`, `Built`, `2026`): Chrome extension that syncs your Google Drive profile to autofill Workday, Greenhouse, AshbyHQ, Lever, SmartRecruiters, and Personio across Shadow DOM and iframes, pausing for human review.
+6. **HCCDA-AI KooLabs Assistant (v1.1-AI)** (`Chrome Side Panel · AI`, `Built`, `2026`): Huawei Cloud AI lab helper in Chrome Side Panel using live tab capture, copyable CLI commands, step timers, English or Roman Urdu toggle, and a separate API vault.
+7. **WhatsApp Personal Assistant** (`AI · n8n`, `Case Study`, `2026`): AI assistant that manages Gmail, Google Contacts, and Google Calendar from one WhatsApp chat.
+8. **Instagram Sales & Support AI** (`AI · Meta API`, `Case Study`, `2026`): Instagram sales and support bot that answers customer questions, checks payment receipts with OCR, and routes orders through n8n.
+9. **Agentic AI Project Manager (FYP)** (`Mobile · AI`, `BSCS FYP (A-)`, `2026`): Mobile app built for my BSCS Final Year Project (Grade A-) that checks team capacity, assigns tasks, and suggests practical deadlines using Flutter and Firebase.
+10. **Khatoon-e-Pakistan School Website** (`Web · Edge`, `Live`, `2026`): Public school website hosted on Cloudflare Workers with admissions info, staff directories, notices, and campus photos. Live: https://lms.khatoonepakistan.workers.dev/
+11. **AI Automation Showcase** (`Web · AI`, `Live`, `2026`): Live sandbox showing working AI agents, n8n pipelines, and automation workflows. Live: https://ai.hammadfidasial.workers.dev/
+12. **Dr. Ansha Khadim Portfolio** (`Web`, `Completed · Preview`, `2026`): Portfolio website for Dr. Ansha Khadim highlighting physiotherapy clinical work, degrees, and research.
+13. **Recruiter-Focused Client Portfolios** (`Web`, `In Progress`, `2026`): Recruiter-friendly portfolio sites for Dr. Haseeb Arshad (Physiotherapy), Dr. Samraiz Ramzan (Medicine), and Ali Safdar (Mechanical Engineering).
+14. **Open-Source AI Skills Suite** (`GitHub · MIT`, `Open Source`, `2026`): Five public GitHub skills and toolkits: seo-content-writing-playbook, claude-web-design-stack-skill, desktop-app-builder-skill, zero-cost-job-automation-skill, and business-brand-kit. GitHub: https://github.com/hammadfidasial
+15. **Business Brand Kit** (`Python CLI · MIT`, `Open Source`, `2026`): Open-source brand kit toolkit for startups, small businesses, and agencies. Includes an offline Python CLI, logo and identity prompt workflows, brand guidelines, social media assets, letterheads, and certificate templates, built using Brevta Systems as the live reference. GitHub: https://github.com/hammadfidasial/business-brand-kit
+
+## Open-Source GitHub Repositories
+1. **seo-content-writing-playbook**: https://github.com/hammadfidasial/seo-content-writing-playbook (MIT-licensed SEO brief, draft, and audit playbook)
+2. **claude-web-design-stack-skill**: https://github.com/hammadfidasial/claude-web-design-stack-skill (Web design and Playwright QA workflow for coding agents)
+3. **desktop-app-builder-skill**: https://github.com/hammadfidasial/desktop-app-builder-skill (Local-first Electron desktop app starter and packager)
+4. **zero-cost-job-automation-skill**: https://github.com/hammadfidasial/zero-cost-job-automation-skill ($0/month Sheets, Apps Script, and Gemini job tracker skill)
+5. **business-brand-kit**: https://github.com/hammadfidasial/business-brand-kit (Offline Python CLI, prompts, and templates for consistent brand kits)
+
+## Engineering Domains & Stack
+- **Applied AI & RAG**: Python, Gemini API, RAG & Vector DBs, Prompt Engineering, Agentic AI, OCR
+- **Workflow Automation**: n8n, Google Apps Script, Meta Graph API, WhatsApp Business API, Webhooks, REST APIs
+- **Full-Stack Web**: Next.js, React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Node.js
+- **Motion & Frontend Craft**: Vite, Three.js, GSAP & ScrollTrigger, Lenis, Framer Motion, Technical SEO / AEO / GEO
+- **Browser Extensions & Tools**: Chrome Manifest V3, Side Panel API, Shadow DOM, Playwright, Claude Code
+- **Databases & Cloud**: Supabase, PostgreSQL, Firebase, Cloudflare Workers & D1, Vercel, Docker & Git
+
+## Certifications & Training (21 Total)
+### Cloud & AI (3)
+- One Million Prompters (Dubai Future Foundation & DCAI, 2026)
+- Introduction to Generative AI Studio (Google Cloud via Simplilearn SkillUP, 2026)
+- Huawei Certified Cloud Developer Associate – AI (HCCDA-AI) (Corvit Systems, Multan, 2026 In Progress)
+
+### BeyondTahir Academy (10, Oct 22, 2026)
+- AI Agents & Automation for Beginners (BTA-2026-9AED1E)
+- RAG Engineering: Build AI That Knows Your Data (BTA-2026-782D2C)
+- Certification in Prompt Engineering (BTA-CPE) (BTA-2026-17D3EE)
+- Introduction to Generative AI (BTA-2026-1124C2)
+- No Code: Build Anything Without Coding (BTA-2026-298135)
+- AI for Students: From Learning to Earning (BTA-2026-3C64DC)
+- AI for Content Creation (BTA-2026-3F909A)
+- AI for Doctors & Researchers (BTA-2026-5EC1E7)
+- Applied AI in Law (BTA-2026-70F1D3)
+- Intro to AI for Humans (BTA-2026-FB72E5)
+
+### NDA Digital Skills (6, Jun 6, 2026)
+- AI Social Media Marketing (ID: 22840)
+- SEO Content Writing With AI (ID: 48617)
+- Video Editing & AI (ID: 10469)
+- Canva & Freelancing (ID: 57595)
+- Microsoft Office (ID: 96386)
+- Spoken English (ID: 38966)
+
+### Networking (2, 2021)
+- Cisco Certified Network Associate (CCNA) (Corvit Systems, Islamabad)
+- Microsoft Certified Systems Engineer (MCSE) (Corvit Systems, Islamabad)
+
+## Frequently Asked Questions (AEO / GEO)
+- **Who is Hammad Hussain?** Hammad Hussain (Mahar Hammad Hussain Sial) is a full-stack web developer and AI automation specialist based in Multan, Pakistan, and founder of Brevta Systems.
+- **What web development and AI automation services does he offer?** Custom portfolios and business websites, Next.js + Supabase web portals, n8n workflow automations, RAG assistants, Meta Graph API and WhatsApp bots, and Chrome Manifest V3 extensions.
+- **Does he work remotely with international clients?** Yes, from Multan, Pakistan (PKT / Asia/Karachi) with founders, schools, and consultancies worldwide.
+- **How can I reach him?** Email hammadfida1@gmail.com or message +92 339 5121005 on WhatsApp.
