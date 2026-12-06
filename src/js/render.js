@@ -473,14 +473,15 @@ export function renderRouteView(routeKey) {
 
         <div
           id="hero-portrait-wrap"
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex justify-center items-end h-[60vh] sm:h-[76vh] md:h-[88vh] will-change-transform"
+          class="pointer-events-none absolute inset-x-0 bottom-0 md:-bottom-[clamp(88px,11.5vh,104px)] z-[5] flex justify-center items-end h-[66vh] sm:h-[72vh] md:h-[96vh] lg:h-[100vh] will-change-transform"
         >
           <img
+            id="hero-portrait-img"
             src="${escapeHtml(heroImgSrc)}"
             alt="${escapeHtml(profile.heroImageAlt)}"
             fetchpriority="high"
             decoding="async"
-            class="h-full w-auto max-w-[92vw] object-contain object-bottom select-none"
+            class="h-full w-auto max-w-none object-contain object-bottom select-none"
           />
         </div>
 
