@@ -68,7 +68,7 @@ export function initDrawer({ lenis } = {}) {
       .fromTo(
         curvePath,
         { attr: { d: bowedPath } },
-        { attr: { d: flatPath }, duration: 0.85, ease: 'power3.out' },
+        { attr: { d: flatPath }, duration: 0.85, ease: 'power4.inOut' },
         0
       )
       .fromTo(
