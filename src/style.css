@@ -660,7 +660,15 @@ body {
   #hero .hero-marquee { padding-bottom: 0.5rem; }
 }
 
-/* Frame the portrait from hairline to belt and leave both text columns clear. */
+/* Keep the seated portrait anchored at the hairline when the hero crops the lap. */
+#hero-portrait-img {
+  object-fit: cover;
+  object-position: center top;
+  max-height: 151.5vw;
+}
+@media (orientation: landscape) and (height < 32rem) {
+  #hero-portrait-img { width: min(100%, 70svh); }
+}
 #hero .hero-marquee { padding-bottom: max(0.2svh, env(safe-area-inset-bottom)); }
 #hero .display-marquee { font-size: min(18vw, 18svh); line-height: 1; }
 #hero-globe-btn { padding: 0.45rem; background: #999d9e; }
@@ -675,8 +683,8 @@ body {
   box-shadow: 0 0 0 4px #91abff50;
 }
 @media (width >= 48rem) and (aspect-ratio > 1/1) and (height >= 32rem) {
-  #hero-portrait-wrap { bottom: -0.6svh; height: min(94svh, 99vw); }
-  #hero-portrait-img { max-width: 48vw; }
+  #hero-portrait-wrap { bottom: 0; height: 95svh; }
+  #hero-portrait-img { width: min(80svh, 49vw); }
   #hero .display-marquee { font-size: min(15vw, 33svh); }
   #hero .hero-intro { bottom: max(29svh, 13.7vw); padding-right: 4.2vw; align-items: end; }
   #hero .hero-role { width: 22vw; }
