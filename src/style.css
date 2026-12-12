@@ -544,3 +544,118 @@ body {
     color: var(--color-accent);
   }
 }
+
+/* Give the portrait the remaining space below the introduction on narrow screens. */
+@media (width < 48rem), (max-aspect-ratio: 1/1) and (width < 75rem) {
+  #hero {
+    justify-content: flex-start;
+    row-gap: clamp(0.875rem, 2.4svh, 1.75rem);
+  }
+
+  #hero .hero-intro {
+    position: relative;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    flex-direction: column;
+    gap: clamp(0.875rem, 2.4svh, 1.75rem);
+  }
+
+  #hero .hero-role {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: clamp(1rem, 5vw, 3rem);
+  }
+
+  #hero .hero-role > div {
+    order: 1;
+    margin: 0;
+  }
+
+  #hero .display-hero-role {
+    font-size: clamp(1rem, 5.1vw, 1.625rem);
+    text-wrap: balance;
+  }
+
+  #hero-portrait-wrap {
+    position: relative;
+    inset: auto;
+    order: 1;
+    flex: 1 0 18rem;
+    height: auto;
+  }
+
+  #hero-portrait-img {
+    position: absolute;
+    bottom: 0;
+    width: 110%;
+    height: 100%;
+  }
+
+  #hero .hero-marquee {
+    position: absolute;
+    bottom: 0;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (width < 25rem) {
+  #hero nav {
+    padding-inline: 0.75rem;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  #hero nav > div {
+    gap: 0.625rem;
+  }
+}
+
+@media (width < 23rem) {
+  #hero nav {
+    padding-top: 1rem;
+    gap: 0.5rem;
+  }
+
+  #hero nav > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (orientation: landscape) and (height < 32rem) {
+  #hero .hero-intro {
+    position: relative;
+    inset: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 1rem 0 auto;
+    padding: 0;
+    width: 52%;
+  }
+
+  #hero .hero-role {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    padding: 0 0 0 1rem;
+    width: 100%;
+  }
+
+  #hero .hero-role > div { margin: 0; }
+  #hero .display-hero-role { font-size: 1rem; flex: 1; }
+
+  #hero-portrait-wrap {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 48%;
+    height: calc(100svh - 4.5rem);
+  }
+
+  #hero .display-marquee { font-size: 13svh; }
+  #hero .hero-marquee { padding-bottom: 0.5rem; }
+}

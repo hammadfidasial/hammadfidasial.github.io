@@ -485,7 +485,7 @@ export function renderRouteView(routeKey) {
           />
         </div>
 
-        <div class="relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-4 mb-auto md:mt-0 md:mb-0 md:absolute md:inset-x-0 md:bottom-[clamp(205px,31vh,310px)] md:pr-[clamp(2rem,7vw,6.5rem)] md:pointer-events-none">
+        <div class="hero-intro relative z-20 w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8 mt-4 mb-auto md:mt-0 md:mb-0 md:absolute md:inset-x-0 md:bottom-[clamp(205px,31vh,310px)] md:pr-[clamp(2rem,7vw,6.5rem)] md:pointer-events-none">
           <div
             id="hero-location-pill"
             data-open-globe
@@ -510,7 +510,7 @@ export function renderRouteView(routeKey) {
             </button>
           </div>
 
-          <div class="md:pointer-events-auto px-5 sm:px-10 md:px-0 text-left">
+          <div class="hero-role md:pointer-events-auto px-5 sm:px-10 md:px-0 text-left">
             <div class="inline-flex mb-3 md:mb-5 md:-ml-2.5">
               <a
                 id="hero-about-arrow"
@@ -536,7 +536,7 @@ export function renderRouteView(routeKey) {
           </div>
         </div>
 
-        <div class="relative z-10 w-full overflow-hidden pb-4 sm:pb-6 select-none pointer-events-none">
+        <div class="hero-marquee relative z-10 w-full overflow-hidden pb-4 sm:pb-6 select-none pointer-events-none">
           <div id="hero-marquee-track" class="flex w-max whitespace-nowrap will-change-transform">
             <div class="display-marquee text-white pr-10">${marqueeSegment}${marqueeSegment}</div>
             <div class="display-marquee text-white pr-10" aria-hidden="true">${marqueeSegment}${marqueeSegment}</div>
