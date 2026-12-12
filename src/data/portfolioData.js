@@ -14,7 +14,7 @@ export const portfolioData = {
     locationLabel: 'Multan, Pakistan',
     timezone: 'Asia/Karachi',
     timezoneLabel: 'PKT',
-    heroImage: './images/hammad-armchair.webp',
+    heroImage: './images/hammad-armchair.webp?v=14f31727',
     globeAvatar: './images/multan-avatar.webp',
     heroImageAlt: 'Hammad Hussain seated with crossed legs in an ornate armchair',
     aboutImage: './images/about-headshot.webp',
