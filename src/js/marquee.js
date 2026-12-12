@@ -23,7 +23,7 @@ export function initMarquee() {
   let xPercent = 0;
   let direction = -1; // scroll down => -1 (left), scroll up => +1 (right)
   let smoothDirection = -1;
-  const baseSpeed = 0.027;
+  const baseSpeed = 0.022;
   const scrollState = { boost: 0 };
 
   const trigger = ScrollTrigger.create({

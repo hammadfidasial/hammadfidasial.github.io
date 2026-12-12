@@ -244,13 +244,13 @@ export function renderShell() {
       class="hidden fixed inset-0 z-[90] h-[100dvh] flex-col justify-between bg-[#111215] text-white overflow-hidden select-none"
     >
       <!-- Top Row: Eyebrow + Headline Left, Close Button Right -->
-      <div class="relative z-20 p-5 sm:p-10 md:px-14 md:pt-12 md:pb-2 flex items-start justify-between gap-4 shrink-0">
+      <div class="globe-heading relative z-20 p-5 sm:p-10 md:px-14 md:pt-12 md:pb-2 flex items-start justify-between gap-4 shrink-0">
         <div class="max-w-xl">
           <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/55 mb-2 sm:mb-3">
             ${escapeHtml(globe.eyebrow)}
           </p>
           <h2 id="globe-modal-title" class="text-xl sm:text-3xl md:text-4xl font-normal tracking-tight text-white leading-tight">
-            ${escapeHtml(globe.headline)}
+            ${escapeHtml(globe.headline).replace('. ', '.<br>')}
           </h2>
         </div>
 
@@ -267,40 +267,27 @@ export function renderShell() {
         </button>
       </div>
 
-      <!-- Center Dedicated 3D Earth Stage (responsive on desktop & mobile) -->
-      <div
-        id="globe-stage"
-        data-lenis-prevent
-        style="touch-action: none;"
-        class="relative flex-1 min-h-[260px] w-full cursor-grab active:cursor-grabbing overflow-hidden"
-      >
-        <canvas id="globe-canvas" class="w-full h-full block"></canvas>
-
-        <div
-          id="globe-multan-pin"
-          class="absolute top-0 left-0 z-20 flex items-center gap-2.5 sm:gap-3 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-[#1C1D20]/95 border border-[#059669]/50 shadow-[0_10px_32px_rgba(5,150,105,0.35)] backdrop-blur-md transition-opacity duration-150"
-        >
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-[#999D9E] shrink-0">
-            <img
-              src="${escapeHtml(globeAvatarSrc)}"
-              alt="${escapeHtml(profile.name)}"
-              class="w-full h-full object-cover object-top scale-125 origin-top"
-            />
-          </div>
-          <div class="leading-tight pr-1">
-            <p class="text-xs sm:text-sm font-medium text-white">${escapeHtml(globe.pinTitle)}</p>
-            <p class="text-[10px] sm:text-[11px] text-white/60 whitespace-nowrap">${escapeHtml(globe.pinSubtitle)}</p>
+      <div id="globe-stage" data-lenis-prevent>
+        <div class="earth-halo"></div>
+        <canvas id="globe-canvas" aria-hidden="true"></canvas>
+        <div id="globe-multan-pin">
+          <img src="${escapeHtml(globeAvatarSrc)}" alt="${escapeHtml(profile.name)}" />
+          <span class="multan-beacon"></span>
+          <div class="multan-caption">
+            <strong>${escapeHtml(globe.pinTitle)}</strong>
+            <span>${escapeHtml(globe.pinSubtitle)}</span>
           </div>
         </div>
       </div>
 
       <!-- Bottom Bar: Coordinates Left & Back to Multan Right -->
-      <div class="relative z-20 p-5 sm:p-10 md:px-14 md:pb-12 md:pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-4 shrink-0">
+      <div class="globe-footer relative z-20 p-5 sm:p-10 md:px-14 md:pb-12 md:pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-4 shrink-0">
         <div>
           <p class="text-sm sm:text-lg font-normal text-white">${escapeHtml(globe.cityUrdu)}</p>
           <p class="mt-0.5 sm:mt-1 text-xs sm:text-sm text-white/55 tracking-wide tabular-nums">
             ${escapeHtml(globe.coordinates)}
           </p>
+          <time id="multan-clock" data-zone="${escapeHtml(profile.timezone)}"></time>
         </div>
 
         <div class="flex flex-col items-start sm:items-end gap-1.5 sm:gap-2">

@@ -1,323 +1,259 @@
 import gsap from 'gsap';
 
-const DEG2RAD = Math.PI / 180;
-let THREE = null;
+const rad = Math.PI / 180;
+const pi = Math.PI;
+const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
+const distance = 2;
+const focalRatio = Math.sqrt(distance ** 2 - 1);
 
-function latLonToVector3(lat, lon, radius) {
-  const phi = (lon + 180) * DEG2RAD;
-  const theta = (90 - lat) * DEG2RAD;
+// Use the same perspective projection for the globe and its HTML location pin.
+async function makeRenderer(canvas, map) {
+  const THREE = await import('three');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, .05, 10);
+  camera.position.z = distance;
+  const texture = new THREE.Texture(map);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  texture.needsUpdate = true;
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 160, 112),
+    new THREE.MeshPhongMaterial({map: texture, shininess: 14, specular: 0x171a21}));
+  scene.add(earth, new THREE.AmbientLight(0xffffff, 1.55));
+  const sun = new THREE.DirectionalLight(0xfffcf4, 2.9);
+  sun.position.set(-2, 3, 4);
+  scene.add(sun);
   return {
-    x: -radius * Math.cos(phi) * Math.sin(theta),
-    y: radius * Math.cos(theta),
-    z: radius * Math.sin(phi) * Math.sin(theta),
+    resize(w, h) {
+      renderer.setPixelRatio(Math.min(1.6, window.devicePixelRatio || 1));
+      renderer.setSize(w, h, false);
+    },
+    paint(w, h, centerY, f, tilt, spin) {
+      camera.fov = 2 * Math.atan(h / (2 * f)) / rad;
+      camera.setViewOffset(w, h, 0, h / 2 - centerY, w, h);
+      earth.rotation.set(tilt, spin, 0, 'XYZ');
+      renderer.render(scene, camera);
+    }
   };
 }
 
-/**
- * Interactive 3D Earth Globe Modal centered on Multan, Pakistan (30.1575° N, 71.5249° E).
- * Uses Three.js with the local NASA Blue Marble texture (./images/earth-day.webp),
- * studio lighting, exact Euler XYZ alignment centering Multan on the front face,
- * drag inertia, responsive mobile camera framing, and Lenis scroll lock.
- */
-export function initGlobeModal({ lat = 30.1575, lon = 71.5249, lenis } = {}) {
+// Software fallback for phones with WebGL disabled. Ray-cast only during motion.
+function softwareRenderer(canvas, map) {
+  const ctx = canvas.getContext('2d');
+  const buffer = document.createElement('canvas');
+  const mw = buffer.width = map.width, mh = buffer.height = map.height;
+  const source = buffer.getContext('2d');
+  source.drawImage(map, 0, 0);
+  const pixels = source.getImageData(0, 0, mw, mh).data;
+  let frame;
+  return {
+    resize(w, h) {
+      const scale = Math.min(1, 700 / w, 600 / h);
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      frame = ctx.createImageData(canvas.width, canvas.height);
+    },
+    paint(w, h, centerY, f, tilt, spin) {
+      const ca = Math.cos(tilt), sa = Math.sin(tilt);
+      const {width, height, data} = frame;
+      data.fill(0);
+      for (let j = 0; j < height; j++) {
+        const y = (centerY - j * h / height) / f;
+        for (let i = 0; i < width; i++) {
+          const x = (i * w / width - w / 2) / f;
+          const t = x*x + y*y, delta = 1 - 3*t;
+          if (delta < 0) continue;
+          const k = (distance - Math.sqrt(delta)) / (1 + t);
+          const X = k*x, Y = k*y, Z = distance - k;
+          const v = Math.asin(clamp(Y*ca+Z*sa,-1,1));
+          const u = Math.atan2(X, Z*ca-Y*sa) - spin - pi/2;
+          const col = Math.floor(((u / (2*pi) + .5) % 1 + 1) % 1 * mw);
+          const row = clamp(Math.floor((.5-v/pi)*mh),0,mh-1);
+          const src = 4*(row*mw+col), dst = 4*(width*j+i);
+          const light = .68 + .51*Math.max(0, (-2*X+3*Y+4*Z)/5.39);
+          for (let c=0;c<3;c++) data[dst+c] = pixels[src+c]*light;
+          data[dst+3]=255;
+        }
+      }
+      ctx.putImageData(frame,0,0);
+    }
+  };
+}
+
+export function initGlobeModal({lat=30.1575, lon=71.5249, lenis}={}) {
   const modal = document.getElementById('globe-modal');
-  const stage = document.getElementById('globe-stage');
-  const canvas = document.getElementById('globe-canvas');
-  const pinEl = document.getElementById('globe-multan-pin');
-  const closeBtn = document.getElementById('globe-close-btn');
-  const resetBtn = document.getElementById('globe-reset-btn');
+  if (!modal) return;
+  const stage = modal.querySelector('#globe-stage');
+  let canvas = modal.querySelector('canvas');
+  const pin = modal.querySelector('#globe-multan-pin');
+  const halo = modal.querySelector('.earth-halo');
+  const clock = modal.querySelector('time');
+  const closeButton = modal.querySelector('#globe-close-btn');
+  const resetButton = modal.querySelector('#globe-reset-btn');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const format = new Intl.DateTimeFormat('en-US', {
+    timeZone: clock.dataset.zone, hour12: true, hour:'numeric', minute:'2-digit', second:'2-digit'
+  });
+  function tick() {
+    const now = new Date();
+    clock.dateTime = now.toISOString();
+    clock.textContent = format.format(now) + ' PKT';
+  }
 
-  if (!modal || !stage || !canvas || !pinEl) return { open: () => {}, close: () => {} };
+  const baseSpin = -pi/2 - lon*rad;
+  const latitude = lat*rad;
+  const view = {tilt:0, spin:baseSpin, zoom:1};
+  let active=false, load, renderer, opener, timer, drag;
+  let width, height, radius, horizon, homeTilt;
 
-  const RADIUS = 1.08;
-  const multanCoords = latLonToVector3(lat, lon, RADIUS);
-  // In Euler 'XYZ' (R_x * R_y * R_z), R_y aligns longitude to +Z first, then R_x tilts latitude to center.
-  const targetRotY = -Math.atan2(multanCoords.x, multanCoords.z);
-  const targetRotX = (lat - 3) * DEG2RAD;
-
-  let isOpen = false;
-  let initialized = false;
-  let renderer = null;
-  let scene = null;
-  let camera = null;
-  let globeGroup = null;
-  let multanVec = null;
-  let beaconRing = null;
-  let rafId = null;
-
-  let rotX = targetRotX;
-  let rotY = targetRotY;
-  let velX = 0;
-  let velY = 0;
-  let isDragging = false;
-  let lastX = 0;
-  let lastY = 0;
-  let resetTween = null;
-
-  const setupThree = async () => {
-    if (initialized) return;
-    initialized = true;
-
+  async function setup() {
+    const map = new Image();
+    map.src = new URL('./images/earth-day.webp', document.baseURI).href;
+    await map.decode();
     try {
-      THREE = await import('three');
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer = await makeRenderer(canvas, map);
     } catch {
+      const replacement = canvas.cloneNode(false);
+      canvas.replaceWith(replacement);
+      canvas = replacement;
+      renderer = softwareRenderer(canvas, map);
+    }
+  }
+
+  function paint() {
+    if (!active || !renderer) return;
+    const r = radius * view.zoom;
+    const f = r * focalRatio;
+    const centerY = horizon + r + (1 - view.zoom)*height*.16;
+    halo.style.width = 2*r+'px';
+    halo.style.top = centerY-r+'px';
+    renderer.paint(width,height,centerY,f,view.tilt,view.spin);
+
+    const angle = view.spin-baseSpin;
+    const x = Math.cos(latitude)*Math.sin(angle);
+    const y = Math.sin(latitude);
+    const z = Math.cos(latitude)*Math.cos(angle);
+    const up = y*Math.cos(view.tilt)-z*Math.sin(view.tilt);
+    const front = y*Math.sin(view.tilt)+z*Math.cos(view.tilt);
+    const scale = f/(distance-front);
+    const px = width/2 + scale*x, py = centerY - scale*up;
+    pin.style.transform = 'translate3d('+px+'px,'+py+'px,0)';
+    const edge = Math.min(px,width-px,py,height-py);
+    pin.style.opacity = clamp((distance*front-1)*5,0,1)*clamp((edge-20)/45,0,1);
+  }
+
+  function resize() {
+    if (!renderer || !active) return;
+    width = stage.clientWidth;
+    height = stage.clientHeight;
+    const portrait = width <= height;
+    radius = portrait ? Math.max(.88*height, .94*width) : Math.max(1.1*height, .56*width);
+    horizon = height * (portrait ? .315 : .26);
+    // Solve the latitude tilt so the home marker lands just below the horizon.
+    const q = (portrait ? .195 : .185)*height / (radius*focalRatio);
+    homeTilt = latitude - (Math.asin(distance*q/Math.hypot(1,q)) - Math.atan(q));
+    renderer.resize(width,height);
+    reset(false);
+  }
+
+  function reset(animate=true) {
+    drag = null;
+    gsap.killTweensOf(view);
+    const delta = baseSpin-view.spin;
+    const dest = {spin:view.spin+Math.atan2(Math.sin(delta),Math.cos(delta)), tilt:homeTilt,zoom:1};
+    if (!animate || reduced.matches) {
+      Object.assign(view,dest);
+      paint();
+    } else {
+      gsap.to(view,{...dest,duration:1.05,ease:'power3.inOut',onUpdate:paint});
+    }
+  }
+
+  async function open() {
+    if (active) return;
+    active = true;
+    opener = document.activeElement;
+    lenis?.stop();
+    modal.classList.replace('hidden','flex');
+    modal.setAttribute('aria-hidden','false');
+    gsap.to(modal,{autoAlpha:1, duration:reduced.matches?0:.25,overwrite:true});
+    closeButton.focus({preventScroll:true});
+    tick();
+    timer = setInterval(tick,1000);
+    try {
+      await (load ??= setup());
+    } catch {
+      load = null;
+      stage.setAttribute('aria-label', 'Map unavailable');
+      halo.style.display = 'none';
+      pin.style.transform = 'translate3d(50vw,50dvh,0)';
+      pin.style.opacity = '1';
       return;
     }
-
-    multanVec = new THREE.Vector3(multanCoords.x, multanCoords.y, multanCoords.z);
-
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(42, stage.clientWidth / stage.clientHeight || 1, 0.1, 100);
-    camera.position.set(0, 0, 3.25);
-
-    // Bright natural studio lighting for crisp NASA Blue Marble oceans & continents
-    const ambient = new THREE.AmbientLight(0xffffff, 1.85);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.15);
-    keyLight.position.set(3.5, 2.0, 4.5);
-    scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.9);
-    rimLight.position.set(-4.0, -1.0, -2.5);
-    scene.add(rimLight);
-
-    globeGroup = new THREE.Group();
-    globeGroup.rotation.order = 'XYZ';
-    globeGroup.rotation.set(rotX, rotY, 0);
-    scene.add(globeGroup);
-
-    const earthGeom = new THREE.SphereGeometry(RADIUS, 64, 48);
-    const loader = new THREE.TextureLoader();
-    const earthTex = loader.load('./images/earth-day.webp');
-    earthTex.colorSpace = THREE.SRGBColorSpace;
-    earthTex.anisotropy = 4;
-
-    const earthMat = new THREE.MeshStandardMaterial({
-      map: earthTex,
-      roughness: 0.72,
-      metalness: 0.06,
-    });
-    globeGroup.add(new THREE.Mesh(earthGeom, earthMat));
-
-    // Subtle atmospheric outer glow
-    const atmoGeom = new THREE.SphereGeometry(RADIUS * 1.048, 48, 36);
-    const atmoMat = new THREE.MeshBasicMaterial({
-      color: 0x60a5fa,
-      transparent: true,
-      opacity: 0.12,
-      side: THREE.BackSide,
-    });
-    scene.add(new THREE.Mesh(atmoGeom, atmoMat));
-
-    // 3D Multan surface marker + pulse ring
-    const normal = multanVec.clone().normalize();
-    const dotGeom = new THREE.SphereGeometry(0.022, 16, 16);
-    const dotMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const dotMesh = new THREE.Mesh(dotGeom, dotMat);
-    dotMesh.position.copy(multanVec).addScaledVector(normal, 0.01);
-    globeGroup.add(dotMesh);
-
-    const ringGeom = new THREE.RingGeometry(0.036, 0.052, 32);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x059669,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.95,
-    });
-    beaconRing = new THREE.Mesh(ringGeom, ringMat);
-    beaconRing.position.copy(multanVec).addScaledVector(normal, 0.014);
-    beaconRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
-    globeGroup.add(beaconRing);
-
-    handleResize();
-  };
-
-  const handleResize = () => {
-    if (!renderer || !camera || !stage) return;
-    const width = stage.clientWidth || window.innerWidth;
-    const height = stage.clientHeight || window.innerHeight;
-    const aspect = width / height || 1;
-    camera.aspect = aspect;
-    camera.position.z = aspect < 1 ? Math.max(3.85, 3.05 / aspect) : 3.2;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
-  };
-
-  const updatePinProjection = () => {
-    if (!globeGroup || !camera || !stage || !multanVec) return;
-    globeGroup.updateMatrixWorld();
-
-    const worldPos = multanVec.clone().applyMatrix4(globeGroup.matrixWorld);
-    const worldNormal = worldPos.clone().normalize();
-    const viewDir = camera.position.clone().sub(worldPos).normalize();
-    const facing = worldNormal.dot(viewDir);
-
-    const projected = worldPos.clone().project(camera);
-    const rect = stage.getBoundingClientRect();
-    const sx = (projected.x * 0.5 + 0.5) * rect.width;
-    const sy = (-projected.y * 0.5 + 0.5) * rect.height;
-
-    pinEl.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -122%)`;
-
-    if (facing > 0.14) {
-      pinEl.style.opacity = String(Math.min(1, (facing - 0.14) * 3.5));
-      pinEl.style.pointerEvents = 'auto';
-    } else {
-      pinEl.style.opacity = '0';
-      pinEl.style.pointerEvents = 'none';
+    if (!active) return;
+    halo.style.display = '';
+    resize();
+    if (!reduced.matches) {
+      view.zoom = .42;
+      view.spin -= .55;
+      view.tilt += .18;
+      paint();
+      reset();
     }
-  };
+  }
 
-  const renderLoop = (now) => {
-    if (!isOpen) return;
-    rafId = requestAnimationFrame(renderLoop);
+  function close() {
+    if (!active) return;
+    active = false;
+    drag = null;
+    clearInterval(timer);
+    gsap.killTweensOf(view);
+    gsap.to(modal,{autoAlpha:0,duration:reduced.matches?0:.22,overwrite:true,onComplete(){
+      modal.classList.replace('flex','hidden');
+      opener?.focus({preventScroll:true});
+      modal.setAttribute('aria-hidden','true');
+      lenis?.start();
+    }});
+  }
 
-    if (!isDragging && !resetTween) {
-      rotY += velY;
-      rotX = Math.max(-1.2, Math.min(1.2, rotX + velX));
-      velX *= 0.92;
-      velY *= 0.92;
-    }
-
-    if (globeGroup) {
-      globeGroup.rotation.set(rotX, rotY, 0);
-    }
-
-    if (beaconRing && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const pulse = 1 + 0.35 * ((Math.sin(now * 0.004) + 1) * 0.5);
-      beaconRing.scale.set(pulse, pulse, 1);
-    }
-
-    if (renderer && scene && camera) {
-      renderer.render(scene, camera);
-      updatePinProjection();
-    }
-  };
-
-  const resetToMultan = () => {
-    velX = 0;
-    velY = 0;
-    resetTween?.kill();
-
-    const twoPi = Math.PI * 2;
-    const deltaY = ((((targetRotY - rotY) % twoPi) + Math.PI * 3) % twoPi) - Math.PI;
-    const state = { x: rotX, y: rotY };
-
-    resetTween = gsap.to(state, {
-      x: targetRotX,
-      y: rotY + deltaY,
-      duration: 0.9,
-      ease: 'power3.inOut',
-      onUpdate: () => {
-        rotX = state.x;
-        rotY = state.y;
-      },
-      onComplete: () => {
-        rotX = targetRotX;
-        rotY = targetRotY;
-        resetTween = null;
-      },
-    });
-  };
-
-  const open = async () => {
-    if (isOpen) return;
-    isOpen = true;
-
-    rotX = targetRotX;
-    rotY = targetRotY;
-    velX = 0;
-    velY = 0;
-
-    lenis?.stop();
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    modal.setAttribute('aria-hidden', 'false');
-
-    gsap.fromTo(
-      modal,
-      { autoAlpha: 0 },
-      { autoAlpha: 1, duration: 0.38, ease: 'power2.out' }
-    );
-
-    await setupThree();
-    if (!isOpen) return;
-
-    handleResize();
-    cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(renderLoop);
-  };
-
-  const close = () => {
-    if (!isOpen) return;
-    isOpen = false;
-    cancelAnimationFrame(rafId);
-    resetTween?.kill();
-    resetTween = null;
-
-    gsap.to(modal, {
-      autoAlpha: 0,
-      duration: 0.3,
-      ease: 'power2.in',
-      onComplete: () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        modal.setAttribute('aria-hidden', 'true');
-        lenis?.start();
-      },
-    });
-  };
-
-  stage.addEventListener('pointerdown', (e) => {
-    resetTween?.kill();
-    resetTween = null;
-    isDragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    velX = 0;
-    velY = 0;
-    stage.setPointerCapture?.(e.pointerId);
+  stage.addEventListener('pointerdown',e=>{
+    if (!renderer || !e.isPrimary || e.button!==0) return;
+    gsap.killTweensOf(view);
+    drag = {x:e.clientX,y:e.clientY,vx:0,vy:0,last:e.timeStamp};
+    stage.setPointerCapture(e.pointerId);
   });
-
-  stage.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    lastX = e.clientX;
-    lastY = e.clientY;
-
-    const sensitivity = 0.0055;
-    velY = dx * sensitivity;
-    velX = dy * sensitivity;
-    rotY += velY;
-    rotX = Math.max(-1.2, Math.min(1.2, rotX + velX));
+  stage.addEventListener('pointermove',e=>{
+    if (!drag || !e.isPrimary) return;
+    const speed = 1.35 / Math.min(width,radius);
+    drag.vx = (e.clientX-drag.x)*speed;
+    drag.vy = (e.clientY-drag.y)*speed;
+    drag.x=e.clientX; drag.y=e.clientY; drag.last=e.timeStamp;
+    view.spin += drag.vx;
+    view.tilt = clamp(view.tilt+drag.vy,-1.55,1.55);
+    paint();
   });
-
-  const endDrag = () => {
-    isDragging = false;
-  };
-  stage.addEventListener('pointerup', endDrag);
-  stage.addEventListener('pointercancel', endDrag);
-
-  closeBtn?.addEventListener('click', close);
-  resetBtn?.addEventListener('click', resetToMultan);
-  window.addEventListener('resize', () => {
-    if (isOpen) handleResize();
+  stage.addEventListener('pointerup',e=>{
+    if (!drag || !e.isPrimary) return;
+    if (!reduced.matches && e.timeStamp-drag.last<80) {
+      gsap.to(view,{spin:view.spin+clamp(drag.vx*6,-.45,.45), tilt:clamp(view.tilt+drag.vy*6,-1.55,1.55),
+        zoom:1,duration:.6,ease:'power3.out',onUpdate:paint});
+    }
+    drag=null;
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isOpen) close();
+  stage.addEventListener('pointercancel',()=>{drag=null;});
+  resetButton.addEventListener('click',()=>{ if (renderer) reset(); });
+  closeButton.addEventListener('click',close);
+  window.addEventListener('resize',resize);
+  document.addEventListener('click',e=>{
+    if (e.target.closest('[data-open-globe]')) {e.preventDefault();open();}
   });
-
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-open-globe]');
-    if (trigger) {
+  document.addEventListener('keydown',e=>{
+    if (!active) return;
+    if (e.key==='Escape') close();
+    if (e.key==='Tab') {
       e.preventDefault();
-      open();
+      (document.activeElement===closeButton ? resetButton : closeButton).focus();
     }
   });
-
-  return { open, close };
+  return {open,close};
 }
