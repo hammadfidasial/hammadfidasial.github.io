@@ -660,7 +660,14 @@ body {
   #hero .hero-marquee { padding-bottom: 0.5rem; }
 }
 
-/* Keep the entire head and both cuffs visible on narrow and wide screens. */
+/* Keep both shoes clear of the animated name. */
+#hero-portrait-wrap { z-index: 15; }
+@media (width < 48rem), (max-aspect-ratio: 1/1) and (width < 75rem) {
+  #hero-portrait-wrap { margin-bottom: min(18vw, 18svh); }
+}
+@media (orientation: landscape) and (height < 32rem) {
+  #hero-portrait-wrap { margin-bottom: 0; }
+}
 #hero-portrait-img {
   object-fit: contain;
   object-position: center bottom;
@@ -683,7 +690,7 @@ body {
 }
 @media (width >= 48rem) and (aspect-ratio > 1/1) and (height >= 32rem) {
   #hero-portrait-wrap { bottom: 0; height: 98svh; }
-  #hero-portrait-img { width: auto; max-width: 49vw; }
+  #hero-portrait-img { width: auto; max-width: 48vw; margin-right: 3vw; }
   #hero .display-marquee { font-size: min(15vw, 33svh); }
   #hero .hero-intro { bottom: max(29svh, 13.7vw); padding-right: 4.2vw; align-items: end; }
   #hero .hero-role { width: 22vw; }
