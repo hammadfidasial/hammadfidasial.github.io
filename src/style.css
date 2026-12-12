@@ -660,11 +660,10 @@ body {
   #hero .hero-marquee { padding-bottom: 0.5rem; }
 }
 
-/* Keep the seated portrait anchored at the hairline when the hero crops the lap. */
+/* Keep the entire head and both cuffs visible on narrow and wide screens. */
 #hero-portrait-img {
-  object-fit: cover;
-  object-position: center top;
-  max-height: 151.5vw;
+  object-fit: contain;
+  object-position: center bottom;
 }
 @media (orientation: landscape) and (height < 32rem) {
   #hero-portrait-img { width: min(100%, 70svh); }
@@ -683,8 +682,8 @@ body {
   box-shadow: 0 0 0 4px #91abff50;
 }
 @media (width >= 48rem) and (aspect-ratio > 1/1) and (height >= 32rem) {
-  #hero-portrait-wrap { bottom: 0; height: 95svh; }
-  #hero-portrait-img { width: min(80svh, 49vw); }
+  #hero-portrait-wrap { bottom: 0; height: 98svh; }
+  #hero-portrait-img { width: auto; max-width: 49vw; }
   #hero .display-marquee { font-size: min(15vw, 33svh); }
   #hero .hero-intro { bottom: max(29svh, 13.7vw); padding-right: 4.2vw; align-items: end; }
   #hero .hero-role { width: 22vw; }
