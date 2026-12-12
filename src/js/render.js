@@ -120,7 +120,7 @@ export function renderShell() {
   if (!app) return;
 
   const { profile, routes, drawerRouteKeys } = portfolioData;
-  const heroImgSrc = resolveAssetPath(profile.heroImage);
+  const globeAvatarSrc = resolveAssetPath(profile.globeAvatar || profile.heroImage);
   const contactAvatarSrc = resolveAssetPath(profile.contactAvatar || profile.heroImage);
   const globe = profile.multanGlobe;
 
@@ -282,7 +282,7 @@ export function renderShell() {
         >
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-[#999D9E] shrink-0">
             <img
-              src="${escapeHtml(heroImgSrc)}"
+              src="${escapeHtml(globeAvatarSrc)}"
               alt="${escapeHtml(profile.name)}"
               class="w-full h-full object-cover object-top scale-125 origin-top"
             />
