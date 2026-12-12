@@ -150,7 +150,7 @@ export function initGlobeModal({lat=30.1575, lon=71.5249, lenis}={}) {
     radius = portrait ? Math.max(.88*height, .94*width) : Math.max(1.1*height, .56*width);
     horizon = height * (portrait ? .315 : .26);
     // Solve the latitude tilt so the home marker lands just below the horizon.
-    const q = (portrait ? .195 : .185)*height / (radius*focalRatio);
+    const q = (radius - (portrait ? .195 : .185)*height) / (radius*focalRatio);
     homeTilt = latitude - (Math.asin(distance*q/Math.hypot(1,q)) - Math.atan(q));
     renderer.resize(width,height);
     reset(false);

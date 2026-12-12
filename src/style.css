@@ -591,7 +591,7 @@ body {
   #hero-portrait-img {
     position: absolute;
     bottom: 0;
-    width: 110%;
+    width: 101%;
     height: 100%;
   }
 
@@ -783,7 +783,7 @@ body {
   .multan-beacon::after { animation: none; }
 }
 
-#globe-canvas { filter: saturate(1.4) contrast(1.06); }
+#globe-canvas { filter: saturate(1.38) contrast(1.07) brightness(1.09); }
 #globe-modal .globe-heading button { width:clamp(44px,4.6vw,90px); height:auto; aspect-ratio:1; }
 @media (width >= 48rem) and (aspect-ratio > 1/1) and (aspect-ratio < 1.55) {
   #hero .hero-role { width:21vw; }
