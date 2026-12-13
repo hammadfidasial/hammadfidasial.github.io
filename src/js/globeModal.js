@@ -6,26 +6,85 @@ const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
 const distance = 2;
 const focalRatio = Math.sqrt(distance ** 2 - 1);
 
-// Use the same perspective projection for the globe and its HTML location pin.
+// NASA Earth Observatory, Blue Marble Next Generation with topography, August 2004.
+// https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/
+// The regional crop spans 25–115° E and 3° S–60° N in the same equirectangular projection.
+const region = [(180 + 25) / 360, (90 - 3) / 180, 90 / 360, 63 / 180];
+
+async function loadMap(file) {
+  const image = new Image();
+  image.src = new URL('./images/' + file, document.baseURI).href;
+  await image.decode();
+  return image;
+}
+
 async function makeRenderer(canvas, map) {
   const THREE = await import('three');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, .05, 10);
   camera.position.z = distance;
-  const texture = new THREE.Texture(map);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  texture.needsUpdate = true;
-  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 160, 112),
-    new THREE.MeshPhongMaterial({map: texture, shininess: 14, specular: 0x171a21}));
-  scene.add(earth, new THREE.AmbientLight(0xffffff, 1.55));
-  const sun = new THREE.DirectionalLight(0xfffcf4, 2.9);
-  sun.position.set(-2, 3, 4);
-  scene.add(sun);
+  function texture(image) {
+    const tex = new THREE.Texture(image);
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    tex.needsUpdate = true;
+    return tex;
+  }
+  const base = texture(map);
+  base.wrapS = THREE.RepeatWrapping;
+  const material = new THREE.ShaderMaterial({
+    uniforms: {
+      world: {value: base}, detail: {value: base}, ready: {value: 0},
+      bounds: {value: new THREE.Vector4(...region)}
+    },
+    vertexShader: `
+      varying vec2 coords;
+      varying vec3 surface;
+      varying vec3 toEye;
+      void main() {
+        coords = uv;
+        surface = normalMatrix * normal;
+        vec4 p = modelViewMatrix * vec4(position, 1.);
+        toEye = -p.xyz;
+        gl_Position = projectionMatrix * p;
+      }
+    `,
+    // Both samplers contain display RGB. Feather edges without a second sphere.
+    fragmentShader: `
+      uniform sampler2D world, detail;
+      uniform vec4 bounds;
+      uniform float ready;
+      varying vec2 coords;
+      varying vec3 surface;
+      varying vec3 toEye;
+      void main() {
+        vec2 st = (coords - bounds.xy) / bounds.zw;
+        vec2 edge = min(st, 1. - st);
+        float weight = ready * smoothstep(0., .045, min(edge.x, edge.y));
+        vec3 c = mix(texture2D(world, coords).rgb, texture2D(detail, st).rgb, weight);
+        vec3 n = normalize(surface);
+        vec3 eye = normalize(toEye);
+        float sun = max(0., dot(n, normalize(vec3(-.38, .68, .85))));
+        float limb = pow(1. - clamp(dot(eye, n), 0., 1.), 3.);
+        float sea = 1. - smoothstep(.035, .15, max(c.r, c.g));
+        c += sea * vec3(.007, .054, .133);
+        c *= .78 + .45 * sun;
+        c = mix(c, vec3(.27, .48, .73), limb * .55);
+        gl_FragColor = vec4(c, 1.);
+      }
+    `
+  });
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 160), material);
+  scene.add(earth);
   return {
+    setDetail(image) {
+      material.uniforms.detail.value = texture(image);
+      material.uniforms.ready.value = 1;
+    },
     resize(w, h) {
-      renderer.setPixelRatio(Math.min(1.6, window.devicePixelRatio || 1));
+      // Cap total pixels on high-DPI screens rather than undersampling every phone.
+      const dpr = Math.min(2.5, window.devicePixelRatio || 1, Math.sqrt(9000000 / (w*h)));
+      renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
     },
     paint(w, h, centerY, f, tilt, spin) {
@@ -40,42 +99,72 @@ async function makeRenderer(canvas, map) {
 // Software fallback for phones with WebGL disabled. Ray-cast only during motion.
 function softwareRenderer(canvas, map) {
   const ctx = canvas.getContext('2d');
-  const buffer = document.createElement('canvas');
-  const mw = buffer.width = map.width, mh = buffer.height = map.height;
-  const source = buffer.getContext('2d');
-  source.drawImage(map, 0, 0);
-  const pixels = source.getImageData(0, 0, mw, mh).data;
-  let frame;
-  return {
-    resize(w, h) {
-      const scale = Math.min(1, 700 / w, 600 / h);
-      canvas.width = Math.round(w * scale);
-      canvas.height = Math.round(h * scale);
-      frame = ctx.createImageData(canvas.width, canvas.height);
-    },
-    paint(w, h, centerY, f, tilt, spin) {
-      const ca = Math.cos(tilt), sa = Math.sin(tilt);
-      const {width, height, data} = frame;
-      data.fill(0);
-      for (let j = 0; j < height; j++) {
-        const y = (centerY - j * h / height) / f;
-        for (let i = 0; i < width; i++) {
-          const x = (i * w / width - w / 2) / f;
-          const t = x*x + y*y, delta = 1 - 3*t;
-          if (delta < 0) continue;
-          const k = (distance - Math.sqrt(delta)) / (1 + t);
-          const X = k*x, Y = k*y, Z = distance - k;
-          const v = Math.asin(clamp(Y*ca+Z*sa,-1,1));
-          const u = Math.atan2(X, Z*ca-Y*sa) - spin - pi/2;
-          const col = Math.floor(((u / (2*pi) + .5) % 1 + 1) % 1 * mw);
-          const row = clamp(Math.floor((.5-v/pi)*mh),0,mh-1);
-          const src = 4*(row*mw+col), dst = 4*(width*j+i);
-          const light = .68 + .51*Math.max(0, (-2*X+3*Y+4*Z)/5.39);
-          for (let c=0;c<3;c++) data[dst+c] = pixels[src+c]*light;
-          data[dst+3]=255;
+  function pixelsFor(map) {
+    const buffer = document.createElement('canvas');
+    const mw = buffer.width = map.width, mh = buffer.height = map.height;
+    const source = buffer.getContext('2d');
+    source.drawImage(map, 0, 0);
+    const pixels = source.getImageData(0, 0, mw, mh).data;
+    buffer.width = buffer.height = 0;
+    return {pixels, mw, mh};
+  }
+  const base = pixelsFor(map);
+  let detail, frame, refine;
+  function draw(w, h, centerY, f, tilt, spin, scale) {
+    const cw = Math.round(w * scale), ch = Math.round(h * scale);
+    if (frame?.width !== cw || frame?.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+      frame = ctx.createImageData(cw, ch);
+    }
+    const ca = Math.cos(tilt), sa = Math.sin(tilt);
+    const {width, height, data} = frame;
+    data.fill(0);
+    for (let j = 0; j < height; j++) {
+      const y = (centerY - j * h / height) / f;
+      for (let i = 0; i < width; i++) {
+        const x = (i * w / width - w / 2) / f;
+        const t = x*x + y*y, delta = 1 - 3*t;
+        if (delta < 0) continue;
+        const k = (distance - Math.sqrt(delta)) / (1 + t);
+        const X = k*x, Y = k*y, Z = distance - k;
+        const v = Math.asin(clamp(Y*ca+Z*sa,-1,1));
+        const u = Math.atan2(X, Z*ca-Y*sa) - spin - pi/2;
+        let s = ((u/(2*pi)+.5)%1+1)%1, tMap = .5+v/pi;
+        let layer = base;
+        if (detail) {
+          const a = (s-region[0])/region[2], b = (tMap-region[1])/region[3];
+          if (a>=0 && a<1 && b>=0 && b<1) {
+            layer=detail;
+            s=a;
+            tMap=b;
+          }
         }
+        const {mw, mh, pixels} = layer;
+        const col = Math.floor(s*mw), row = clamp(Math.floor((1-tMap)*mh),0,mh-1);
+        const src = 4*(row*mw+col), dst = 4*(width*j+i);
+        const light = .78 + .45*Math.max(0, (-.38*X+.68*Y+.85*Z)/1.15);
+        const sea = clamp((38-Math.max(pixels[src],pixels[src+1]))/30,0,1);
+        data[dst]=(pixels[src]+2*sea)*light;
+        data[dst+1]=(pixels[src+1]+14*sea)*light;
+        data[dst+2]=(pixels[src+2]+34*sea)*light;
+        data[dst+3]=255;
       }
-      ctx.putImageData(frame,0,0);
+    }
+    ctx.putImageData(frame,0,0);
+  }
+  return {
+    setDetail(image) { detail = pixelsFor(image); },
+    resize() { clearTimeout(refine); },
+    stop() { clearTimeout(refine); },
+    paint(w, h, ...view) {
+      clearTimeout(refine);
+      const quick = Math.min(1, 800/w, 680/h);
+      const finalScale = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(3200000/(w*h)));
+      draw(w, h, ...view, quick);
+      if (quick < finalScale) {
+        refine = setTimeout(() => draw(w, h, ...view, finalScale), 110);
+      }
     }
   };
 }
@@ -107,9 +196,7 @@ export function initGlobeModal({lat=30.1575, lon=71.5249, lenis}={}) {
   let width, height, radius, horizon, homeTilt;
 
   async function setup() {
-    const map = new Image();
-    map.src = new URL('./images/earth-day.webp', document.baseURI).href;
-    await map.decode();
+    const map = await loadMap('blue-marble-4k.webp').catch(() => loadMap('earth-day.webp'));
     try {
       renderer = await makeRenderer(canvas, map);
     } catch {
@@ -118,6 +205,13 @@ export function initGlobeModal({lat=30.1575, lon=71.5249, lenis}={}) {
       canvas = replacement;
       renderer = softwareRenderer(canvas, map);
     }
+    // Keep the world interactive while the higher-resolution home region loads.
+    loadMap('blue-marble-asia.webp').then(image => {
+      renderer.setDetail(image);
+      if (active && width && height) paint();
+    }).catch(() => {
+      // The global layer is complete even if the regional download fails.
+    });
   }
 
   function paint() {
@@ -207,6 +301,7 @@ export function initGlobeModal({lat=30.1575, lon=71.5249, lenis}={}) {
     active = false;
     drag = null;
     clearInterval(timer);
+    renderer?.stop?.();
     gsap.killTweensOf(view);
     gsap.to(modal,{autoAlpha:0,duration:reduced.matches?0:.22,overwrite:true,onComplete(){
       modal.classList.replace('flex','hidden');
