@@ -169,7 +169,7 @@ export const portfolioData = {
   selectedProjects: {
     eyebrow: 'SELECTED PROJECTS',
     heading: 'A look inside what I build.',
-    subtitle: 'Web portals, AI agents, and automation systems built for real use.',
+    subtitle: 'From a software studio’s website to a music player that works offline.',
     ctaLabel: 'Explore all work ↗',
     lane1: [
       {
@@ -262,6 +262,42 @@ export const portfolioData = {
   workCategories: ['All', 'Web', 'AI & Agents', 'Extensions', 'Open Source'],
 
   allProjects: [
+    {
+      id: 'brevta-systems',
+      title: 'Brevta Systems',
+      featuredCategory: 'Software house website · Next.js',
+      focus: 'SOFTWARE HOUSE WEBSITE',
+      categories: ['Web'],
+      platform: 'Web · Next.js',
+      status: 'Live',
+      year: '2026',
+      stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Motion', 'Cloudflare Workers'],
+      summary:
+        'I built the website for my software studio in Multan. Visitors can explore our services, see how we built school portals and automation tools, and send a project brief to the team.',
+      liveUrl: 'https://www.brevtasystems.workers.dev/',
+      liveLabel: 'Visit Brevta Systems ↗',
+      mockupType: 'brevta-systems',
+      previewImage: './images/projects/brevta-systems.webp',
+      frameBg: '#ffffff',
+    },
+    {
+      id: 'saazilo-motify',
+      title: 'Saazilo Motify',
+      featuredCategory: 'Offline music player · JavaScript',
+      focus: 'INSTALLABLE MUSIC PLAYER',
+      categories: ['Web'],
+      platform: 'PWA · JavaScript',
+      status: 'Live',
+      year: '2026',
+      stack: ['HTML', 'CSS', 'JavaScript', 'IndexedDB', 'Service Worker'],
+      summary:
+        'I built a music player that keeps imported audio on the listener’s device for offline playback. Pick a language, shuffle the full collection, or repeat one track. The demo includes three sample tracks.',
+      liveUrl: 'https://saazilo-motify.vercel.app/dist/',
+      liveLabel: 'Try the player ↗',
+      mockupType: 'saazilo-motify',
+      previewImage: './images/projects/saazilo-motify.webp',
+      frameBg: '#101012',
+    },
     {
       id: 'kps-school-portal',
       title: 'KPS School Portal',

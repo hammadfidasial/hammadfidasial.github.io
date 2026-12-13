@@ -447,6 +447,7 @@ export function renderRouteView(routeKey) {
   const { profile, routes, servicesSection, selectedProjects, openSourceSkills } = portfolioData;
   const heroImgSrc = resolveAssetPath(profile.heroImage);
   const marqueeSegment = `${escapeHtml(profile.marqueeText)} — `;
+  const featured = portfolioData.allProjects.filter((project) => project.featuredCategory);
   const allProjects = [...selectedProjects.lane1, ...selectedProjects.lane2];
 
   if (routeKey === 'home') {
@@ -638,6 +639,12 @@ export function renderRouteView(routeKey) {
             <p class="mt-4 text-sm sm:text-lg text-white/60 font-light max-w-xl mx-auto">
               ${escapeHtml(selectedProjects.subtitle)}
             </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 lg:gap-8 mb-8 px-5 md:px-6 lg:px-10">
+            ${featured.map((project) => renderProjectCard({
+              ...project, url: project.liveUrl, category: project.featuredCategory,
+            })).join('')}
           </div>
 
           <!-- Desktop Dual Opposite-Scrolling Lanes -->
