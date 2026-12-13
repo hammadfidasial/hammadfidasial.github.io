@@ -660,6 +660,49 @@ body {
   #hero .hero-marquee { padding-bottom: 0.5rem; }
 }
 
+/* Warm studio sweep. Keep the light behind the head and off the side copy. */
+#hero {
+  --key-light: 56% 26%;
+  background:
+    radial-gradient(ellipse 44% 13% at 49% 96%, #e6cfaf48, transparent),
+    radial-gradient(ellipse 37% 63% at var(--key-light), #d9c6acb8, transparent),
+    radial-gradient(ellipse 72% 100% at 48% 40%, #857d76, #494544 61%, #29282a);
+}
+#hero-portrait-img {
+  filter: brightness(1.06) contrast(1.025) drop-shadow(-0.6svh 0.8svh 1.3svh #22160e30);
+}
+
+/* The contact shadows move with the chair during the existing parallax. */
+#hero-portrait-wrap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  margin-right: 3vw;
+  height: min(100%, 58.65vw);
+  aspect-ratio: 1064 / 1300;
+  background:
+    radial-gradient(ellipse 12% 1.4% at 62% 98%, #100905bf, transparent),
+    radial-gradient(ellipse 8% 1.3% at 22% 95%, #10090599, transparent),
+    radial-gradient(ellipse 7% 1.2% at 8% 89%, #10090580, transparent),
+    radial-gradient(ellipse 7% 1.2% at 77% 91.3%, #10090580, transparent),
+    radial-gradient(ellipse 48% 6% at 43% 94%, #1a0e097d, transparent);
+}
+@media (width < 48rem), (max-aspect-ratio: 1/1) and (width < 75rem) {
+  #hero {
+    --key-light: 60% calc(100% - min(91vw, 48svh));
+    background:
+      radial-gradient(ellipse 74% 9% at 50% 91%, #e6cfaf38, transparent),
+      radial-gradient(ellipse 76% 37% at var(--key-light), #d9c6aca8, transparent),
+      radial-gradient(ellipse 115% 74% at 50% 69%, #837a73, #464241 65%, #29282a);
+  }
+  #hero-portrait-wrap::before { margin-right: 0; height: min(100%, 123.4vw); }
+}
+@media (orientation: landscape) and (height < 32rem) {
+  #hero { --key-light: 77% 41%; }
+  #hero-portrait-wrap::before { height: min(100%, 58.65vw, 85.5svh); margin-right: 0; }
+}
+
 /* Run the name across the seated portrait, just above the lower shoe. */
 #hero-portrait-wrap { z-index: 5; }
 #hero .hero-marquee {
