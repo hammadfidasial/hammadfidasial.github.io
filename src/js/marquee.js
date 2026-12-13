@@ -1,19 +1,12 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-let cleanupMarquee = null;
-
 /**
  * Infinite hero marquee that drifts continuously and smoothly reverses
  * direction based on vertical scroll direction via ScrollTrigger.
  * Returns a cleanup callback for route unmounts.
  */
 export function initMarquee() {
-  if (cleanupMarquee) {
-    cleanupMarquee();
-    cleanupMarquee = null;
-  }
-
   const track = document.getElementById('hero-marquee-track');
   if (!track) return () => {};
 
@@ -69,10 +62,9 @@ export function initMarquee() {
 
   gsap.ticker.add(tick);
 
-  cleanupMarquee = () => {
+  return () => {
     gsap.ticker.remove(tick);
     trigger.kill();
+    gsap.killTweensOf(scrollState);
   };
-
-  return cleanupMarquee;
 }

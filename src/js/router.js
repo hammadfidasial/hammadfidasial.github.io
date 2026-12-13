@@ -2,7 +2,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { portfolioData } from '../data/portfolioData.js';
 import { renderRouteView } from './render.js';
 import { initMagnetic } from './magnetic.js';
-import { initMarquee } from './marquee.js';
 import { initHomeAnimations, destroyHomeAnimations } from './homeAnimations.js';
 import { initWorkPage, destroyWorkPage } from './workPage.js';
 import {
@@ -47,7 +46,6 @@ export function initRouter({ lenis, drawerApi, footerApi } = {}) {
     }
 
     if (routeKey === 'home') {
-      initMarquee();
       initHomeAnimations();
     } else if (routeKey === 'work') {
       initWorkPage({ lenis, navigate });

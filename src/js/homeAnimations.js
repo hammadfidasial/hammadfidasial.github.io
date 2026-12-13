@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { initMarquee } from './marquee.js';
 
 let cleanups = [];
 
@@ -14,10 +15,11 @@ export function destroyHomeAnimations() {
  * Initializes Phase 2 Home page body animations:
  * - Intro scroll-reveal & "About me" parallax
  * - Full-width Services blue-flood hover rows (zero stuck state)
- * - Dual-lane opposite-scrolling Selected Projects scrub (respects Pause motion)
+ * - Desktop project lanes and mobile card reveals
  */
 export function initHomeAnimations() {
   destroyHomeAnimations();
+  cleanups.push(initMarquee());
 
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -161,47 +163,41 @@ export function initHomeAnimations() {
     });
   });
 
-  // 3. Dark Selected Projects dual-lane opposite-scrolling scrub
-  const projectsSection = document.getElementById('selected-projects');
-  const lane1 = document.getElementById('projects-lane-1');
-  const lane2 = document.getElementById('projects-lane-2');
+  // Only animate the layout that is visible. Revert on rotation or route change.
+  const projects = document.getElementById('selected-projects');
+  if (!projects) return;
 
-  if (projectsSection && lane1 && lane2 && !reducedMotion()) {
-    const t1 = gsap.fromTo(
-      lane1,
-      { xPercent: 2.5 },
-      {
-        xPercent: -3.5,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: projectsSection,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      }
-    );
-
-    const t2 = gsap.fromTo(
-      lane2,
-      { xPercent: -3.5 },
-      {
-        xPercent: 2.5,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: projectsSection,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      }
-    );
-
-    cleanups.push(() => {
-      t1.scrollTrigger?.kill();
-      t2.scrollTrigger?.kill();
-      t1.kill();
-      t2.kill();
+  const media = gsap.matchMedia();
+  media.add('(width < 48rem) and (prefers-reduced-motion: no-preference)', () => {
+    projects.querySelectorAll('.grid > .project-card').forEach((card) => {
+      gsap.from(card, {
+        y: 18,
+        opacity: 0,
+        duration: 0.48,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: card, start: 'top 94%', once: true },
+      });
     });
-  }
+  });
+
+  media.add('(width >= 48rem) and (prefers-reduced-motion: no-preference)', () => {
+    const animateLane = (id, from, to) => {
+      const lane = document.getElementById(id);
+      if (!lane) return;
+      gsap.fromTo(lane, { xPercent: from }, {
+        xPercent: to,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: projects,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    };
+    animateLane('projects-lane-1', 2.5, -3.5);
+    animateLane('projects-lane-2', -3.5, 2.5);
+  });
+  cleanups.push(() => media.revert());
 }
