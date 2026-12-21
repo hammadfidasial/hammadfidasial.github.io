@@ -6,6 +6,17 @@ function escapeAttr(value) {
     .replace(/>/g, '&gt;');
 }
 
+function sanitizeHexColor(value, fallback = '#1C1D20') {
+  const str = String(value ?? '').trim();
+  return /^#[0-9a-fA-F]{3,8}$/.test(str) ? str : fallback;
+}
+
+function sanitizeAssetUrl(url) {
+  const str = String(url ?? '').trim();
+  if (/^(\.\/|\/|https:\/\/)/.test(str)) return str;
+  return '';
+}
+
 /**
  * Shared project visual renderer for Selected Projects (Home) and Work Page.
  * Uses real project screenshots when `project.previewImage` is defined,
@@ -14,13 +25,14 @@ function escapeAttr(value) {
  * @param {{ previewImage?: string, title?: string }} [project]
  */
 export function renderProjectMockup(type, project = {}) {
-  if (project?.previewImage) {
+  const safePreview = project?.previewImage ? sanitizeAssetUrl(project.previewImage) : '';
+  if (safePreview) {
     const isContain = project?.previewFit === 'contain';
     const fitClass = isContain ? 'object-contain' : 'object-cover object-top';
-    const bgStyle = isContain && project?.frameBg ? `background-color: ${escapeAttr(project.frameBg)};` : '';
+    const bgStyle = isContain && project?.frameBg ? `background-color: ${sanitizeHexColor(project.frameBg)};` : '';
     return `
       <img
-        src="${escapeAttr(project.previewImage)}"
+        src="${escapeAttr(safePreview)}"
         alt="${escapeAttr(project.title || 'Project')} preview"
         loading="lazy"
         decoding="async"
@@ -249,7 +261,7 @@ export function renderProjectMockup(type, project = {}) {
           </div>
           <div class="space-y-2 my-2 text-[10px]">
             <div class="ml-auto max-w-[82%] rounded-lg rounded-tr-none bg-[#005C4B] px-3 py-2 text-white/95">
-              Schedule call with Counslo tomorrow 4 PM &amp; summarize inbox
+              Schedule client demo tomorrow 4 PM &amp; summarize inbox
             </div>
             <div class="mr-auto max-w-[86%] rounded-lg rounded-tl-none bg-[#202C33] px-3 py-2 text-white/90">
               Calendar invite booked for 4:00 PM PKT &amp; 3 priority emails summarized.

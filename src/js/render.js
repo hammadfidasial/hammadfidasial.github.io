@@ -4,10 +4,25 @@ import { renderBrandIcon } from './brandIcons.js';
 
 function resolveAssetPath(assetPath) {
   if (!assetPath) return '';
-  if (/^(https?:|data:|blob:)/.test(assetPath)) return assetPath;
-  const clean = assetPath.replace(/^(\.?\/)+/, '');
+  const str = String(assetPath).trim();
+  if (/^https:\/\//.test(str)) return str;
+  if (/^(javascript|vbscript|data|http):/i.test(str)) return '';
+  const clean = str.replace(/^(\.?\/)+/, '');
   const base = import.meta.env.BASE_URL || './';
   return `${base.endsWith('/') ? base : `${base}/`}${clean}`;
+}
+
+function sanitizeUrl(url, { allowMailto = false } = {}) {
+  const str = String(url ?? '').trim();
+  if (!str) return '#';
+  if (/^(#\/|\.\/|\/|https:\/\/)/.test(str)) return str;
+  if (allowMailto && /^mailto:/i.test(str)) return str;
+  return '#';
+}
+
+function sanitizeHexColor(value, fallback = '#1C1D20') {
+  const str = String(value ?? '').trim();
+  return /^#[0-9a-fA-F]{3,8}$/.test(str) ? str : fallback;
 }
 
 function escapeHtml(value) {
@@ -77,9 +92,10 @@ function renderTopNavbar(tone = 'hero') {
 }
 
 function renderProjectCard(project) {
-  const hasExternalUrl = Boolean(project.url);
+  const safeExternalUrl = project.url ? sanitizeUrl(project.url) : '';
+  const hasExternalUrl = Boolean(safeExternalUrl && safeExternalUrl !== '#');
   const linkAttrs = hasExternalUrl
-    ? `href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer"`
+    ? `href="${escapeHtml(safeExternalUrl)}" target="_blank" rel="noopener noreferrer"`
     : `href="#/work" data-route="work"`;
   const hoverLabel = hasExternalUrl ? 'View project ↗' : 'View details →';
 
@@ -217,7 +233,7 @@ export function renderShell() {
               .map(
                 (c) => `
               <a
-                href="${escapeHtml(c.url)}"
+                href="${escapeHtml(sanitizeUrl(c.url, { allowMailto: true }))}"
                 ${c.external ? 'target="_blank" rel="me noopener noreferrer"' : ''}
                 data-magnetic
                 data-magnetic-strength="0.25"
@@ -271,7 +287,7 @@ export function renderShell() {
         <div class="earth-halo"></div>
         <canvas id="globe-canvas" aria-hidden="true"></canvas>
         <div id="globe-multan-pin">
-          <img src="${escapeHtml(globeAvatarSrc)}" alt="${escapeHtml(profile.name)}" />
+          <img src="${escapeHtml(globeAvatarSrc)}" alt="${escapeHtml(profile.name)} location marker in Multan, Pakistan" loading="lazy" decoding="async" />
           <span class="multan-beacon"></span>
           <div class="multan-caption">
             <strong>${escapeHtml(globe.pinTitle)}</strong>
@@ -377,7 +393,7 @@ export function renderShell() {
             </a>
 
             <a
-              href="${escapeHtml(profile.whatsappUrl)}"
+              href="${escapeHtml(sanitizeUrl(profile.whatsappUrl))}"
               target="_blank"
               rel="noopener noreferrer"
               data-magnetic
@@ -414,7 +430,7 @@ export function renderShell() {
                   .map(
                     (s) => `
                   <a
-                    href="${escapeHtml(s.url)}"
+                    href="${escapeHtml(sanitizeUrl(s.url))}"
                     target="_blank"
                     rel="me noopener noreferrer"
                     data-magnetic
@@ -694,7 +710,7 @@ export function renderRouteView(routeKey) {
                 .map(
                   (repo, idx) => `
                 <a
-                  href="${escapeHtml(repo.url)}"
+                  href="${escapeHtml(sanitizeUrl(repo.url))}"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="group flex flex-col justify-between p-5 sm:p-6 border-b sm:border-r border-black/15 hover:bg-[#F7F8FA] transition-colors ${
@@ -881,7 +897,7 @@ export function renderRouteView(routeKey) {
                 >
                   <div
                     class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-black/10 p-4 sm:p-6 flex items-center justify-center"
-                    style="background-color: ${escapeHtml(p.frameBg)};"
+                    style="background-color: ${escapeHtml(sanitizeHexColor(p.frameBg))};"
                   >
                     <div class="w-full h-full rounded-lg overflow-hidden shadow-lg transition-transform duration-500 ease-out group-hover:scale-[1.04]">
                       ${renderProjectMockup(p.mockupType, p)}
@@ -934,7 +950,7 @@ export function renderRouteView(routeKey) {
                 (p) => `
               <div
                 class="w-full h-full p-5 flex items-center justify-center"
-                style="background-color: ${escapeHtml(p.frameBg)};"
+                style="background-color: ${escapeHtml(sanitizeHexColor(p.frameBg))};"
               >
                 <div class="w-full aspect-[16/10] rounded-lg overflow-hidden shadow-xl">
                   ${renderProjectMockup(p.mockupType, p)}
@@ -1035,6 +1051,7 @@ export function renderRouteView(routeKey) {
                     id="about-portrait-img"
                     src="${escapeHtml(aboutImgSrc)}"
                     alt="${escapeHtml(profile.aboutImageAlt || profile.heroImageAlt)}"
+                    decoding="async"
                     class="w-full h-full object-cover object-top scale-105 will-change-transform select-none"
                   />
                 </div>
@@ -1444,7 +1461,7 @@ export function renderRouteView(routeKey) {
                   ${
                     item.verifyUrl
                       ? `<a
-                          href="${escapeHtml(item.verifyUrl)}"
+                          href="${escapeHtml(sanitizeUrl(item.verifyUrl))}"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="px-3.5 py-1.5 rounded-full border border-black/20 text-xs text-[#1C1D20] hover:bg-[#059669] hover:text-white hover:border-[#059669] transition-colors shrink-0"
@@ -1653,7 +1670,7 @@ export function renderRouteView(routeKey) {
 
                 <a
                   id="contact-whatsapp-btn"
-                  href="${escapeHtml(profile.whatsappUrl)}"
+                  href="${escapeHtml(sanitizeUrl(profile.whatsappUrl))}"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-magnetic
@@ -1690,7 +1707,7 @@ export function renderRouteView(routeKey) {
                   ${escapeHtml(profile.email)}
                 </a>
                 <a
-                  href="${escapeHtml(profile.whatsappUrl)}"
+                  href="${escapeHtml(sanitizeUrl(profile.whatsappUrl))}"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="hover-underline text-[#1C1D20]"
@@ -1718,7 +1735,7 @@ export function renderRouteView(routeKey) {
                   .map(
                     (c) => `
                   <a
-                    href="${escapeHtml(c.url)}"
+                    href="${escapeHtml(sanitizeUrl(c.url))}"
                     target="_blank"
                     rel="me noopener noreferrer"
                     class="hover-underline text-[#1C1D20]"

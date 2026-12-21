@@ -3,6 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-koCUpTgsc3IR2mdYyRsH4ZPMaad15TTAJ7xZI2fNGgg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
     <title>404 — Page Not Found | Hammad Hussain</title>
     <meta name="theme-color" content="#141517" />
     <meta name="robots" content="noindex" />
@@ -284,23 +289,6 @@
       </div>
     </footer>
 
-    <script>
-      (function () {
-        var el = document.getElementById('pkt-clock');
-        if (!el) return;
-        var fmt = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Karachi',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true,
-        });
-        function tick() {
-          el.textContent = fmt.format(new Date()) + ' PKT';
-        }
-        tick();
-        setInterval(tick, 1000);
-      })();
-    </script>
+    <script>(function(){var el=document.getElementById("pkt-clock");if(!el)return;var fmt=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});function tick(){el.textContent=fmt.format(new Date())+" PKT";}tick();setInterval(tick,1000);})();</script>
   </body>
 </html>

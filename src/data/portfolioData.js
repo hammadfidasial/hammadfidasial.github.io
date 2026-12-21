@@ -6,7 +6,7 @@ export const portfolioData = {
     brand: 'Code by Hammad',
     brandHover: 'Hammad Hussain',
     name: 'Hammad Hussain',
-    fullName: 'Hammad Hussain — Web & AI Automation Dev',
+    fullName: 'Hammad Hussain | Full-Stack Web, Software & AI Dev in Multan',
     roleLine1: 'Freelance',
     roleLine2: 'Web & AI Automation Dev',
     marqueeText: 'Hammad Hussain',
@@ -61,7 +61,7 @@ export const portfolioData = {
       key: 'home',
       hash: '#/',
       label: 'Home',
-      title: 'Hammad Hussain | Full-Stack Web & AI Automation Developer in Multan',
+      title: 'Hammad Hussain | Full-Stack Web, Software & AI Dev in Multan',
     },
     work: {
       key: 'work',
@@ -555,14 +555,6 @@ export const portfolioData = {
         date: 'Feb 2026',
         description:
           'Building Next.js portals, client dashboards, n8n workflows, RAG assistants, Meta Graph API bots, and technical SEO setups.',
-      },
-      {
-        badge: 'Part-time',
-        title: 'International Career & Application Support Consultant',
-        org: 'Counslo Educating Generations · Multan',
-        date: 'Oct 2026',
-        description:
-          'Advising Schengen Zone healthcare and engineering applicants, running multi-client job trackers built on Google Sheets, Apps Script, and Gemini API, and writing admission reports.',
       },
       {
         badge: 'Internship',

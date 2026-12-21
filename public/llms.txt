@@ -1,6 +1,6 @@
-# Hammad Hussain: Full-Stack Web & AI Automation Developer
+# Hammad Hussain: Full-Stack Web, Software & AI Automation Developer
 
-> Portfolio and engineering profile of Hammad Hussain (Mahar Hammad Hussain Sial / hammadfidasial), based in Multan, Punjab, Pakistan. Founder of Brevta Systems. Full details: https://hammadfidasial.github.io/llms-full.txt
+> Portfolio and engineering profile of Hammad Hussain (Mahar Hammad Hussain Sial / hammadfidasial), Full-Stack Web & Software Developer based in Multan, Punjab, Pakistan. Founder of Brevta Systems (https://www.brevtasystems.workers.dev/). Full details: https://hammadfidasial.github.io/llms-full.txt
 
 ## Identity & Contact
 - Name: Hammad Hussain (alternate names: Mahar Hammad Hussain Sial, Hammad Fida Sial, hammadfidasial)
@@ -23,22 +23,24 @@
 - AI & Automation: Python, Gemini API, RAG & Vector DBs, Prompt Engineering, Agentic AI, OCR, n8n, Google Apps Script, Meta Graph API, WhatsApp Business API
 - Browser Extensions & Backend: Chrome Manifest V3, Side Panel API, Shadow DOM, Playwright, Claude Code, Supabase, PostgreSQL, Firebase, Cloudflare Workers & D1, Vercel, Docker & Git
 
-## Selected Projects (15 Total)
-1. KPS School Portal: Role-based Next.js & Supabase school portal (https://kps-school-portal.vercel.app/login)
-2. Counslo Admissions Platform: Study-abroad university discovery and admissions workspace (https://counslo-website.vercel.app/)
-3. Superior College Portal: Multi-role campus management portal (https://superior-portal-management.vercel.app/)
-4. Zero-Cost Job Automation v3.4: $0/month Google Sheets, Apps Script & Gemini job-search CRM (https://github.com/hammadfidasial/zero-cost-job-automation)
-5. Universal AI Job Portal Autofill (v5): Chrome Manifest V3 ATS autofill extension for Workday, Greenhouse, AshbyHQ, Lever, SmartRecruiters, and Personio
-6. HCCDA-AI KooLabs Assistant (v1.1-AI): Chrome Side Panel real-time Huawei Cloud AI lab assistant
-7. WhatsApp Personal Assistant: n8n conversational agent managing Gmail, Contacts & Calendar
-8. Instagram Sales & Support AI: Autonomous e-commerce Instagram assistant with Meta Graph API & receipt OCR
-9. Agentic AI Project Manager (FYP): Cross-platform mobile app (BSCS Final Year Project, Grade A-) for AI team task allocation
-10. Khatoon-e-Pakistan School Website: Edge-deployed Cloudflare Workers institutional portal (https://lms.khatoonepakistan.workers.dev/)
-11. AI Automation Showcase: Live interactive AI agent & workflow demos (https://ai.hammadfidasial.workers.dev/)
-12. Dr. Ansha Khadim Portfolio: Physiotherapy clinical practice portfolio
-13. Recruiter-Focused Client Portfolios: Portfolios for healthcare and engineering professionals
-14. Open-Source AI Skills Suite: Five public MIT-licensed GitHub agent skills and toolkits (https://github.com/hammadfidasial)
-15. Business Brand Kit: Open-source brand kit toolkit with an offline Python CLI, logo and identity prompts, brand guidelines, social assets, letterheads, and certificate templates built with Brevta Systems as live reference (https://github.com/hammadfidasial/business-brand-kit)
+## Selected Projects (17 Total)
+1. Brevta Systems: Software studio website built with Next.js and deployed on Cloudflare Workers (https://www.brevtasystems.workers.dev/)
+2. Saazilo Motify: Installable music player with language playlists and offline playback for local audio (https://saazilo-motify.vercel.app/dist/)
+3. KPS School Portal: Role-based Next.js & Supabase school portal (https://kps-school-portal.vercel.app/login)
+4. Counslo Admissions Platform: Study-abroad university discovery and admissions workspace (https://counslo-website.vercel.app/)
+5. Superior College Portal: Multi-role campus management portal (https://superior-portal-management.vercel.app/)
+6. Zero-Cost Job Automation v3.4: $0/month Google Sheets, Apps Script & Gemini job-search CRM (https://github.com/hammadfidasial/zero-cost-job-automation)
+7. Universal AI Job Portal Autofill (v5): Chrome Manifest V3 ATS autofill extension for Workday, Greenhouse, AshbyHQ, Lever, SmartRecruiters, and Personio
+8. HCCDA-AI KooLabs Assistant (v1.1-AI): Chrome Side Panel real-time Huawei Cloud AI lab assistant
+9. WhatsApp Personal Assistant: n8n conversational agent managing Gmail, Contacts & Calendar
+10. Instagram Sales & Support AI: Autonomous e-commerce Instagram assistant with Meta Graph API & receipt OCR
+11. Agentic AI Project Manager (FYP): Cross-platform mobile app (BSCS Final Year Project, Grade A-) for AI team task allocation
+12. Khatoon-e-Pakistan School Website: Edge-deployed Cloudflare Workers institutional portal (https://lms.khatoonepakistan.workers.dev/)
+13. AI Automation Showcase: Live interactive AI agent & workflow demos (https://ai.hammadfidasial.workers.dev/)
+14. Dr. Ansha Khadim Portfolio: Physiotherapy clinical practice portfolio
+15. Recruiter-Focused Client Portfolios: Portfolios for healthcare and engineering professionals
+16. Open-Source AI Skills Suite: Five public MIT-licensed GitHub agent skills and toolkits (https://github.com/hammadfidasial)
+17. Business Brand Kit: Open-source brand kit toolkit with an offline Python CLI, logo and identity prompts, brand guidelines, social assets, letterheads, and certificate templates built with Brevta Systems as live reference (https://github.com/hammadfidasial/business-brand-kit)
 
 ## Open-Source GitHub Repositories (5 Featured)
 - seo-content-writing-playbook: https://github.com/hammadfidasial/seo-content-writing-playbook

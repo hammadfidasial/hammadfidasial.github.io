@@ -14,11 +14,15 @@ import {
 } from './subPages.js';
 import { runPageWipe } from './pageWipe.js';
 
+function hasRoute(routeKey) {
+  return Object.prototype.hasOwnProperty.call(portfolioData.routes, routeKey);
+}
+
 function resolveRouteFromHash() {
   const raw = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
   if (!raw) return 'home';
   if (raw === '404' || raw === 'notfound') return 'notFound';
-  if (portfolioData.routes[raw]) return raw;
+  if (hasRoute(raw)) return raw;
   return 'notFound';
 }
 
@@ -77,7 +81,7 @@ export function initRouter({ lenis, drawerApi, footerApi } = {}) {
   };
 
   const navigate = (routeKey, { skipWipe = false, preserveHash = false } = {}) => {
-    const target = portfolioData.routes[routeKey] ? routeKey : 'notFound';
+    const target = hasRoute(routeKey) ? routeKey : 'notFound';
     drawerApi?.close({ resumeScroll: skipWipe || target === activeRoute });
 
     if (target === activeRoute && !skipWipe) {

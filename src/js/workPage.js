@@ -14,6 +14,16 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+function sanitizeUrl(url) {
+  const str = String(url ?? '').trim();
+  return /^https:\/\//.test(str) ? str : '';
+}
+
+function sanitizeHexColor(value, fallback = '#1C1D20') {
+  const str = String(value ?? '').trim();
+  return /^#[0-9a-fA-F]{3,8}$/.test(str) ? str : fallback;
+}
+
 /**
  * Cleans up all Work page listeners, floating preview tweens, and modal state.
  */
@@ -185,10 +195,11 @@ export function initWorkPage({ lenis, navigate } = {}) {
     modalOpen = true;
     lenis?.stop();
 
-    const primaryCta = project.liveUrl
+    const safeLiveUrl = sanitizeUrl(project.liveUrl);
+    const primaryCta = safeLiveUrl
       ? `
         <a
-          href="${escapeHtml(project.liveUrl)}"
+          href="${escapeHtml(safeLiveUrl)}"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white text-sm font-normal transition-colors"
@@ -206,10 +217,11 @@ export function initWorkPage({ lenis, navigate } = {}) {
         </button>
       `;
 
-    const secondaryCta = project.secondaryUrl
+    const safeSecondaryUrl = sanitizeUrl(project.secondaryUrl);
+    const secondaryCta = safeSecondaryUrl
       ? `
         <a
-          href="${escapeHtml(project.secondaryUrl)}"
+          href="${escapeHtml(safeSecondaryUrl)}"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-black/20 hover:border-[#059669] hover:text-[#059669] text-[#1C1D20] text-sm font-normal transition-colors"
@@ -239,7 +251,7 @@ export function initWorkPage({ lenis, navigate } = {}) {
 
       <div
         class="mt-6 w-full aspect-[16/9] rounded-xl overflow-hidden border border-black/10 p-4 sm:p-6 flex items-center justify-center"
-        style="background-color: ${escapeHtml(project.frameBg)};"
+        style="background-color: ${escapeHtml(sanitizeHexColor(project.frameBg))};"
       >
         <div class="w-full h-full rounded-lg overflow-hidden shadow-xl">
           ${renderProjectMockup(project.mockupType, project)}
